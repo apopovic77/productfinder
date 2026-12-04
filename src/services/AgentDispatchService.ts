@@ -24,6 +24,18 @@ const DEFAULT_TIMEOUT_MS = 240_000;
 
 export class AgentDispatchError extends Error {}
 
+/** Antwort des Queue-POST: Nachrichten-ID und Abruf-Token (cloud-api #4891). */
+export type DispatchedMessage = { id: number; token: string | null };
+
+/**
+ * SSE-Adresse fuer das Ergebnis. Ohne Anmeldung liefert cloud-api den Stream
+ * seit #4891 nur mit dem abruf_token aus dem POST (?token=), sonst 401.
+ */
+export function dispatchStreamUrl(baseUrl: string, agent: string, message: DispatchedMessage): string {
+  const url = `${baseUrl}/${encodeURIComponent(agent)}/message/${message.id}/stream`;
+  return message.token ? `${url}?token=${encodeURIComponent(message.token)}` : url;
+}
+
 export class AgentDispatchService {
   /**
    * Send a query to an agent and resolve with the parsed JSON response.
@@ -37,8 +49,8 @@ export class AgentDispatchService {
     const userId = opts.userId || 'productfinder';
     const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
-    const id = await this.postMessage(baseUrl, agent, text, userId);
-    const rawResponse = await this.streamUntilDone(baseUrl, agent, id, timeoutMs);
+    const posted = await this.postMessage(baseUrl, agent, text, userId);
+    const rawResponse = await this.streamUntilDone(dispatchStreamUrl(baseUrl, agent, posted), timeoutMs);
     return parseAgentJson<T>(rawResponse);
   }
 
@@ -47,7 +59,7 @@ export class AgentDispatchService {
     agent: string,
     text: string,
     userId: string,
-  ): Promise<number> {
+  ): Promise<DispatchedMessage> {
     const url = `${baseUrl}/${encodeURIComponent(agent)}/message`;
     const res = await fetch(url, {
       method: 'POST',
@@ -64,20 +76,14 @@ export class AgentDispatchService {
       const body = await res.text().catch(() => '');
       throw new AgentDispatchError(`Dispatch POST ${res.status}: ${body || res.statusText}`);
     }
-    const { id } = (await res.json()) as { id?: number };
+    const { id, abruf_token: token } = (await res.json()) as { id?: number; abruf_token?: string | null };
     if (typeof id !== 'number') {
       throw new AgentDispatchError('Dispatch did not return a numeric message id');
     }
-    return id;
+    return { id, token: token || null };
   }
 
-  private static streamUntilDone(
-    baseUrl: string,
-    agent: string,
-    id: number,
-    timeoutMs: number,
-  ): Promise<string> {
-    const url = `${baseUrl}/${encodeURIComponent(agent)}/message/${id}/stream`;
+  private static streamUntilDone(url: string, timeoutMs: number): Promise<string> {
 
     return new Promise((resolve, reject) => {
       const es = new EventSource(url);
