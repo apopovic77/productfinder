@@ -58,39 +58,61 @@ export type SavedOutfit = {
 };
 
 /**
- * Besitzer der Outfit-Liste: angemeldetes Haendlerkonto, sonst dieser
- * Browser (zufaellige ID, im localStorage gemerkt).
+ * Besitzer von Merkliste und "Meine Outfits": angemeldetes Haendlerkonto,
+ * sonst dieser Browser. Ein Haendlerkonto gilt beim Server nur mit der
+ * B2B-Sitzung desselben Kunden (#3518), darum reist das Token mit.
  */
-export function outfitOwner(customerNumber?: string | null): string {
-  if (customerNumber) return `kunde-${String(customerNumber).replace(/[^A-Za-z0-9_-]/g, '')}`.slice(0, 64);
+export type ListOwner = { id: string; sessionToken?: string | null };
+
+let memoryDeviceId: string | null = null;
+
+/** Zufaellige Browser-ID (UUID v4), im localStorage gemerkt. */
+export function browserOwnerId(): string {
   try {
     let id = localStorage.getItem('pf-device-id');
     if (!id) {
-      id = `browser-${Math.random().toString(36).slice(2, 12)}`;
+      id = `browser-${crypto.randomUUID()}`;
       localStorage.setItem('pf-device-id', id);
     }
     return id;
   } catch {
-    return 'browser-anonym';
+    // Ohne localStorage gilt die ID nur fuer diese Seite, nie eine geteilte.
+    memoryDeviceId = memoryDeviceId || `browser-${crypto.randomUUID()}`;
+    return memoryDeviceId;
   }
 }
 
+export function outfitOwner(session?: { customerNumber?: string | null; token?: string | null } | null): ListOwner {
+  if (session?.customerNumber) {
+    return {
+      id: `kunde-${String(session.customerNumber).replace(/[^A-Za-z0-9_-]/g, '')}`.slice(0, 64),
+      sessionToken: session.token || null,
+    };
+  }
+  return { id: browserOwnerId() };
+}
+
+/** Header fuer Listen-Aufrufe: Katalogschluessel, bei Haendlern dazu die Sitzung. */
+export function ownerHeaders(owner: ListOwner): Record<string, string> {
+  return owner.sessionToken ? { ...headers, Authorization: `Bearer ${owner.sessionToken}` } : headers;
+}
+
 export class SavedOutfitService {
-  static async list(owner: string): Promise<SavedOutfit[]> {
-    const res = await fetch(`${ONEAL_API_BASE}/outfit-image/saved?owner=${encodeURIComponent(owner)}`, { headers });
+  static async list(owner: ListOwner): Promise<SavedOutfit[]> {
+    const res = await fetch(`${ONEAL_API_BASE}/outfit-image/saved?owner=${encodeURIComponent(owner.id)}`, { headers: ownerHeaders(owner) });
     return res.ok ? res.json() : [];
   }
 
-  static async save(owner: string, outfit: SavedOutfit): Promise<SavedOutfit[] | null> {
+  static async save(owner: ListOwner, outfit: SavedOutfit): Promise<SavedOutfit[] | null> {
     const res = await fetch(`${ONEAL_API_BASE}/outfit-image/saved`, {
-      method: 'POST', headers, body: JSON.stringify({ owner, ...outfit }),
+      method: 'POST', headers: ownerHeaders(owner), body: JSON.stringify({ owner: owner.id, ...outfit }),
     });
     return res.ok ? res.json() : null;
   }
 
-  static async remove(owner: string, hash: string): Promise<SavedOutfit[] | null> {
-    const res = await fetch(`${ONEAL_API_BASE}/outfit-image/saved/${hash}?owner=${encodeURIComponent(owner)}`, {
-      method: 'DELETE', headers,
+  static async remove(owner: ListOwner, hash: string): Promise<SavedOutfit[] | null> {
+    const res = await fetch(`${ONEAL_API_BASE}/outfit-image/saved/${hash}?owner=${encodeURIComponent(owner.id)}`, {
+      method: 'DELETE', headers: ownerHeaders(owner),
     });
     return res.ok ? res.json() : null;
   }
@@ -101,21 +123,21 @@ export class SavedOutfitService {
  * neueste zuerst, im Bereich "Meine Auswahl" neben den Outfits.
  */
 export class FavoriteProductService {
-  static async list(owner: string): Promise<string[]> {
-    const res = await fetch(`${ONEAL_API_BASE}/favorites?owner=${encodeURIComponent(owner)}`, { headers });
+  static async list(owner: ListOwner): Promise<string[]> {
+    const res = await fetch(`${ONEAL_API_BASE}/favorites?owner=${encodeURIComponent(owner.id)}`, { headers: ownerHeaders(owner) });
     return res.ok ? res.json() : [];
   }
 
-  static async add(owner: string, productId: string): Promise<string[] | null> {
+  static async add(owner: ListOwner, productId: string): Promise<string[] | null> {
     const res = await fetch(`${ONEAL_API_BASE}/favorites`, {
-      method: 'POST', headers, body: JSON.stringify({ owner, product_id: productId }),
+      method: 'POST', headers: ownerHeaders(owner), body: JSON.stringify({ owner: owner.id, product_id: productId }),
     });
     return res.ok ? res.json() : null;
   }
 
-  static async remove(owner: string, productId: string): Promise<string[] | null> {
-    const res = await fetch(`${ONEAL_API_BASE}/favorites/${encodeURIComponent(productId)}?owner=${encodeURIComponent(owner)}`, {
-      method: 'DELETE', headers,
+  static async remove(owner: ListOwner, productId: string): Promise<string[] | null> {
+    const res = await fetch(`${ONEAL_API_BASE}/favorites/${encodeURIComponent(productId)}?owner=${encodeURIComponent(owner.id)}`, {
+      method: 'DELETE', headers: ownerHeaders(owner),
     });
     return res.ok ? res.json() : null;
   }
