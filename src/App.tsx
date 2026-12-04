@@ -3049,7 +3049,7 @@ export default class App extends React.Component<Props, State> {
   /** Beim Oeffnen eines gespeicherten Outfits: dessen Bild statt des Knopfs zeigen. */
   private pendingSavedOutfit: SavedOutfit | null = null;
 
-  private savedOutfitOwner = () => outfitOwner(this.state.b2bSession?.customerNumber);
+  private savedOutfitOwner = () => outfitOwner(this.state.b2bSession);
 
   private loadSavedOutfits = () => {
     void SavedOutfitService.list(this.savedOutfitOwner()).then(list => this.setState({ savedOutfits: list }));
