@@ -777,6 +777,35 @@ export class ProductFinderController {
     this.centerOnProduct(product);
   }
 
+  /** Zoom, mit dem ein Produkt neben der angedockten Karte steht (Desktop). */
+  private dockedHeroScale(width: number, height: number): number {
+    const { viewportWidth, viewportHeight } = this.viewportService.getTransform()!;
+    const byHeight = (viewportHeight * 0.78) / height;
+    // Desktop hero dock (design 2026-08-23): the dark card occupies the right
+    // ~480 px. The product must fit the stage LEFT of it — height alone let
+    // a 1.3:1 helmet grow to 900 px and run under the card.
+    const dockShift = this.heroDockShift();
+    if (dockShift <= 0 || width <= 0) return byHeight;
+    return Math.min(byHeight, ((viewportWidth - dockShift * 2) * 0.78) / width);
+  }
+
+  /**
+   * Abstand der angedockten Karte zum rechten Rand, mit dem sie mittig im
+   * freien Raum neben dem Produkt steht (owner 2026-12-15, media 141344).
+   */
+  getDockInset(productId: string, cardWidth: number): number | null {
+    const viewport = this.viewportService.getTransform();
+    const node = this.nodeForProduct(productId, this.layoutService.getEngine().all());
+    const shift = this.heroDockShift();
+    if (!viewport || !node || shift <= 0) return null;
+    const width = node.width.targetValue ?? node.width.value ?? 0;
+    const height = node.height.targetValue ?? node.height.value ?? 0;
+    if (width <= 0 || height <= 0) return null;
+    const visible = width * Math.min(this.dockedHeroScale(width, height), viewport.maxScale);
+    const productRight = viewport.viewportWidth / 2 - shift + visible / 2;
+    return (viewport.viewportWidth - productRight - cardWidth) / 2;
+  }
+
   private heroDockShift(): number {
     const w = this.canvas?.clientWidth ?? 0;
     // Card column = 340 px card + 172 px right (margin + badge column) + 40 px inner gap.
@@ -921,17 +950,8 @@ export class ProductFinderController {
     const isMobile = screenWidth < 768;
     // Desktop: leave room BELOW the product for its caption (name + price)
     // — at 0.9 the caption fell off the bottom edge (120532).
-    const fillRatio = isMobile ? 0.6 : 0.78;
-    let targetScale = (screenHeight * fillRatio) / h;
-
-    // Desktop hero dock (design 2026-08-23): the dark card occupies the right
-    // ~480 px. The product must fit the stage LEFT of it — height alone let
-    // a 1.3:1 helmet grow to 900 px and run under the card.
     const dockShift = this.heroDockShift();
-    if (!isMobile && dockShift > 0 && w > 0) {
-      const leftStage = screenWidth - dockShift * 2; // width free of the card
-      targetScale = Math.min(targetScale, (leftStage * 0.78) / w);
-    }
+    let targetScale = isMobile ? (screenHeight * 0.6) / h : this.dockedHeroScale(w, h);
 
     // Phone: the card is a bottom sheet (48vh, see ProductOverlayModalV2).
     // The product has to fit the stage ABOVE it — 60 % of the full height

@@ -1187,6 +1187,9 @@ export default class App extends React.Component<Props, State> {
     return { centerX: box.left + anchor.centerX, bottom: box.top + anchor.bottom };
   };
 
+  private getDockInset = (productId: string, cardWidth: number): number | null =>
+    this.controller.getDockInset(productId, cardWidth);
+
   private isHiResReady = (storageId: number): boolean => {
     const ready = (i?: HTMLImageElement | null) => !!(i && i.complete && i.naturalWidth > 0);
     if (ready(this.heroHiResCache.get(storageId))) return true;
@@ -4609,6 +4612,7 @@ export default class App extends React.Component<Props, State> {
                 onImageSelect={this.handleDialogImageSelect}
                 isHiResReady={this.isHiResReady}
                 getStageAnchor={this.getStageAnchor}
+                getDockInset={this.getDockInset}
                 onShowDetails={() => this.setState({ shouldShowV4Dialog: true })}
                 onStepProduct={this.stepCardProduct}
                 stepPosition={this.cardStepPosition()}
