@@ -64,7 +64,8 @@ export class ProductLabelRenderer {
     for (const field of fields) {
       switch (field) {
         case 'name': {
-          let name = (product.name || '').toUpperCase().replace(/O'NEAL\s*/gi, '').trim();
+          const plain = (product.name || '').replace(/O'NEAL\s*/gi, '').trim();
+          const name = theme.headingCase === 'uppercase' ? plain.toUpperCase() : plain;
           if (name) lines.push({ text: name, font: `600 ${nameSize}px ${font}`, color: theme.labelName });
           break;
         }

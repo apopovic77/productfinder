@@ -21,7 +21,7 @@
 .b2bs-ok { background: rgb(var(--c-ok) / 0.15); border: 1px solid rgb(var(--c-ok) / 0.4); border-radius: calc(8px * var(--r)); padding: 8px 12px; font-size: 13px; }
 .b2bs-link { background: none; border: 0; padding: 0; color: rgb(var(--c-mark)); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .b2bs-sub { font-size: 11px; color: rgb(var(--c-muted)); margin-top: 2px; }
-.b2bs-h { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: rgb(var(--c-muted)); margin: 14px 0 4px; }
+.b2bs-h { font-size: 13px; text-transform: var(--label-case); letter-spacing: calc(0.05em * var(--track)); color: rgb(var(--c-muted)); margin: 14px 0 4px; }
 
 .b2b-order-status.b2bs-st-open { background: rgb(var(--c-warn) / 0.35); }
 .b2b-order-status.b2bs-st-partially_delivered { background: rgb(var(--c-info) / 0.35); }

@@ -25,6 +25,9 @@ Das Aussehen steht an einer Stelle: `src/theme/`. Komponenten nennen keine feste
 - Farben als Rolle mit Deckkraft: `rgb(var(--c-ink) / 0.6)`. `--c-ink` ist Text, Linie und Auflage auf einer Fläche; `--c-on-…` ist Text auf der jeweiligen Farbe.
 - Fest bleiben nur: Text und Abdunklung auf Fotos, Abdunklung hinter Dialogen, echte Produktfarben.
 - Ecken: `calc(8px * var(--r))`, im Produktdialog `--pom-r-lg`, `--pom-r`, `--pom-r-sm`.
+- Schreibweise und Sperrung: `text-transform: var(--label-case)`, `letter-spacing: calc(0.08em * var(--track))`. Im Theme `shop` bleiben nur Navigation und Knöpfe groß geschrieben.
+- Poppins gibt es wie auf oneal.eu nur als Light, Medium und SemiBold; die Schriftbereiche in `themes.css` lenken jede andere Angabe darauf.
+- Auswahl an Bildern im Theme `shop`: Strich darunter, kein Rahmen.
 - Schatten: `rgb(0 0 0 / calc(0.35 * var(--shadow)))`.
 - Canvas: `canvasTheme()` im Renderer lesen, nie Werte zwischenspeichern.
 

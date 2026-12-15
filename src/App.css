@@ -242,7 +242,7 @@ body {
   font-size: 14px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.9);
-  letter-spacing: 0.02em;
+  letter-spacing: calc(0.02em * var(--track));
   white-space: nowrap;
 }
 
@@ -295,8 +295,8 @@ body {
   color: rgba(255, 255, 255, 0.48);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.08em * var(--track));
+  text-transform: var(--label-case);
 }
 
 .pf-header-select,
@@ -323,8 +323,8 @@ body {
   color: rgb(var(--c-bar-ink) / 0.9);
   font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.04em * var(--track));
+  text-transform: var(--label-case);
   line-height: 1;
 }
 .pf-header-select .custom-select-trigger:hover { background: rgb(var(--c-bar-ink) / 0.08); }
@@ -402,8 +402,8 @@ body {
 .pf-header-breadcrumb {
   font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.06em * var(--track));
+  text-transform: var(--label-case);
   color: rgb(var(--c-bar-ink) / 0.62);
   cursor: pointer;
   white-space: nowrap;
@@ -864,8 +864,8 @@ body {
 
 .pf-bottom-label {
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  text-transform: var(--label-case);
+  letter-spacing: calc(0.1em * var(--track));
   color: rgba(0, 0, 0, 0.6);
   font-weight: 600;
 }
@@ -1281,8 +1281,8 @@ body {
   padding: 8px 20px;
   font-size: 13px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: var(--label-case);
+  letter-spacing: calc(0.05em * var(--track));
   cursor: pointer;
   transition: all 0.2s;
   color: white;
@@ -1319,8 +1319,8 @@ body {
   color: white;
   font-size: 14px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: var(--label-case);
+  letter-spacing: calc(0.05em * var(--track));
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -1392,8 +1392,8 @@ body {
 .pf-cart-item-variant {
   font-size: 11px;
   color: rgba(75, 85, 99, 0.9);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: var(--label-case);
+  letter-spacing: calc(0.05em * var(--track));
 }
 
 .pf-cart-item-price {
@@ -1553,8 +1553,8 @@ body {
 .pf-tooltip-discipline {
   font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  text-transform: var(--label-case);
+  letter-spacing: calc(0.08em * var(--track));
   color: rgba(17, 24, 39, 0.6);
   margin-bottom: 6px;
 }
@@ -1575,8 +1575,8 @@ body {
 .pf-tooltip-hint {
   font-size: 11px;
   color: rgba(17, 24, 39, 0.5);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  text-transform: var(--label-case);
+  letter-spacing: calc(0.08em * var(--track));
   border-top: 1px solid rgba(0, 0, 0, 0.05);
   padding-top: 6px;
   margin-top: 8px;
@@ -1728,7 +1728,7 @@ body {
 
   .pf-bottom-label {
     font-size: 0.9rem;
-    letter-spacing: 0.1em;
+    letter-spacing: calc(0.1em * var(--track));
     color: rgba(255, 255, 255, 0.7);
     margin: 0;
   }
@@ -1887,8 +1887,8 @@ body {
   margin: 0 0 4px;
   font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.02em * var(--track));
+  text-transform: var(--label-case);
 }
 
 .quicksearch-header p {
@@ -1909,8 +1909,8 @@ body {
 
 .quicksearch-label {
   font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.18em * var(--track));
+  text-transform: var(--label-case);
   color: rgb(var(--c-ink) / 0.75);
 }
 
@@ -2144,8 +2144,8 @@ body {
 .pf-mobile-pivot-label {
   color: rgb(var(--c-ink) / 0.4);
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  text-transform: var(--label-case);
+  letter-spacing: calc(1px * var(--track));
   margin-bottom: 10px;
 }
 
@@ -2285,7 +2285,7 @@ body {
   z-index: 3;
   font-family: var(--f-body);
   font-size: 14px;
-  letter-spacing: 0.12em;
+  letter-spacing: calc(0.12em * var(--track));
   color: rgba(17, 17, 17, 0.45);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
@@ -2419,8 +2419,8 @@ body {
   color: rgb(var(--c-ink) / 0.85);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.06em * var(--track));
+  text-transform: var(--label-case);
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
@@ -2465,7 +2465,7 @@ body {
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   background: #fff;
 }
-.pf-search-panel-title { font-size: 14px; font-weight: 800; color: #111; letter-spacing: 0.02em; }
+.pf-search-panel-title { font-size: 14px; font-weight: 800; color: #111; letter-spacing: calc(0.02em * var(--track)); }
 .pf-search-panel-sub, .pf-search-panel-term { font-weight: 500; color: rgba(17, 17, 17, 0.55); }
 .pf-search-panel-actions { display: flex; align-items: center; gap: 8px; }
 .pf-search-panel-apply {
@@ -2476,8 +2476,8 @@ body {
   color: rgb(var(--c-on-accent));
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.04em * var(--track));
+  text-transform: var(--label-case);
   cursor: pointer;
 }
 .pf-search-panel-apply:hover { background: rgb(var(--c-accent-press)); }
@@ -2521,7 +2521,7 @@ body {
   overflow: hidden;
 }
 .pf-search-tile-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.pf-search-tile-cat { font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(17, 17, 17, 0.45); margin-top: 4px; }
+.pf-search-tile-cat { font-size: 9.5px; font-weight: 700; letter-spacing: calc(0.1em * var(--track)); text-transform: var(--label-case); color: rgba(17, 17, 17, 0.45); margin-top: 4px; }
 .pf-search-tile-name {
   font-size: 12px;
   font-weight: 700;
@@ -2704,7 +2704,7 @@ body {
   background: rgb(var(--c-pop)); border: 1px solid rgb(var(--c-ink) / 0.14);
   box-shadow: 0 14px 40px rgb(0 0 0 / calc(0.45 * var(--shadow)));
 }
-.pf-split-pill-menu-title { padding: 6px 10px 4px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+.pf-split-pill-menu-title { padding: 6px 10px 4px; font-size: 10px; letter-spacing: calc(0.08em * var(--track)); text-transform: var(--label-case); opacity: 0.6; }
 .pf-split-pill-option { all: unset; cursor: pointer; padding: 8px 10px; border-radius: calc(8px * var(--r)); font-size: 13px; }
 .pf-split-pill-option:hover { background: rgb(var(--c-ink) / 0.08); }
 .pf-split-pill-option.active { color: rgb(var(--c-accent-text)); }
@@ -2722,7 +2722,7 @@ body {
 }
 @keyframes pf-saved-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 .pf-saved-head { display: flex; align-items: center; justify-content: space-between; }
-.pf-saved-head h2 { margin: 0; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+.pf-saved-head h2 { margin: 0; font-size: 15px; letter-spacing: calc(0.08em * var(--track)); text-transform: var(--label-case); }
 .pf-saved-close, .pf-saved-delete {
   all: unset; cursor: pointer; width: 26px; height: 26px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center; font-size: 17px;
@@ -2769,7 +2769,7 @@ body {
 /* Meine Auswahl: Lieblingsprodukte ueber den Outfits (owner 2026-10-23) */
 .pf-saved-section { margin-bottom: 18px; }
 .pf-saved-subhead { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; }
-.pf-saved-subhead h3 { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.pf-saved-subhead h3 { margin: 0; font-size: 12px; letter-spacing: calc(0.08em * var(--track)); text-transform: var(--label-case); opacity: 0.8; }
 .pf-saved-subhead h3 span { opacity: 0.5; margin-left: 4px; }
 .pf-saved-showall { border: 1px solid rgb(var(--c-ink) / 0.25); background: none; color: inherit; border-radius: calc(999px * var(--r)); padding: 3px 10px; font-size: 11px; cursor: pointer; }
 .pf-saved-showall:hover { border-color: rgb(var(--c-accent)); }
