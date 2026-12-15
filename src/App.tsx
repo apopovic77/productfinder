@@ -1,8 +1,9 @@
 import { Icon } from './components/Icon';
-import { ThemePicker, ThemeSwitch } from './theme/ThemeSwitch';
+import { ThemePicker } from './theme/ThemeSwitch';
 import type { StageAnchor } from './components/StageViewDots';
 import React, { lazy, Suspense } from 'react';
 import './App.css';
+import './components/Header.css';
 import { CartView } from './components/cart/CartView';
 import {
   B2B_LIVE_ORDERS, b2bCreateOrder, b2bFetchPrices, b2bLogin, b2bLogout, b2bValidateSession,
@@ -81,7 +82,8 @@ import { createPortal } from 'react-dom';
 import { fetchFacets, fetchProductById } from './data/ProductRepository';
 import { ProductFinderRealtimeSurface } from './components/ProductFinderRealtimeSurface';
 import { SeriesSelectionGate, type SeriesGateEntry } from './components/SeriesSelectionGate';
-import { FullModeIcon, fullModeHref, fullModeLabel, isFullFinderMode } from './components/FullModeToggle';
+import { HeaderMenu } from './components/HeaderMenu';
+import { fullModeHref, fullModeLabel, isFullFinderMode } from './components/FullModeToggle';
 import { resolveCatalogFlow, resolveVoiceModel } from './config/CatalogEntryConfig';
 import { initPfTrace } from './utils/pfTrace';
 import { FacetIcon } from './components/FacetIcon';
@@ -2823,6 +2825,8 @@ export default class App extends React.Component<Props, State> {
         break;
       case 'Enter':
       case ' ':
+        // Knoepfe und Links mit Fokus loesen sich selbst aus
+        if ((e.target as HTMLElement).closest('button, a, [role="button"]')) return;
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < filteredProducts.length) {
           const product = filteredProducts[focusedIndex];
@@ -3624,7 +3628,7 @@ export default class App extends React.Component<Props, State> {
           </div>
           <div className="pf-header-search">
             <div className="pf-header-search-inner">
-              <svg className="pf-header-search-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <span className="pf-header-search-icon"><Icon name="search" size={16} strokeWidth={1.8} /></span>
               <input
                 type="text"
                 className="pf-header-search-input"
@@ -3633,6 +3637,34 @@ export default class App extends React.Component<Props, State> {
                 onChange={(e) => this.handleFooterSearchChange(e.target.value)}
                 onKeyDown={this.handleFooterSearchKeyDown}
               />
+              {/* Smart Search (tippen) und Sprechen (Sprachberater) sind zwei
+                  Funktionen (owner 2026-10-21); beide suchen, darum sitzen sie
+                  im Suchfeld (owner 2026-12-15, media 141461). */}
+              {!this.isMobileLayout() && (
+                <div className="pf-header-search-tools">
+                  <button
+                    type="button"
+                    className={`pf-header-btn pf-header-ai-btn ${this.state.smartJob?.status === 'running' ? 'pf-smart-running' : ''}`}
+                    onClick={() => this.setState({ isQuickSearchOpen: true })}
+                    title="Smart Search — beschreiben, was du suchst (F3)"
+                    aria-label="Smart Search"
+                  >
+                    <Icon name="sparkle" />
+                  </button>
+                  {this.props.realtimeDemoAvailable && (
+                    <button
+                      type="button"
+                      className={`pf-header-btn pf-header-speak-btn ${this.state.realtimeShortcutEnabled ? 'active' : ''}`}
+                      onClick={() => this.setState(prev => ({ realtimeShortcutEnabled: !prev.realtimeShortcutEnabled }))}
+                      title={this.state.realtimeShortcutEnabled ? 'Sprachberater beenden' : 'Sprachberater starten — mit der KI sprechen'}
+                      aria-pressed={this.state.realtimeShortcutEnabled}
+                      aria-label="Sprechen"
+                    >
+                      <Icon name="mic" />
+                    </button>
+                  )}
+                </div>
+              )}
               {footerSearchTerm.trim().length > 0 && createPortal((() => {
                 // Suchergebnis als MATRIX ueber die volle Seitenbreite (owner
                 // 2026-08-26): Bild + Name + Preis pro Kachel, unter dem
@@ -3682,14 +3714,14 @@ export default class App extends React.Component<Props, State> {
             </div>
           </div>
           <div className="pf-header-actions">
+            <div className="pf-header-group">
             {(layoutMode === 'pivot' || layoutMode === 'lanes') && (
               <>
-                <div className="pf-header-select-group">
                   <CustomSelect
-                    className="pf-header-select pf-header-dimension-select"
+                    className="pf-header-select"
                     title={this.ui.groupBy}
                     menuMinWidth={210}
-                    icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>}
+                    icon={<Icon name="layers" />}
                     value={pivotDimension}
                     onChange={(value) => this.handleDimensionClick(value as GroupDimension)}
                     options={[
@@ -3704,15 +3736,13 @@ export default class App extends React.Component<Props, State> {
                         .map(dim => ({ value: dim, label: getDimensionLabel(dim), icon: <FacetIcon iconKey={dimensionIconKey(dim)} /> })),
                     ]}
                   />
-                </div>
                 {/* Groessenfilter entfernt (owner 2026-10-23: "finde ich komisch");
                     Groesse bleibt als Gruppierung waehlbar. */}
-                <div className="pf-header-select-group">
                   <CustomSelect
-                    className="pf-header-select pf-header-sort-select"
+                    className="pf-header-select"
                     title={this.ui.sort}
                     menuMinWidth={180}
-                    icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4v16M3 16l4 4 4-4"/><path d="M17 20V4M13 8l4-4 4 4"/></svg>}
+                    icon={<Icon name="sort" />}
                     value={sortMode}
                     onChange={(value) => this.setState({
                       sortMode: value as SortMode,
@@ -3734,7 +3764,6 @@ export default class App extends React.Component<Props, State> {
                       { value: 'color-desc', label: `${this.ui.color} ↓` },
                     ]}
                   />
-                </div>
               </>
             )}
             {(() => { const grouped = this.controller.isHeroRootOverview();
@@ -3754,9 +3783,7 @@ export default class App extends React.Component<Props, State> {
                 }}
                 title="Pivot-Spalten"
               >
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <path d="M5 20V9M12 20V4M19 20v-7"/><path d="M3 20h18"/>
-                </svg>
+                <Icon name="columns" />
               </button>
               <button
                 type="button"
@@ -3771,30 +3798,18 @@ export default class App extends React.Component<Props, State> {
                 }}
                 title="Grouped View"
               >
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>
-                </svg>
+                <Icon name="grid" />
               </button>
             </div>
             ); })()}
-            {/* Desktop: the right pane is gone (owner, 2026-08-23 — it only took
-                space; back is the breadcrumb, dimension/sort already live here).
-                Its two functions move up: AI search and the cart. */}
-            {/* Händler-Login im Header (owner 2026-09-11): Konto-Zustand sichtbar,
-                Dialog statt Formular im Warenkorb. */}
             {/* Vollmodus (owner 2026-09-22): geführt starten, aber jederzeit
                 in den vollen Finder mit allen Produkten — und zurück. */}
-            {(() => { const targetFull = !isFullFinderMode(); return (
-            <a
-              className={`pf-header-btn pf-header-full-mode-btn ${!targetFull ? 'active' : ''}`}
-              href={fullModeHref(targetFull)}
-              title={`${fullModeLabel(targetFull)}: ${targetFull ? 'Finder mit allen Produkten öffnen' : 'Zurück zur geführten Auswahl'}`}
-              aria-label={fullModeLabel(targetFull)}
-            >
-              {/* Nur Symbol (owner 2026-10-23): der Text steht im Tooltip */}
-              <FullModeIcon full={targetFull} />
-            </a>
-            ); })()}
+            <HeaderMenu label={this.ui.more} appearance={this.ui.appearance}
+              link={{ label: fullModeLabel(!isFullFinderMode()), href: fullModeHref(!isFullFinderMode()) }} />
+            </div>
+            <div className="pf-header-group">
+            {/* Händler-Login im Header (owner 2026-09-11): Konto-Zustand sichtbar,
+                Dialog statt Formular im Warenkorb. */}
             <button
               type="button"
               className={`pf-header-btn pf-header-dealer-btn ${this.state.b2bSession ? 'active' : ''}`}
@@ -3806,48 +3821,10 @@ export default class App extends React.Component<Props, State> {
                 : this.ui.dealerLoginShop}
               aria-label={this.state.b2bSession ? this.ui.dealerAccount : this.ui.dealerLogin}
             >
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>
+              <Icon name="user" />
             </button>
-            {/* Am Handy startet das Personen-Icon den Sprachberater, am
-                Desktop der Knopf "Sprechen" neben Smart Search. */}
-            {this.isMobileLayout() && (
-              <button
-                type="button"
-                className={`pf-header-btn pf-header-voice-btn ${this.state.realtimeShortcutEnabled ? 'active' : ''}`}
-                onClick={() => this.setState(prev => ({ realtimeShortcutEnabled: !prev.realtimeShortcutEnabled }))}
-                title={this.state.realtimeShortcutEnabled ? 'Sprachberater ausblenden' : 'Sprachberater starten'}
-                aria-pressed={this.state.realtimeShortcutEnabled}
-              >
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-              </button>
-            )}
             {!this.isMobileLayout() && (
               <>
-                {/* Smart Search (tippen) und Sprechen (Sprachberater) getrennt
-                    (owner 2026-10-21, media 131707): ein "Ask AI" mit beidem
-                    vermischte zwei Funktionen. */}
-                <button
-                  type="button"
-                  className={`pf-header-btn pf-header-ai-btn ${this.state.smartJob?.status === 'running' ? 'pf-smart-running' : ''}`}
-                  onClick={() => this.setState({ isQuickSearchOpen: true })}
-                  title="Smart Search — beschreiben, was du suchst (F3)"
-                  aria-label="Smart Search"
-                >
-                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
-                </button>
-                {this.props.realtimeDemoAvailable && (
-                  <button
-                    type="button"
-                    className={`pf-header-btn pf-header-ai-btn pf-header-speak-btn ${this.state.realtimeShortcutEnabled ? 'active' : ''}`}
-                    onClick={() => this.setState(prev => ({ realtimeShortcutEnabled: !prev.realtimeShortcutEnabled }))}
-                    title={this.state.realtimeShortcutEnabled ? 'Sprachberater beenden' : 'Sprachberater starten — mit der KI sprechen'}
-                    aria-pressed={this.state.realtimeShortcutEnabled}
-                    aria-label="Sprechen"
-                  >
-                    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg>
-                  </button>
-                )}
-                <ThemeSwitch className="pf-header-btn pf-theme-switch" />
                 <button
                   type="button"
                   className={`pf-header-btn pf-header-saved-btn ${this.state.savedOutfitsOpen ? 'active' : ''}`}
@@ -3855,7 +3832,7 @@ export default class App extends React.Component<Props, State> {
                   title={`${this.ui.mySelection}: ${this.state.savedOutfits.length} ${this.ui.outfits}, ${this.state.favoriteIds.length} ${this.ui.favorites}`}
                   aria-label={this.ui.mySelection}
                 >
-                  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  <Icon name="bookmark" />
                   {this.state.savedOutfits.length + this.state.favoriteIds.length > 0 && <span className="pf-header-cart-count">{this.state.savedOutfits.length + this.state.favoriteIds.length}</span>}
                 </button>
                 <button
@@ -3864,7 +3841,7 @@ export default class App extends React.Component<Props, State> {
                   onClick={() => this.setState({ cartPanelOpen: true })}
                   title={cartItems.length ? this.ui.positions(cartItems.length) : this.ui.cartEmpty}
                 >
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+                  <Icon name="cart" />
                   {/* Stueckzahl statt Positionen: jedes Add to Cart zaehlt sichtbar hoch */}
                   {cartItems.length > 0 && (() => {
                     const units = cartItems.reduce((sum, it) => sum + Object.values(it.sizes || {}).reduce((a, b) => a + (Number(b) || 0), 0), 0);
@@ -3873,6 +3850,7 @@ export default class App extends React.Component<Props, State> {
                 </button>
               </>
             )}
+            </div>
           </div>
           {/* Mobile: hamburger menu + gear */}
           <div className="pf-mobile-icons">

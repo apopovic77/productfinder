@@ -7,7 +7,7 @@ Das Aussehen steht an einer Stelle: `src/theme/`. Komponenten nennen keine feste
 | `themes.css` | je Theme ein Block `[data-theme="…"]` mit Farben, Schriften, Ecken, Verläufen |
 | `theme.ts` | Liste der Themes, Auswahl und Merken, dazu die Werte der gezeichneten Bühne (Canvas) |
 | `shop.css` | Feinschliff für das Theme `shop`, der über Werte hinausgeht (Suche als Linie, Größenfelder) |
-| `ThemeSwitch.tsx` | Umschalter im Kopf, im Einstieg und im Handy-Menü |
+| `ThemeSwitch.tsx` | Umschalter im Einstieg und im Handy-Menü; im Finder steht die Wahl im Menü „Mehr“ (`components/HeaderMenu.tsx`) |
 
 ## Themes
 
@@ -17,7 +17,7 @@ Das Aussehen steht an einer Stelle: `src/theme/`. Komponenten nennen keine feste
 ## Umschalten
 
 - Link: `?theme=shop` bzw. `?theme=racing`. Die Wahl merkt sich der Browser (`localStorage pf.theme`).
-- Umschalter (Halbkreis-Symbol): erscheint erst, wenn ein Theme einmal über den Link oder das Dev-Overlay gewählt wurde. Händler sehen ihn nicht.
+- Umschalter (Halbkreis-Symbol bzw. „Aussehen“ im Menü „Mehr“): erscheint erst, wenn ein Theme einmal über den Link oder das Dev-Overlay gewählt wurde. Händler sehen ihn nicht.
 - Standard für alle: `DEFAULT_THEME` in `theme.ts`.
 
 ## Regeln

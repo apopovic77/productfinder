@@ -842,14 +842,14 @@
 
 /* Warenkorb-Menge am Groessen-Chip und Zusammenfassung darunter (owner
    2026-10-21, media 131730). */
-.pom-size-cart-qty {
+.pom-info-panel .pom-size-chip .pom-size-cart-qty {
   display: inline-block;
   min-width: 16px;
   margin-left: 6px;
   padding: 0 4px;
   border-radius: var(--pom-r);
   background: rgb(var(--c-accent));
-  color: rgb(var(--c-ink));
+  color: rgb(var(--c-on-accent));
   font-size: 10px;
   font-weight: 700;
   line-height: 16px;
@@ -860,7 +860,7 @@
   margin-top: 8px;
   font-size: 11px;
   font-weight: 600;
-  color: #ff9a4d;
+  color: rgb(var(--c-accent-text));
 }
 
 /* ---- Grosser Detaildialog 2.0 (owner 2026-10-21, Entwurf media 131799-131801):
@@ -1106,7 +1106,7 @@
 .pom-stage-feature { display: flex; flex-direction: column; gap: 4px; color: rgb(var(--c-ink)); }
 .pom-stage-feature strong { font-size: 13px; font-weight: 700; color: rgb(var(--c-ink)) !important; }
 .pom-stage-feature span:not(.pom-feature-ico) { font-size: 11.5px; color: rgb(var(--c-ink) / 0.55) !important; }
-.pom-feature-ico { display: inline-flex; width: 40px; height: 40px; color: rgb(var(--c-ink)); --icon-accent: #E8632B; }
+.pom-feature-ico { display: inline-flex; width: 40px; height: 40px; color: rgb(var(--c-ink)); --icon-accent: rgb(var(--c-icon-accent)); }
 .pom-feature-ico svg { width: 100%; height: 100%; }
 .pom-feature-ico-empty { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgb(var(--c-ink) / 0.3); }
 .pom-stage-flow .pom-stage-main .pf-zoom-box, .pom-stage-flow .pom-stage-main .pom-expanded-hero-img { background-color: transparent !important; }

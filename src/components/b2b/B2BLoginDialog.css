@@ -54,14 +54,8 @@
 }
 .pf-b2b-dialog-link { margin-left: auto; font-size: 12px; color: rgb(var(--c-muted)); text-decoration: underline; }
 
-/* Header-Button (Desktop + Handy) */
-.pf-header-dealer-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; }
-.pf-header-dealer-btn.active { color: #c6f542; border-color: rgba(198, 245, 66, 0.5); }
-.pf-header-dealer-btn .pf-header-dealer-label { font-size: 11px; font-weight: 700; letter-spacing: calc(0.02em * var(--track)); }
+/* Header-Button am Handy */
 .pf-mobile-dealer-btn.active { background: rgb(var(--c-mark) / 0.22); color: rgb(var(--c-mark)); }
-/* Header ist bei 1500px eng — Text erst ab 1700px, sonst nur Icon + Tooltip. */
-@media (max-width: 1699px) { .pf-header-dealer-btn .pf-header-dealer-label { display: none; } }
-.pf-header-dealer-btn { white-space: nowrap; }
 
 /* Konto-Menü unter dem Header-Icon (owner 2026-09-13: kein Konto-Dialog, Abmelden hier) */
 .pf-b2b-menu-backdrop { position: fixed; inset: 0; z-index: 10020; }

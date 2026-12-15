@@ -23,7 +23,7 @@ export function sanitizeInlineHtml(html: string): string {
       if (!/^https?:\/\//i.test(href)) return inner;
       const div = document.createElement('div');
       div.textContent = href;
-      return `<a href="${div.innerHTML}" target="_blank" rel="noopener noreferrer" style="color:#ff5a1f;text-decoration:underline;">${inner}</a>`;
+      return `<a href="${div.innerHTML}" target="_blank" rel="noopener noreferrer" style="color:rgb(var(--c-accent-text));text-decoration:underline;">${inner}</a>`;
     }
     return `<${el.tagName.toLowerCase()}>${inner}</${el.tagName.toLowerCase()}>`;
   };

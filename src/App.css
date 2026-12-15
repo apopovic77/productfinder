@@ -221,9 +221,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* One calm 56 px row (design reference 2026-08-23, storage 120474):
-     small uppercase trail, pill search, two quiet dropdowns, orange
-     Ask AI pill, cart icon. Nothing underlined, nothing boxed twice. */
+  /* Eine ruhige Zeile; Suche und Symbole stehen in components/Header.css */
   min-height: 48px;
   padding: 0 24px;
   background: rgb(var(--c-bar));
@@ -246,31 +244,10 @@ body {
   white-space: nowrap;
 }
 
-.pf-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  flex-shrink: 0; /* the actions must never be clipped; the search field gives way instead */
-}
-/* The header holds breadcrumbs, search, dimension, sort, grouping, view,
-   AI and cart. Below ~1300 px the labels go first, then the search
-   narrows to an icon-sized field; the breadcrumbs and the action buttons
-   are never clipped. */
-/* Laptop-Breite (owner 2026-10-23): schmalere Gruppieren-Auswahl, damit die
-   Breadcrumb-Leiste lesbar bleibt */
-@media (max-width: 1600px) {
-  .pf-header-dimension-select { width: 130px; }
-}
 @media (max-width: 1300px) {
-  .pf-header-search-inner { max-width: 220px; min-width: 120px; }
   .pf-header { padding: 0 16px; }
 }
 @media (max-width: 1120px) {
-  .pf-header-search-inner { min-width: 44px; max-width: 150px; }
-  .pf-header-search { margin: 0 8px; }
-  .pf-header-dimension-select { width: 120px; }
-  .pf-header-sort-select { width: 90px; }
   .pf-header-breadcrumbs { gap: 4px; margin-left: 8px; }
   .pf-header-breadcrumb { padding: 2px 3px; font-size: 12px; }
   /* Under 1120 px the full trail plus seven controls does not fit. The
@@ -281,85 +258,6 @@ body {
   .pf-header-breadcrumbs > .pf-catalog-breadcrumb:first-child + .pf-header-breadcrumb-sep,
   .pf-header-breadcrumbs > .pf-brand-breadcrumb,
   .pf-header-breadcrumbs > .pf-brand-breadcrumb + .pf-header-breadcrumb-sep { display: none; }
-  .pf-header-btn, .pf-header-actions > button { padding: 0 8px; font-size: 12px; }
-  .pf-header-actions { gap: 4px; }
-}
-
-.pf-header-select-group {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.pf-header-control-label {
-  color: rgba(255, 255, 255, 0.48);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: calc(0.08em * var(--track));
-  text-transform: var(--label-case);
-}
-
-.pf-header-select,
-.pf-header-select.custom-select {
-  /* CustomSelect ships min-width: 180px; it silently won over the 142/104 px
-     header widths below and made each group 180 px wide. */
-  min-width: 0;
-}
-
-.pf-header-dimension-select {
-  width: 142px;
-}
-
-.pf-header-sort-select {
-  width: 104px;
-}
-
-.pf-header-select .custom-select-trigger {
-  min-height: 32px;
-  padding: 0 6px 0 8px;
-  border: none;
-  border-radius: calc(6px * var(--r));
-  background: transparent;
-  color: rgb(var(--c-bar-ink) / 0.9);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: calc(0.04em * var(--track));
-  text-transform: var(--label-case);
-  line-height: 1;
-}
-.pf-header-select .custom-select-trigger:hover { background: rgb(var(--c-bar-ink) / 0.08); }
-
-.pf-header-select .custom-select-trigger:hover {
-  background: rgb(var(--c-bar-ink) / 0.18);
-  border-color: rgb(var(--c-bar-ink) / 0.42);
-}
-
-.pf-header-select .custom-select-arrow {
-  width: 14px;
-  height: 14px;
-}
-
-.pf-header-btn {
-  padding: 4px 10px;
-  font-size: 11px;
-  font-weight: 600;
-  border: 1px solid rgb(var(--c-bar-ink) / 0.3);
-  border-radius: calc(4px * var(--r));
-  background: rgb(var(--c-bar-ink) / 0.1);
-  color: rgb(var(--c-bar-ink) / 0.7);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.pf-header-btn:hover {
-  background: rgb(var(--c-bar-ink) / 0.2);
-  color: rgb(var(--c-bar-ink) / 0.9);
-}
-
-.pf-header-btn.active {
-  background: rgba(255, 140, 0, 0.3);
-  border-color: rgba(255, 140, 0, 0.6);
-  color: #ff8c00;
 }
 
 .pf-header-breadcrumbs {
@@ -382,9 +280,6 @@ body {
      schrumpfen, sie scrollt ohnehin. Die Mindestbreite sitzt am Eltern-
      element: an der Leiste selbst lief sie rechts ueber die Suche. */
   .pf-header-left { min-width: 300px; }
-}
-@media (min-width: 1024px) and (max-width: 1600px) {
-  .pf-header .pf-header-search-inner { min-width: 96px; max-width: 200px; }
 }
 .pf-header-breadcrumbs > * { flex-shrink: 0; }
 /* Links ausblenden, sobald aeltere Ebenen verdeckt sind */
@@ -523,25 +418,7 @@ body {
     height: 18px;
   }
 
-  .pf-header-search {
-    min-width: 0;
-  }
-
-  .pf-header-search-inner,
-  .pf-header-search-input {
-    min-width: 0;
-    box-sizing: border-box;
-  }
-
-  .pf-header-search-input {
-    font-size: 16px !important;
-  }
-
   .pf-header-title {
-    display: none;
-  }
-
-  .pf-header-actions {
     display: none;
   }
 
@@ -551,11 +428,6 @@ body {
 
   .pf-mobile-icons {
     display: flex !important;
-  }
-
-  .pf-header-btn {
-    padding: 4px 8px;
-    font-size: 10px;
   }
 
   .pf-header-breadcrumbs {
@@ -1041,113 +913,6 @@ body {
 }
 .pf-header-logo { flex-shrink: 0; }
 
-.pf-header-search {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.pf-header-search-inner {
-  position: relative;
-  width: 100%;
-  min-width: 160px; /* two more header buttons since the side pane went; keep the field usable */
-  max-width: 300px;
-}
-.pf-header-search { margin: 0 28px 0 12px; min-width: min-content; } /* nie schmaler als das Feld: es ragte sonst links ueber die Breadcrumbs (2026-10-23) */
-
-.pf-header-search-input {
-  width: 100%;
-  padding: 6px 12px;
-  border-radius: calc(999px * var(--r));
-  border: 1px solid rgb(var(--c-bar-ink) / 0.2);
-  background: rgb(var(--c-bar-ink) / 0.15);
-  color: rgb(var(--c-bar-ink));
-  font-size: 13px;
-  backdrop-filter: blur(6px);
-}
-
-.pf-header-search-input::placeholder {
-  color: rgb(var(--c-bar-ink) / 0.6);
-}
-
-.pf-header-search-results {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  width: 100%;
-  max-height: 220px;
-  overflow-y: auto;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
-  display: flex;
-  flex-direction: column;
-  z-index: 120;
-}
-
-.pf-header-search-result {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  border: none;
-  background: transparent;
-  color: #111827;
-  cursor: pointer;
-  text-align: left;
-}
-
-.pf-header-search-result:hover {
-  background: rgba(17, 24, 39, 0.08);
-}
-
-.pf-header-search-name {
-  font-size: 13px;
-  font-weight: 600;
-  flex: 1;
-  margin-right: 12px;
-}
-
-.pf-header-search-price {
-  font-size: 12px;
-  color: rgba(55, 65, 81, 0.9);
-}
-
-.pf-header-search-empty {
-  padding: 12px 14px;
-  font-size: 12px;
-  color: rgba(55, 65, 81, 0.7);
-}
-
-.pf-header-search-filter-action {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  border: none;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(42, 168, 239, 0.12);
-  color: #0b6bbd;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  text-align: left;
-}
-
-.pf-header-search-filter-action:hover {
-  background: rgba(42, 168, 239, 0.22);
-}
-
-.pf-header-search-filter-hint {
-  font-size: 10px;
-  font-weight: 500;
-  opacity: 0.7;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.06);
-}
-
 .pf-search-filter-chip {
   display: inline-flex;
   align-items: center;
@@ -1155,9 +920,9 @@ body {
   margin-left: 10px;
   padding: 3px 4px 3px 8px;
   border-radius: calc(12px * var(--r));
-  background: rgba(42, 168, 239, 0.22);
-  border: 1px solid rgba(42, 168, 239, 0.5);
-  color: #fff;
+  background: rgb(var(--c-info) / 0.12);
+  border: 1px solid rgb(var(--c-info) / 0.5);
+  color: rgb(var(--c-bar-ink));
   font-size: 12px;
   font-weight: 500;
 }
@@ -1182,8 +947,8 @@ body {
   height: 18px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  background: rgb(var(--c-bar-ink) / 0.14);
+  color: rgb(var(--c-bar-ink));
   font-size: 14px;
   line-height: 1;
   cursor: pointer;
@@ -1191,7 +956,7 @@ body {
 }
 
 .pf-search-filter-chip-close:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgb(var(--c-bar-ink) / 0.28);
 }
 
 .pf-ai-result-count {
@@ -1229,7 +994,6 @@ body {
   flex-direction: column;
   gap: 8px;
 }
-
 
 .pf-bottom-groups {
   display: flex;
@@ -1828,9 +1592,6 @@ body {
   }
 }
 
-
-
-
 .quicksearch-wrapper {
   position: fixed;
   pointer-events: none;
@@ -2231,50 +1992,10 @@ body {
   -webkit-tap-highlight-color: transparent;
   box-shadow: 0 6px 18px rgb(0 0 0 / calc(0.35 * var(--shadow)));
 }
-.pf-hero-arrow:hover { background: rgb(var(--c-accent)); border-color: rgb(var(--c-accent)); }
-.pf-hero-arrow:active { background: rgb(var(--c-arrow)); }
+.pf-hero-arrow:hover { background: rgb(var(--c-accent)); border-color: rgb(var(--c-accent)); color: rgb(var(--c-on-accent)); }
+.pf-hero-arrow:active { background: rgb(var(--c-arrow)); color: rgb(var(--c-on-arrow)); }
 .pf-hero-arrow-prev { left: 14px; }
 .pf-hero-arrow-next { right: 14px; }
-
-/* Header buttons that replaced the desktop side pane (Ask AI, cart) */
-.pf-header-btn {
-  height: 32px;
-  padding: 0 13px;
-  border-radius: calc(999px * var(--r));
-  border: 1px solid transparent;
-  background: transparent;
-  color: rgb(var(--c-bar-ink));
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.pf-header-btn:hover { background: rgb(var(--c-bar-ink) / 0.16); }
-.pf-header-btn:focus-visible { outline: 2px solid rgb(var(--c-accent-text)); outline-offset: 2px; }
-.pf-header-ai-btn { background: rgb(var(--c-accent)); color: rgb(var(--c-on-accent)); font-weight: 700; }
-.pf-header-ai-btn:hover { background: rgb(var(--c-accent-hover)); }
-.pf-header-cart-btn { position: relative; padding: 0 8px; }
-.pf-header-voice-btn { padding: 0 8px; }
-.pf-header-voice-btn.active { color: #c6f542; }
-.pf-header-cart-btn svg { width: 20px; height: 20px; }
-.pf-header-cart-btn.has-items { color: rgb(var(--c-bar-ink)); }
-.pf-header-cart-count {
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: calc(9px * var(--r));
-  background: rgb(var(--c-badge));
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  display: inline-grid;
-  place-items: center;
-  font-variant-numeric: tabular-nums;
-}
 
 /* Hero mode (desktop) footer, as in the design reference: counter
    bottom-left beneath the arrow, dots centred. */
@@ -2290,7 +2011,7 @@ body {
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
-.pf-hero-counter b { color: #e3261b; font-weight: 700; }
+.pf-hero-counter b { color: rgb(var(--c-badge)); font-weight: 700; }
 @media (min-width: 768px) {
   .pf-hero-arrow { width: 56px; height: 56px; min-width: 56px; font-size: 34px; bottom: 28px; }
   .pf-hero-counter { bottom: 22px; left: 32px; }
@@ -2300,45 +2021,6 @@ body {
      card ends 88 px above the bottom, the arrows sit in that strip. */
   .pf-hero-arrow-next { right: 28px; }
 }
-
-/* Header search: pill with a magnifier, light on black (reference 120474) */
-.pf-header-search-inner { position: relative; }
-.pf-header-search-icon {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: rgb(var(--c-bar-ink) / 0.55);
-  pointer-events: none;
-}
-.pf-header-search-input {
-  padding: 7px 36px 7px 16px;
-  /* width:100% + 52 px padding overflowed the 300 px pill by 54 px and sat
-     on top of the magnifier (measured: input 354 wide in a 300 container) */
-  box-sizing: border-box;
-  border: 1px solid rgb(var(--c-bar-ink) / 0.12);
-  background: rgb(var(--c-bar-ink) / 0.1);
-  font-size: 13px;
-}
-.pf-header-search-icon { z-index: 1; }
-.pf-header-search-input:focus { outline: none; border-color: rgb(var(--c-bar-ink) / 0.4); background: rgb(var(--c-bar-ink) / 0.14); }
-
-/* View toggles as quiet icon buttons; an active state is a filled pill */
-.pf-header-actions > .pf-header-btn:not(.pf-header-ai-btn):not(.pf-header-cart-btn) {
-  width: 36px;
-  padding: 0;
-  justify-content: center;
-  color: rgb(var(--c-bar-ink) / 0.75);
-}
-.pf-header-actions > .pf-header-btn.active { background: rgb(var(--c-bar-ink) / 0.14); color: rgb(var(--c-bar-ink)); }
-.pf-header-actions { gap: 4px; }
-.pf-header-select-group + .pf-header-select-group { margin-left: 2px; }
-.pf-header-ai-btn { margin-left: 8px; }
-/* Sprechen neben Smart Search: gleiche Groesse, aber zurueckhaltend, damit
-   die zwei Funktionen nicht wie ein Knopf aussehen (owner 2026-10-21). */
-.pf-header-speak-btn { margin-left: 6px; background: transparent; border: 1px solid rgb(var(--c-bar-ink) / 0.35); }
-.pf-header-speak-btn:hover { background: rgb(var(--c-bar-ink) / 0.12); }
-.pf-header-actions > .pf-header-btn.pf-header-speak-btn.active { background: rgb(var(--c-voice)); border-color: rgb(var(--c-voice)); color: rgb(var(--c-on-voice)); }
 
 .pf-hero-arrow:disabled {
   opacity: 0.25;
@@ -2434,11 +2116,6 @@ body {
 /* Quest-/Ray-Pointer: pointerenter oeffnet per Klasse — uebersteuert die
    Touch-Sperre, denn ein Ray IST ein hovernder Pointer (owner 2026-08-25). */
 .pf-crumb-wrap.pf-crumb-open .pf-crumb-menu { display: flex !important; }
-
-/* Sicht-Switch Pivot-Spalten <-> Grouped View (owner 2026-08-25, 120646) */
-.pf-view-switch { display: inline-flex; gap: 2px; padding: 2px; border-radius: calc(999px * var(--r)); background: rgb(var(--c-bar-ink) / 0.07); }
-.pf-view-switch .pf-header-btn.active { background: rgb(var(--c-accent) / 0.25); color: rgb(var(--c-bar-ink)); }
-.pf-view-switch .pf-header-btn:disabled { opacity: 0.35; cursor: default; }
 
 /* Suchergebnis-Matrix (owner 2026-08-26): volle Seitenbreite unter dem
    Header, Kacheln mit Bild/Name/Preis statt schmaler 8-Zeilen-Liste. */
@@ -2538,7 +2215,6 @@ body {
   .pf-search-panel-apply { font-size: 11px; padding: 7px 10px; }
 }
 
-
 /* === Mobile-Menü als Bottom-Sheet (owner 2026-08-27) === */
 .pf-mobile-pivot-overlay {
   padding: 0;
@@ -2579,7 +2255,7 @@ body {
   font: inherit; text-align: left; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.pf-mobile-voice-cta.active { background: #e5312f; color: rgb(var(--c-ink)); }
+.pf-mobile-voice-cta.active { background: #e5312f; color: #fff; }
 .pf-mobile-voice-cta:active { transform: translateY(1px); }
 .pf-mobile-voice-cta-icon {
   flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%;
@@ -2590,7 +2266,7 @@ body {
 .pf-mobile-voice-cta-text { display: flex; flex-direction: column; gap: 2px; }
 .pf-mobile-voice-cta-text strong { font-size: 16px; font-weight: 800; }
 .pf-mobile-voice-cta-text small { font-size: 12px; opacity: 0.75; }
-.pf-mobile-voice-btn.active { background: rgb(var(--c-voice)); color: #111; }
+.pf-mobile-voice-btn.active { background: rgb(var(--c-voice)); color: rgb(var(--c-on-voice)); }
 .pf-mobile-voice-btn svg { width: 20px; height: 20px; display: block; flex: 0 0 auto; }
 
 /* Warenkorb im Handy-Header + Menü-Eintrag (owner 2026-09-07, media 123668) */
@@ -2614,39 +2290,9 @@ body {
 /* „Sprechen" in der Ask-AI-Palette (2026-09-14) — links vom Abbrechen/Suchen-Paar */
 .quicksearch-voice { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; }
 
-/* Beschriftete Header-Buttons (Vollmodus, Händler-Login) brauchen ihre
-   Breite — die 36-px-Regel oben gilt nur für reine Icon-Buttons. */
-.pf-header-actions > .pf-header-btn.pf-header-full-mode-btn:not(.pf-header-ai-btn):not(.pf-header-cart-btn),
-.pf-header-actions > .pf-header-btn.pf-header-dealer-btn:not(.pf-header-ai-btn):not(.pf-header-cart-btn) {
-  width: auto;
-  min-width: 36px;
-  padding: 0 12px;
-  text-decoration: none;
-}
-.pf-header-actions > .pf-header-btn.pf-header-full-mode-btn:not(.pf-header-ai-btn) { border-color: rgb(var(--c-bar-ink) / 0.28); }
-/* Enger Header: nur das Symbol, der Titel erklaert den Rest — gleiche
-   Regel wie beim Haendler-Login. */
-@media (max-width: 1279px) {
-  .pf-header-actions > .pf-header-btn.pf-header-full-mode-btn .pf-header-dealer-label { display: none; }
-}
 /* Zaehler am Warenkorb springt bei jeder Aenderung kurz auf (Add to Cart) */
 .pf-cart-count-pop { animation: pfCartPop 420ms cubic-bezier(.3,1.6,.5,1) 600ms both; }
 @keyframes pfCartPop { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
-
-/* Header-Knoepfe nur als Symbol (owner 2026-10-23): gleich breit, Text im Tooltip */
-.pf-header-actions .pf-header-full-mode-btn,
-.pf-header-actions .pf-header-dealer-btn,
-.pf-header-actions .pf-header-ai-btn,
-.pf-header-actions .pf-header-saved-btn {
-  width: 36px; min-width: 36px; padding: 0 !important;
-  display: inline-flex; align-items: center; justify-content: center;
-}
-
-/* Gruppieren und Sortieren als Symbol (owner 2026-10-23): schmal, Pfeil dicht dran */
-.pf-header .pf-header-dimension-select,
-.pf-header .pf-header-sort-select { width: auto; }
-.pf-header-select .custom-select-icon { display: inline-flex; align-items: center; }
-.pf-header-select .custom-select-trigger:has(.custom-select-icon) { gap: 2px; padding: 0 4px 0 8px; }
 
 /* Smart Search im Hintergrund (owner 2026-10-23): Pille unten links mit
    laufendem Farbverlauf und drehendem Funken; der Finder bleibt bedienbar */
@@ -2671,13 +2317,12 @@ body {
   display: inline-flex; align-items: center; justify-content: center;
   background: rgb(var(--c-sink) / 0.22); font-size: 16px; line-height: 1;
 }
-.pf-header-ai-btn.pf-smart-running { animation: pf-smart-pulse 1.4s ease-in-out infinite; }
 @keyframes pf-smart-flow { from { background-position: 0% 0; } to { background-position: 300% 0; } }
 @keyframes pf-smart-spin { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.25); } 100% { transform: rotate(360deg) scale(1); } }
-@keyframes pf-smart-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.6); } 50% { box-shadow: 0 0 0 7px rgba(255, 90, 31, 0); } }
+@keyframes pf-smart-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--c-accent) / 0.6); } 50% { box-shadow: 0 0 0 7px rgb(var(--c-accent) / 0); } }
 @keyframes pf-smart-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .pf-smart-pill, .pf-smart-pill-icon, .pf-header-ai-btn.pf-smart-running { animation: none !important; }
+  .pf-smart-pill, .pf-smart-pill-icon { animation: none !important; }
 }
 
 /* Geteilter Pillen-Knopf beim KI-Outfit (owner 2026-10-23, media 132130) */
@@ -2743,28 +2388,6 @@ body {
 .pf-saved-query { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pf-saved-date { font-size: 10.5px; opacity: 0.55; }
 .pf-saved-delete { position: absolute; top: 6px; right: 6px; background: rgb(var(--c-sink) / 0.55); width: 22px; height: 22px; font-size: 15px; }
-.pf-header-saved-btn { position: relative; }
-.pf-header-saved-btn .pf-header-cart-count {
-  position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px;
-  font-size: 10px; line-height: 16px; border-radius: 999px; box-sizing: border-box;
-}
-
-/* Einheitliche Symbol-Knoepfe im Header (owner 2026-10-23, media 132135):
-   vorher 36x32, Raender von unsichtbar bis blau, Hintergruende gemischt */
-.pf-header .pf-header-actions > .pf-header-btn {
-  box-sizing: border-box; width: 34px !important; height: 34px; min-width: 34px !important; min-height: 34px;
-  padding: 0 !important; border-radius: 50%;
-  border: 1px solid rgb(var(--c-bar-ink) / 0.2);
-  background: transparent; color: rgb(var(--c-bar-ink));
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.pf-header .pf-header-actions > .pf-header-btn:hover { background: rgb(var(--c-bar-ink) / 0.1); border-color: rgb(var(--c-bar-ink) / 0.35); }
-.pf-header .pf-header-actions > .pf-header-btn.active { background: rgb(var(--c-bar-ink) / 0.14); border-color: rgb(var(--c-bar-ink) / 0.35); }
-.pf-header .pf-header-actions > .pf-header-btn:focus { outline: none; }
-.pf-header .pf-header-actions > .pf-header-btn:focus-visible { outline: 2px solid rgb(var(--c-bar-ink)); outline-offset: 2px; }
-.pf-header .pf-header-actions > .pf-header-ai-btn:not(.pf-header-speak-btn) { background: rgb(var(--c-accent)); border-color: rgb(var(--c-accent)); }
-.pf-header .pf-header-actions > .pf-header-ai-btn:not(.pf-header-speak-btn):hover { background: rgb(var(--c-accent-hover)); }
-.pf-header .pf-view-switch { height: 34px; box-sizing: border-box; }
 
 /* Meine Auswahl: Lieblingsprodukte ueber den Outfits (owner 2026-10-23) */
 .pf-saved-section { margin-bottom: 18px; }

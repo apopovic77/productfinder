@@ -768,7 +768,7 @@ export class CanvasRenderer<T> {
       phase * Math.PI * 2,
       phase * Math.PI * 2 + Math.PI * 0.7,
     );
-    this.ctx.strokeStyle = 'rgba(230, 51, 18, 0.9)';
+    this.ctx.strokeStyle = `rgba(${canvasTheme().busy}, 0.9)`;
     this.ctx.lineWidth = Math.max(2, Math.min(width, height) * 0.025);
     this.ctx.lineCap = 'round';
     this.ctx.stroke();
@@ -2414,7 +2414,7 @@ export class CanvasRenderer<T> {
 
       this.ctx.beginPath();
       this.ctx.arc(dotX, dotY, pulseSizeCurrent, 0, Math.PI * 2);
-      this.ctx.strokeStyle = `rgba(255, 107, 0, ${pulseOpacity * 0.8})`;
+      this.ctx.strokeStyle = `rgba(${canvasTheme().pin}, ${pulseOpacity * 0.8})`;
       this.ctx.lineWidth = height * 0.002;
       this.ctx.stroke();
 
@@ -2424,8 +2424,8 @@ export class CanvasRenderer<T> {
       this.ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
       this.ctx.fill();
 
-      // Draw orange border
-      this.ctx.strokeStyle = '#ff6b00';
+      // Draw border
+      this.ctx.strokeStyle = `rgb(${canvasTheme().pin})`;
       this.ctx.lineWidth = height * 0.002;
       this.ctx.stroke();
 
@@ -2450,7 +2450,7 @@ export class CanvasRenderer<T> {
         const confidenceText = `${Math.round(annotation.confidence * 100)}%`;
         const confidenceFontSize = height * 0.009; // 0.9% of image height
         this.ctx.font = `${confidenceFontSize}px system-ui, -apple-system, sans-serif`;
-        this.ctx.fillStyle = 'rgba(255, 107, 0, 0.9)';
+        this.ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
         this.ctx.fillText(confidenceText, textX, textY + fontSize * 0.8);
       }
     }

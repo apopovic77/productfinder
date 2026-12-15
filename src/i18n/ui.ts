@@ -249,6 +249,8 @@ const APP_DE = {
   sortNone: 'Sortierung',
   name: 'Name', price: 'Preis', weight: 'Gewicht', color: 'Farbe',
   view: 'Ansicht',
+  more: 'Mehr',
+  appearance: 'Aussehen',
   allProducts: 'Alle Produkte',
   noHits: 'Keine Treffer',
   hits: (n: number) => `${n} Treffer`,
@@ -300,7 +302,7 @@ const APP: Record<string, AppTexts> = {
   de: APP_DE,
   en: {
     group: 'Group', category: 'Category', groupBy: 'Group by', sort: 'Sort', sortNone: 'Sort',
-    name: 'Name', price: 'Price', weight: 'Weight', color: 'Colour', view: 'View',
+    name: 'Name', price: 'Price', weight: 'Weight', color: 'Colour', view: 'View', more: 'More', appearance: 'Appearance',
     allProducts: 'All products', noHits: 'No results', hits: n => `${n} results`,
     showAllHits: 'Show all results in the finder (Enter)', searchResult: 'Search result',
     searchWholeCatalog: 'Searching the whole catalogue — click to end the search',
@@ -321,7 +323,7 @@ const APP: Record<string, AppTexts> = {
   },
   fr: {
     group: 'Regrouper', category: 'Catégorie', groupBy: 'Regrouper par', sort: 'Trier', sortNone: 'Tri',
-    name: 'Nom', price: 'Prix', weight: 'Poids', color: 'Couleur', view: 'Affichage',
+    name: 'Nom', price: 'Prix', weight: 'Poids', color: 'Couleur', view: 'Affichage', more: 'Plus', appearance: 'Apparence',
     allProducts: 'Tous les produits', noHits: 'Aucun résultat', hits: n => `${n} résultats`,
     showAllHits: 'Afficher tous les résultats (Entrée)', searchResult: 'Résultats de recherche',
     searchWholeCatalog: 'Recherche dans tout le catalogue — cliquer pour terminer',
@@ -342,7 +344,7 @@ const APP: Record<string, AppTexts> = {
   },
   it: {
     group: 'Raggruppa', category: 'Categoria', groupBy: 'Raggruppa per', sort: 'Ordina', sortNone: 'Ordinamento',
-    name: 'Nome', price: 'Prezzo', weight: 'Peso', color: 'Colore', view: 'Vista',
+    name: 'Nome', price: 'Prezzo', weight: 'Peso', color: 'Colore', view: 'Vista', more: 'Altro', appearance: 'Aspetto',
     allProducts: 'Tutti i prodotti', noHits: 'Nessun risultato', hits: n => `${n} risultati`,
     showAllHits: 'Mostra tutti i risultati (Invio)', searchResult: 'Risultati di ricerca',
     searchWholeCatalog: "Ricerca nell'intero catalogo — clic per terminare",

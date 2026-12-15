@@ -25,8 +25,8 @@ export function flyToCart(from: { x: number; y: number }, count = 1): void {
     const size = 6 + Math.random() * 6;
     Object.assign(dot.style, {
       position: 'fixed', left: '0px', top: '0px', width: `${size}px`, height: `${size}px`,
-      borderRadius: '50%', background: i % 3 === 0 ? '#ffb27a' : '#ff5a1f', pointerEvents: 'none',
-      zIndex: '20000', boxShadow: '0 0 10px rgba(255,90,31,0.8)',
+      borderRadius: '50%', background: i % 3 === 0 ? 'rgb(var(--c-accent) / 0.5)' : 'rgb(var(--c-accent))', pointerEvents: 'none',
+      zIndex: '20000', boxShadow: '0 0 10px rgb(var(--c-accent) / calc(0.8 * var(--shadow)))',
     } as CSSStyleDeclaration);
     document.body.appendChild(dot);
     const sx = from.x + (Math.random() - 0.5) * 60;

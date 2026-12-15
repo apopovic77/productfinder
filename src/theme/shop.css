@@ -24,19 +24,13 @@
 [data-theme="shop"] :is(.pom-recs-heading, .pom-sheet-heading) { font-size: 14px; font-weight: 600; color: #000; }
 [data-theme="shop"] .pom-expanded .pom-x-eyebrow { font-weight: 300; }
 
-/* Kopfzeile: duenne Navigation, Suche als Linie, Symbole ohne Kreis */
+/* Kopfzeile: duenne Navigation, Suche als Linie */
 [data-theme="shop"] .pf-header { border-bottom-color: #e5e5e5; }
 [data-theme="shop"] .pf-header-breadcrumb { font-weight: 300; font-size: 12.5px; color: #000; }
 [data-theme="shop"] .pf-header-breadcrumb.active { font-weight: 600; }
 [data-theme="shop"] .pf-header-search-input,
-[data-theme="shop"] .pf-header-search-input:focus { border-width: 0 0 1.5px; border-color: #000; background: none; border-radius: 0; padding-left: 2px; }
-[data-theme="shop"] .pf-header .pf-header-actions > .pf-header-btn { border-color: transparent; background: none; color: #000; border-radius: 0; }
-[data-theme="shop"] .pf-header .pf-header-actions > .pf-header-btn:hover { background: #f5f5f5; }
-[data-theme="shop"] .pf-header .pf-header-actions > .pf-header-btn.active { background: #ededed; }
-[data-theme="shop"] .pf-view-switch { background: none; }
-[data-theme="shop"] .pf-view-switch .pf-header-btn,
-[data-theme="shop"] .pf-view-switch .pf-header-btn.active { border-color: transparent; border-radius: 0; background: none; color: rgb(0 0 0 / 0.4); }
-[data-theme="shop"] .pf-view-switch .pf-header-btn.active { color: #000; border-bottom: 2px solid #000; }
+[data-theme="shop"] .pf-header-search-input:focus { border-width: 0 0 1.5px; border-color: #000; background: none; border-radius: 0; padding-left: 24px; }
+[data-theme="shop"] .pf-header-search-icon { left: 0; color: #000; }
 [data-theme="shop"] .custom-select-dropdown { border: 1px solid #e5e5e5; border-radius: 0; background: #fff; }
 [data-theme="shop"] :is(.pf-saved-close, .pf-saved-delete, .pf-search-panel-close, .cart-close, .quicksearch-close) { border-radius: 0; }
 [data-theme="shop"] .pf-search-tile-img { background: rgb(var(--c-photo)); }
@@ -94,3 +88,7 @@
 
 /* Haendlerbereich: das Ocker ist hier dunkel, der Text darauf weiss */
 [data-theme="shop"] .cart-b2b-testbadge { color: #fff; }
+
+/* Pfeile der Buehne: weiss mit schwarzem Rand wie die Knoepfe der Karte, beim
+   Zeigen schwarz (owner 2026-12-15, media 141463) */
+[data-theme="shop"] .pf-hero-arrow { border-color: #000; box-shadow: none; }
