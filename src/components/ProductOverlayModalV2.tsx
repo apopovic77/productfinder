@@ -1,5 +1,6 @@
 import { useTheme } from '../theme/theme';
 import { Icon } from './Icon';
+import { StageBackgroundPicker } from './StageBackgroundPicker';
 import { StageViewDots, type StageAnchor } from './StageViewDots';
 import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { b2bShopTexts, shopDate } from '../i18n/b2bShop';
@@ -20,7 +21,7 @@ import { DIALOG_MORPH_EASE, DIALOG_MORPH_SECONDS, expandedDialogGeometry } from 
 
 // Storage API URL from environment
 const STORAGE_API_URL = STORAGE_API_BASE;
-import { DEFAULT_STAGE_BACKGROUND, STAGE_BACKGROUND_BASE, STAGE_BACKGROUND_STYLES, fetchStageBackgrounds, rankStageBackgrounds, stageBackgroundUrl, type StageBackgroundStyle } from '../config/stageBackgrounds';
+import { DEFAULT_STAGE_BACKGROUND, STAGE_BACKGROUND_STYLES, fetchStageBackgrounds, rankStageBackgrounds, stageBackgroundUrl, type StageBackgroundStyle } from '../config/stageBackgrounds';
 import { CATALOG_PRODUCTS_BASE, CATALOG_PRODUCTS_KEY } from '../config/apiConfig';
 import { flyToCart } from '../utils/flyToCart';
 import { recommendationRow, type RecommendationGroup } from '../services/RecommendationService';
@@ -215,11 +216,6 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product.id, expanded]);
-  // Grosse Kacheln, deren Bild schon geladen ist: der kleine Platzhalter
-  // dahinter kommt dann weg. Als React-Zustand statt per DOM-Stil, denn ein
-  // spaeteres Rendern setzte den Platzhalter wieder und er schien groesser
-  // hinter dem Bild durch (Quest, owner 2026-11-03, media 132906).
-  const [loadedStageThumbs, setLoadedStageThumbs] = useState<Set<string>>(() => new Set());
   const chooseBgStyle = (id: string) => setBgPick({ id: String(product.id), style: id });
   // Hintergruende aus der Katalog-Registry, sonst die eingebaute Liste
   const theme = useTheme();
@@ -1507,7 +1503,6 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
         // 2026-10-21, media 131889)
         const floorSlot = outfitSlotFrom(attrVal('product_type'), attrVal('body_part'), product.name || '');
         const standsOnFloor = floorSlot === 'pants' || floorSlot === 'boot';
-        const stageThumbBg = stageBgUrl ? `url(${stageBgUrl.replace('width=1200', 'width=300')})` : '';
         const stage = (
           <div
             className={`pom-expanded-hero ${isMobilePortrait ? '' : 'pom-stage-flow'} ${drawerIntro ? 'pom-drawer-stage' : ''} ${drawerExpand && drawerIntroDone ? 'pom-intro-done' : ''}`}
@@ -1523,14 +1518,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
               // Matrix BG01-BG11, owner 2026-10-21); ohne Bild die weisse Karte
               style={stageBgUrl ? { backgroundImage: `url(${stageBgUrl})` } : undefined}
             >
-            <div className="pom-stage-bgpick" role="group" aria-label={t.background}>
-              {bgStyles.map(st => (
-                <button key={st.id} type="button" title={st.label}
-                  className={`pom-stage-bgdot ${st.id === 'clear' ? 'pom-stage-bgdot-clear' : ''} ${bgStyle === st.id ? 'active' : ''}`}
-                  style={st.storageIds[0] ? { backgroundImage: `url(${STAGE_BACKGROUND_BASE}/storage/media/${st.storageIds[0]}?width=60&format=webp&quality=60)` } : undefined}
-                  onClick={() => chooseBgStyle(st.id)} />
-              ))}
-            </div>
+            {!stageVideoId && <StageBackgroundPicker styles={bgStyles} active={bgStyle} label={t.background} onChoose={chooseBgStyle} />}
             {stageVideoId ? (
               <iframe
                 className="pom-expanded-hero-video"
@@ -1554,7 +1542,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
               </>
             )}
             </div>
-            <div className={`pom-expanded-hero-thumbs ${!stageBgUrl && bgStyle !== 'clear' ? 'pom-thumbs-white' : ''}`}>
+            <div className="pom-expanded-hero-thumbs">
               {stageVideoIds.map(id => (
                 <button
                   key={`video-${id}`}
@@ -1567,35 +1555,17 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
                   <span className="pom-expanded-thumb-play"><Icon name="play" size={20} /></span>
                 </button>
               ))}
-              {allImages.map((img, idx) => {
-                // Grosse Kacheln unter dem Hauptbild (owner 2026-10-21, media
-                // 131805): 130 px waeren dort unscharf. 520 px = Stufe des
-                // Canvas-Atlas, also meist schon geladen.
-                const thumbnailUrl = img.storageId
-                  ? `${STORAGE_API_URL}/storage/media/${img.storageId}?width=520&format=webp&quality=82&trim=true`
-                  : img.src;
-                const isActive = idx === selectedImageIndex;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    className={`pom-expanded-thumb ${isActive ? 'active' : ''}`}
-                    // Kleines Vorschaubild als Platzhalter, bis die grosse Fassung
-                    // da ist; darunter der Buehnen-Hintergrund wie im Entwurf
-                    style={{ backgroundImage: [img.storageId && !loadedStageThumbs.has(thumbnailUrl) ? `url(${buildThumbUrl(img.storageId)})` : '', stageThumbBg].filter(Boolean).join(', ') || 'none' }}
-                    onClick={() => pickStageImage(idx)}
-                  >
-                    <img
-                      src={thumbnailUrl}
-                      alt=""
-                      // Platzhalter weg, sobald das grosse Bild da ist: bei
-                      // freigestellten Bildern schien er sonst verschoben durch
-                      // (owner 2026-10-21, media 131831)
-                      onLoad={() => setLoadedStageThumbs(prev => (prev.has(thumbnailUrl) ? prev : new Set(prev).add(thumbnailUrl)))}
-                    />
-                  </button>
-                );
-              })}
+              {allImages.map((img, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className={`pom-expanded-thumb ${idx === selectedImageIndex && !stageVideoId ? 'active' : ''}`}
+                  aria-label={`Ansicht ${idx + 1} von ${allImages.length}`}
+                  onClick={() => pickStageImage(idx)}
+                >
+                  <img src={img.storageId ? buildThumbUrl(img.storageId) : img.src} alt="" />
+                </button>
+              ))}
             </div>
             {stageFeatures.length > 0 && (
               <div className="pom-stage-features">

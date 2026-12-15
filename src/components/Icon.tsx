@@ -14,6 +14,7 @@ const PATHS = {
   close: <path d="M18 6 6 18M6 6l12 12" />,
   document: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h5" /></>,
   external: <path d="M7 17 17 7M8 7h9v9" />,
+  image: <><rect x="3" y="4" width="18" height="16" rx="1" /><circle cx="8.5" cy="9.5" r="1.5" /><path d="m21 16-5-5L5 20" /></>,
   play: <path d="M7 4v16l13-8z" fill="currentColor" />,
   search: <><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></>,
 } satisfies Record<string, ReactNode>;
