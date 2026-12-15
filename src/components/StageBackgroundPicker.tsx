@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { STAGE_BACKGROUND_BASE, type StageBackgroundStyle } from '../config/stageBackgrounds';
+import { useDismiss } from '../utils/useDismiss';
 import { Icon } from './Icon';
 
 /**
@@ -17,23 +18,8 @@ export function StageBackgroundPicker({ styles, active, label, onChoose }: {
   const ref = useRef<HTMLDivElement | null>(null);
   const button = useRef<HTMLButtonElement | null>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (event: PointerEvent) => { if (!ref.current?.contains(event.target as Node)) setOpen(false); };
-    // Erst die Auswahl schliessen, nicht gleich den ganzen Dialog
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      event.stopImmediatePropagation();
-      button.current?.focus();
-      setOpen(false);
-    };
-    window.addEventListener('pointerdown', onPointer, true);
-    window.addEventListener('keydown', onKey, true);
-    return () => {
-      window.removeEventListener('pointerdown', onPointer, true);
-      window.removeEventListener('keydown', onKey, true);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, ref, button, close);
 
   return (
     <div ref={ref} className="pom-stage-bg">

@@ -30,6 +30,9 @@ export type CanvasTheme = {
   wordAlpha: [number, number];
   /** Heller Schein hinter dem gewaehlten Produkt */
   productGlow: boolean;
+  /** Ladekreis und Markierungen auf der Buehne, als "R, G, B" */
+  busy: string;
+  pin: string;
   /** Zweitfarbe der Icons und Ladebogen */
   accent: string;
 };
@@ -71,6 +74,8 @@ export const THEMES: Theme[] = [
       columnShadow: 'rgba(42, 168, 239, 0.3)',
       wordAlpha: [0.085, 0.05],
       productGlow: true,
+      busy: '230, 51, 18',
+      pin: '255, 107, 0',
       accent: '#E8632B',
     },
   },
@@ -96,6 +101,8 @@ export const THEMES: Theme[] = [
       columnShadow: 'rgba(0, 0, 0, 0)',
       wordAlpha: [0.04, 0.025],
       productGlow: false,
+      busy: '0, 0, 0',
+      pin: '0, 0, 0',
       accent: '#000000',
     },
   },
