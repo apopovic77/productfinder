@@ -809,7 +809,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
     return v?.sku ? dealerPrices[v.sku] : undefined;
   };
   const availabilityDot = (code: string | null | undefined, unknown?: boolean) =>
-    unknown ? '#9ca3af' : !code ? null : /^(available|instock|in_stock|lieferbar)$/i.test(code) ? '#10b981' : /^(unavailable|outofstock|out_of_stock)$/i.test(code) ? '#ef4444' : '#f59e0b';
+    unknown ? 'rgb(var(--c-muted))' : !code ? null : /^(available|instock|in_stock|lieferbar)$/i.test(code) ? 'rgb(var(--c-ok))' : /^(unavailable|outofstock|out_of_stock)$/i.test(code) ? 'rgb(var(--c-err))' : 'rgb(var(--c-low))';
   const formatDealer = (value: number | null, currency: string) => value === null ? '–' : new Intl.NumberFormat('de-DE', { style: 'currency', currency: currency || 'EUR' }).format(value);
 
   const getCartImageUrl = (): string | undefined => {
@@ -1755,8 +1755,8 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
       )}
 
       {/* Price & Availability - Compact */}
-      <div className="pom-price-row" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', minHeight: '28px' }}>
-        <div className="pom-price" style={{ fontSize: '16px' }}>{priceText}</div>
+      <div className="pom-price-row" style={{ display: 'flex', flexWrap: 'wrap', flexShrink: 0, alignItems: 'center', gap: '6px 8px', marginBottom: '12px', minHeight: '28px' }}>
+        <div className="pom-price" style={{ fontSize: '16px', whiteSpace: 'nowrap' }}>{priceText}</div>
         {/* Noch kein Produktfoto (Owner 2026-09-26): Tag statt stiller Luecke. */}
         {product.isComingSoon && (
           <div title="Das Produktfoto folgt" style={{ fontSize: '11px', fontWeight: 800, letterSpacing: 'calc(0.08em * var(--track))', padding: '4px 9px', borderRadius: 'var(--pom-r)', background: 'rgb(var(--c-brand))', color: '#fff' }}>
@@ -1795,7 +1795,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           );
         })()}
         {dealer && availabilityDot(dealer.availabilityCode, dealer.unknown) && (
-          <div title={dealer.availableQuantity !== null ? `Verfügbar: ${dealer.availableQuantity}` : 'Verfügbarkeit laut B2B-Shop'} style={{ fontSize: '10px', fontWeight: 600, color: availabilityDot(dealer.availabilityCode, dealer.unknown) as string, padding: '4px 8px', background: 'rgb(var(--c-ink) / 0.2)', borderRadius: 'var(--pom-r)' }}>
+          <div title={dealer.availableQuantity !== null ? `Verfügbar: ${dealer.availableQuantity}` : 'Verfügbarkeit laut B2B-Shop'} style={{ fontSize: '10px', fontWeight: 600, color: availabilityDot(dealer.availabilityCode, dealer.unknown) as string, padding: '4px 8px', background: `color-mix(in srgb, ${availabilityDot(dealer.availabilityCode, dealer.unknown)} 16%, transparent)`, borderRadius: 'var(--pom-r)' }}>
             {dealer.unknown ? 'derzeit nicht über den Shop bestellbar' : /^(available|instock|in_stock|lieferbar)$/i.test(dealer.availabilityCode || '') ? 'Lieferbar' : /expect/i.test(dealer.availabilityCode || '') ? (formatRestock(dealer.expectedDeliveryDate) ? `Wieder lieferbar ab ${formatRestock(dealer.expectedDeliveryDate)}` : 'Nachlieferung erwartet') : (dealer.availabilityCode || '')}
           </div>
         )}

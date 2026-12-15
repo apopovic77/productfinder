@@ -560,7 +560,7 @@
 .co-steps li button:hover { color: rgb(var(--c-ink)); }
 .co-step-num { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgb(var(--c-ink) / 0.3); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0; color: rgb(var(--c-ink)); }
 .co-steps li.is-active { color: var(--co-accent); }
-.co-steps li.is-active .co-step-num { background: var(--co-accent); border-color: var(--co-accent); }
+.co-steps li.is-active .co-step-num { background: var(--co-accent); border-color: var(--co-accent); color: rgb(var(--c-on-accent)); }
 .co-steps li.is-done { color: rgb(var(--c-soft)); }
 
 .co-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); gap: 20px; align-items: start; }
