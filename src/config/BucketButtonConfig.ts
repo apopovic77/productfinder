@@ -5,6 +5,7 @@
  * in the canvas. Adjust these values to customize the appearance.
  */
 
+/** Farben, Schrift und Schreibweise kommen aus dem Theme (theme/theme.ts). */
 export const BUCKET_BUTTON_CONFIG = {
   /**
    * Button height in pixels
@@ -38,12 +39,6 @@ export const BUCKET_BUTTON_CONFIG = {
    */
   font: {
     /**
-     * Font family
-     * Examples: 'system-ui', 'Arial', 'Helvetica Neue', 'Inter', 'Roboto'
-     */
-    family: "'ITC Avant Garde Gothic', system-ui, sans-serif",
-
-    /**
      * Font size in pixels (normal state)
      * Default: 13
      */
@@ -66,19 +61,6 @@ export const BUCKET_BUTTON_CONFIG = {
      * Default: 'bold'
      */
     weightHover: 'bold' as string | number,
-
-    /**
-     * Text color
-     * Default: 'white'
-     */
-    color: 'white',
-
-    /**
-     * Text transform
-     * Options: 'uppercase', 'lowercase', 'capitalize', 'none'
-     * Default: 'none'
-     */
-    textTransform: 'uppercase' as 'uppercase' | 'lowercase' | 'capitalize' | 'none',
 
     /**
      * Horizontal text alignment
@@ -138,7 +120,6 @@ export const BUCKET_BUTTON_CONFIG = {
      * Shadow configuration for hover state
      */
     shadow: {
-      color: 'rgba(42, 168, 239, 0.3)',
       blur: 12,
       offsetY: 4,
     },
@@ -160,20 +141,6 @@ export const BUCKET_BUTTON_CONFIG = {
      * Default: 0.3 (30% dark)
      */
     opacityHover: 0.3,
-  },
-
-  /**
-   * Fallback gradient colors (used when no hero image is available)
-   */
-  gradient: {
-    normal: {
-      start: '#1a1a1a',  // Dark black/gray
-      end: '#2d2d2d',    // Slightly lighter black
-    },
-    hover: {
-      start: '#2d2d2d',  // Lighter on hover
-      end: '#404040',    // Even lighter
-    },
   },
 
   /**

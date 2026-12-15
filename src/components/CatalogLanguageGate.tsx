@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTheme } from '../theme/theme';
 import { CATALOG_ENTRY_CONFIG, type CatalogLocale } from '../config/CatalogEntryConfig';
 import { STORAGE_API_BASE } from '../config/apiConfig';
 import { fetchFacets, type ContentLanguageFacet } from '../data/ProductRepository';
@@ -42,6 +43,7 @@ function selectLanguage(locale: string): void {
 }
 
 export const CatalogLanguageGate: React.FC<Props> = ({ children }) => {
+  const theme = useTheme();
   const [languages, setLanguages] = useState<ContentLanguageFacet[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -124,7 +126,7 @@ export const CatalogLanguageGate: React.FC<Props> = ({ children }) => {
             die helle Fassung für den dunklen Grund. */}
         <img
           className="pf-catalog-wordmark-logo"
-          src="/gsg-logo-2026-white.png"
+          src={theme.groupLogo}
           alt="Gravity Sports Group"
           width={5042}
           height={1123}

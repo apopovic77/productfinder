@@ -1,3 +1,4 @@
+import { THEMES, setTheme, useTheme, type ThemeId } from '../theme/theme';
 import { Icon } from './Icon';
 import { GRID_VIEW_STORAGE_KEY } from '../config/CatalogEntryConfig';
 import React from 'react';
@@ -69,6 +70,7 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
 }) => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [isMinimized, setIsMinimized] = React.useState(false);
+  const theme = useTheme();
   const [pos, setPos] = React.useState<{ x: number; y: number } | null>(null);
   const dragRef = React.useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
 
@@ -455,6 +457,17 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
                 value={settings.priceBucketCount}
                 onChange={(e) => updateSetting('priceBucketCount', Number(e.target.value))}
               />
+            </div>
+          </div>
+
+          {/* Aussehen, nur fuer diesen Browser */}
+          <div className="dev-section">
+            <h4>Theme</h4>
+            <div className="dev-control">
+              <label>This browser only, also via ?theme=</label>
+              <select value={theme.id} onChange={(e) => setTheme(e.target.value as ThemeId)}>
+                {THEMES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
             </div>
           </div>
 

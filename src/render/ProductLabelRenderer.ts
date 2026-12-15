@@ -3,19 +3,17 @@
  * Flexible, configurable, only renders for visible products.
  */
 
+import { canvasTheme } from '../theme/theme';
+
 export type LabelField = 'name' | 'category' | 'price' | 'color' | 'year' | 'sku';
 
 export type LabelConfig = {
   enabled: boolean;
   fields: LabelField[];
   position: 'below' | 'above' | 'overlay-bottom';
-  fontFamily: string;
   maxWidth: number; // relative to product width (0-1)
   nameSize: number; // relative to product width
   detailSize: number;
-  nameColor: string;
-  detailColor: string;
-  priceColor: string;
   gap: number; // px between lines
   backgroundEnabled: boolean;
   backgroundColor: string;
@@ -27,13 +25,9 @@ const DEFAULT_CONFIG: LabelConfig = {
   enabled: true,
   fields: ['name', 'price'],
   position: 'below',
-  fontFamily: '-apple-system, "Segoe UI", sans-serif',
   maxWidth: 1.0,
   nameSize: 0.065,
   detailSize: 0.05,
-  nameColor: 'rgba(0, 0, 0, 0.85)',
-  detailColor: 'rgba(0, 0, 0, 0.5)',
-  priceColor: '#ff6b00',
   gap: 3,
   backgroundEnabled: false,
   backgroundColor: 'rgba(255, 255, 255, 0.85)',
@@ -61,7 +55,8 @@ export class ProductLabelRenderer {
     const fields = this.config.fields;
     const nameSize = Math.max(8, Math.min(18, w * this.config.nameSize));
     const detailSize = Math.max(7, Math.min(14, w * this.config.detailSize));
-    const font = this.config.fontFamily;
+    const theme = canvasTheme();
+    const font = theme.fontLabel;
 
     // Collect lines to render
     const lines: Array<{ text: string; font: string; color: string }> = [];
@@ -70,34 +65,34 @@ export class ProductLabelRenderer {
       switch (field) {
         case 'name': {
           let name = (product.name || '').toUpperCase().replace(/O'NEAL\s*/gi, '').trim();
-          if (name) lines.push({ text: name, font: `600 ${nameSize}px ${font}`, color: this.config.nameColor });
+          if (name) lines.push({ text: name, font: `600 ${nameSize}px ${font}`, color: theme.labelName });
           break;
         }
         case 'category': {
           const cat = raw.properties?.product_type || raw.category || '';
-          if (cat) lines.push({ text: cat, font: `400 ${detailSize}px ${font}`, color: this.config.detailColor });
+          if (cat) lines.push({ text: cat, font: `400 ${detailSize}px ${font}`, color: theme.labelDetail });
           break;
         }
         case 'price': {
           const price = raw.price_from;
           if (typeof price === 'number' && price > 0) {
-            lines.push({ text: `${price.toFixed(2)} EUR`, font: `700 ${detailSize}px ${font}`, color: this.config.priceColor });
+            lines.push({ text: `${price.toFixed(2)} EUR`, font: `700 ${detailSize}px ${font}`, color: theme.labelPrice });
           }
           break;
         }
         case 'color': {
           const color = raw.color_name;
-          if (color) lines.push({ text: color, font: `400 ${detailSize}px ${font}`, color: this.config.detailColor });
+          if (color) lines.push({ text: color, font: `400 ${detailSize}px ${font}`, color: theme.labelDetail });
           break;
         }
         case 'year': {
           const year = raw.model_year;
-          if (year) lines.push({ text: String(year), font: `400 ${detailSize}px ${font}`, color: this.config.detailColor });
+          if (year) lines.push({ text: String(year), font: `400 ${detailSize}px ${font}`, color: theme.labelDetail });
           break;
         }
         case 'sku': {
           const sku = product.sku || raw.product_code;
-          if (sku) lines.push({ text: sku, font: `400 ${detailSize}px ${font}`, color: this.config.detailColor });
+          if (sku) lines.push({ text: sku, font: `400 ${detailSize}px ${font}`, color: theme.labelDetail });
           break;
         }
       }

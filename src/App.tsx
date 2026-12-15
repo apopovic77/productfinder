@@ -1,4 +1,5 @@
 import { Icon } from './components/Icon';
+import { ThemePicker, ThemeSwitch } from './theme/ThemeSwitch';
 import type { StageAnchor } from './components/StageViewDots';
 import React, { lazy, Suspense } from 'react';
 import './App.css';
@@ -3846,6 +3847,7 @@ export default class App extends React.Component<Props, State> {
                     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg>
                   </button>
                 )}
+                <ThemeSwitch className="pf-header-btn pf-theme-switch" />
                 <button
                   type="button"
                   className={`pf-header-btn pf-header-saved-btn ${this.state.savedOutfitsOpen ? 'active' : ''}`}
@@ -4137,6 +4139,7 @@ export default class App extends React.Component<Props, State> {
                   </button>
                 ))}
             </div>
+            <ThemePicker />
             <div className="pf-mobile-pivot-label" style={{ marginTop: 20 }}>Entwickler</div>
             <div className="pf-mobile-pivot-dims">
               <button type="button" className="pf-mobile-pivot-dim" onClick={() => { this.setState({ mobilePivotOpen: false }); window.dispatchEvent(new Event('pf-toggle-dev-overlay')); }}>
@@ -4798,7 +4801,7 @@ export default class App extends React.Component<Props, State> {
             KI-Bild ueber der Buehne; umschaltbar zurueck auf die Produkte. */}
         {this.state.outfitImage && this.controller.isOutfitActive() && (() => {
           const outfit = this.state.outfitImage!;
-          const pill: React.CSSProperties = { position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 60, padding: '7px 14px', borderRadius: 999, background: 'rgba(15,15,17,0.88)', color: '#fff', font: '600 12px system-ui, sans-serif', border: '1px solid rgba(255,255,255,0.18)', cursor: 'default' };
+          const pill: React.CSSProperties = { position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 60, padding: '7px 14px', borderRadius: 999, background: 'rgb(var(--c-drawer) / 0.88)', color: 'rgb(var(--c-ink))', font: '600 12px system-ui, sans-serif', border: '1px solid rgb(var(--c-ink) / 0.18)', cursor: 'default' };
           const transparent = this.state.outfitBackground === 'transparent';
           // Geteilter Pillen-Knopf (owner 2026-10-23, media 132130): links die
           // Aktion, Trennstrich, rechts Zahnrad mit den Einstellungen
@@ -4845,7 +4848,7 @@ export default class App extends React.Component<Props, State> {
             );
           }
           return (
-            <div className="pf-outfit-image" style={{ position: 'fixed', top: 48, left: 0, right: 0, bottom: 0, zIndex: 55, background: transparent ? '#f3f4f6' : '#0b0b0d', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+            <div className="pf-outfit-image" style={{ position: 'fixed', top: 48, left: 0, right: 0, bottom: 0, zIndex: 55, background: transparent ? 'rgb(var(--c-photo-soft))' : 'rgb(var(--c-well))', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
               <div style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center' }}>
                 <img src={outfit.url} alt="KI-Visualisierung des Outfits" style={{ maxHeight: '100%', maxWidth: '100%', objectFit: 'contain', borderRadius: 10 }} />
                 <div style={{ position: 'absolute', left: 12, top: 12, padding: '5px 10px', borderRadius: 6, background: 'rgba(0,0,0,0.6)', color: '#fff', font: '600 11px system-ui, sans-serif' }}>

@@ -1,3 +1,4 @@
+import { useTheme } from '../theme/theme';
 import { Icon } from './Icon';
 import { StageViewDots, type StageAnchor } from './StageViewDots';
 import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
@@ -221,6 +222,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
   const [loadedStageThumbs, setLoadedStageThumbs] = useState<Set<string>>(() => new Set());
   const chooseBgStyle = (id: string) => setBgPick({ id: String(product.id), style: id });
   // Hintergruende aus der Katalog-Registry, sonst die eingebaute Liste
+  const theme = useTheme();
   const [bgStyles, setBgStyles] = useState<StageBackgroundStyle[]>(STAGE_BACKGROUND_STYLES);
   useEffect(() => {
     let alive = true;
@@ -906,10 +908,10 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
   })();
   // gruen = alles lieferbar, gelb = teilweise, rot = nichts
   const stockBadgeColor = stockAvailable === null && qtySizes.length <= 1
-    ? 'rgba(255,255,255,0.65)'
+    ? 'rgb(var(--c-ink) / 0.65)'
     : qtySizes.length > 1
-      ? (sizesInStock === 0 ? '#ef6b5b' : sizesInStock >= qtySizes.length ? '#3fbf6f' : '#f5b041')
-      : (stockAvailable ?? 0) > 0 ? '#3fbf6f' : '#ef6b5b';
+      ? (sizesInStock === 0 ? 'rgb(var(--c-err-soft))' : sizesInStock >= qtySizes.length ? 'rgb(var(--c-ok))' : 'rgb(var(--c-low))')
+      : (stockAvailable ?? 0) > 0 ? 'rgb(var(--c-ok))' : 'rgb(var(--c-err-soft))';
   const bumpSizeQty = (size: string, delta: number) =>
     setSizeQty(prev => {
       const next = Math.max(0, Math.min(999, (prev[size] || 0) + delta));
@@ -1206,10 +1208,10 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
     scale: dockScale,
     x: -DOCK_WIDTH * (dockScale - 1),
     // Aufgeklappt sitzt der Dialog unten am Rand: unten keine Rundung
-    borderBottomLeftRadius: expanded ? 0 : 6,
-    borderBottomRightRadius: expanded ? 0 : 6,
-    borderTopLeftRadius: 6,
-    borderTopRightRadius: 6,
+    borderBottomLeftRadius: expanded ? 0 : theme.cardRadius,
+    borderBottomRightRadius: expanded ? 0 : theme.cardRadius,
+    borderTopLeftRadius: theme.cardRadius,
+    borderTopRightRadius: theme.cardRadius,
     width: heroSheet || isMobilePortrait
       ? undefined
       : (expanded ? expandedGeometry.width : DOCK_WIDTH),
@@ -1298,16 +1300,16 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
                 style={thumb ? {
                   // Vorschaubild je Farbe: Hauptbild des Produkts in dieser Farbe
                   ...(heroLine ? { width: '100%', minWidth: 0, aspectRatio: '1 / 1' } : { width: 56, height: 56 }), padding: 4, borderRadius: 'var(--pom-r)',
-                  border: isActive ? '2px solid #ff6b00' : '1px solid rgba(255,255,255,0.25)',
+                  border: isActive ? '2px solid rgb(var(--c-accent))' : '1px solid rgb(var(--c-ink) / 0.25)',
                   background: colorThumbBackground(opt.color_name),
                   cursor: isActive ? 'default' : 'pointer',
                   transition: 'all 0.15s ease',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 } : {
                   padding: '6px 12px', fontSize: '11px', borderRadius: 'var(--pom-r)',
-                  border: isActive ? '2px solid #ff6b00' : '1px solid rgba(255,255,255,0.25)',
-                  background: isActive ? 'rgba(255,107,0,0.18)' : 'rgba(255,255,255,0.08)',
-                  color: isActive ? '#fff' : 'rgba(255,255,255,0.85)',
+                  border: isActive ? '2px solid rgb(var(--c-accent))' : '1px solid rgb(var(--c-ink) / 0.25)',
+                  background: isActive ? 'rgb(var(--c-accent) / 0.18)' : 'rgb(var(--c-ink) / 0.08)',
+                  color: isActive ? 'rgb(var(--c-ink))' : 'rgb(var(--c-ink) / 0.85)',
                   fontWeight: isActive ? 600 : 400,
                   cursor: isActive ? 'default' : 'pointer',
                   transition: 'all 0.15s ease',
@@ -1498,7 +1500,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
             return slot ? OUTFIT_SLOTS[slot].h : undefined;
           })(),
         });
-        const bgStyle = bgPick && bgPick.id === String(product.id) ? bgPick.style : (ranked[0] ?? DEFAULT_STAGE_BACKGROUND);
+        const bgStyle = bgPick && bgPick.id === String(product.id) ? bgPick.style : (theme.stageBackground ?? ranked[0] ?? DEFAULT_STAGE_BACKGROUND);
         const stageBgUrl = stageBackground ?? stageBackgroundUrl(bgStyle, product.id, undefined, bgStyles);
         // Am Boden stehen nur Teile, die auch real am Boden stehen (Hose,
         // Stiefel); Jersey, Jacke, Helm, Brille schweben mittig (owner
@@ -1748,12 +1750,12 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
                   minWidth: '45px',
                   minHeight: '45px',
                   flexShrink: 0,
-                  border: isActive ? '2px solid #ff6b00' : '1px solid rgba(255, 255, 255, 0.5)',
+                  border: isActive ? '2px solid rgb(var(--c-accent))' : '1px solid rgb(var(--c-ink) / 0.5)',
                   borderRadius: 'var(--pom-r)',
                   overflow: 'hidden',
                   cursor: 'pointer',
                   padding: 0,
-                  background: 'rgba(255, 255, 255, 0.25)',
+                  background: 'rgb(var(--c-ink) / 0.25)',
                   backdropFilter: 'blur(5px)',
                   transition: 'all 0.2s ease',
                   transform: isActive ? 'scale(1.05)' : 'scale(1)',
@@ -1787,14 +1789,14 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
         <div className="pom-price" style={{ fontSize: '16px' }}>{priceText}</div>
         {/* Noch kein Produktfoto (Owner 2026-09-26): Tag statt stiller Luecke. */}
         {product.isComingSoon && (
-          <div title="Das Produktfoto folgt" style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', padding: '4px 9px', borderRadius: 'var(--pom-r)', background: '#e63312', color: '#fff' }}>
+          <div title="Das Produktfoto folgt" style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', padding: '4px 9px', borderRadius: 'var(--pom-r)', background: 'rgb(var(--c-brand))', color: '#fff' }}>
             COMING SOON
           </div>
         )}
         {/* HEK nur zeigen, wenn es wirklich einen Preis gibt — sonst stand dort nur
             ein Strich (owner 2026-09-16, media 125394). */}
         {!hideDealerPrices && dealer && !dealer.unknown && dealer.dealerPrice !== null && dealer.dealerPrice !== undefined && (
-          <div className="pom-dealer-price" title="Dein Händler-Einkaufspreis (netto, laut B2B-Shop)" style={{ fontSize: '12px', fontWeight: 700, padding: '4px 8px', borderRadius: 'var(--pom-r)', background: 'rgba(63,185,80,0.18)', color: '#9be59b' }}>
+          <div className="pom-dealer-price" title="Dein Händler-Einkaufspreis (netto, laut B2B-Shop)" style={{ fontSize: '12px', fontWeight: 700, padding: '4px 8px', borderRadius: 'var(--pom-r)', background: 'rgb(var(--c-ok) / 0.18)', color: 'rgb(var(--c-ok))' }}>
             HEK {formatDealer(dealer.dealerPrice, dealer.currency)}
           </div>
         )}
@@ -1810,12 +1812,12 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           return (
             <>
               {special !== null && !hideDealerPrices && (
-                <div className="pom-special-price" title={shopT.specialHint} style={{ fontSize: '12px', fontWeight: 700, padding: '4px 8px', borderRadius: 'var(--pom-r)', background: 'rgba(230,51,18,0.22)', color: '#ff9b85' }}>
+                <div className="pom-special-price" title={shopT.specialHint} style={{ fontSize: '12px', fontWeight: 700, padding: '4px 8px', borderRadius: 'var(--pom-r)', background: 'rgb(var(--c-brand) / 0.22)', color: 'rgb(var(--c-accent-text))' }}>
                   {shopT.specialPrice} {own?.specialPrice == null && specials.length > 1 ? '≥ ' : ''}{formatDealer(special, 'EUR')}
                 </div>
               )}
               {arrived && (
-                <div className="pom-new-arrival" style={{ fontSize: '11px', fontWeight: 700, padding: '4px 8px', borderRadius: 'var(--pom-r)', background: 'rgba(88,166,255,0.18)', color: '#9ecbff' }}>
+                <div className="pom-new-arrival" style={{ fontSize: '11px', fontWeight: 700, padding: '4px 8px', borderRadius: 'var(--pom-r)', background: 'rgb(var(--c-info) / 0.18)', color: 'rgb(var(--c-info))' }}>
                   {shopT.newArrival(shopDate(arrived, locale))}
                 </div>
               )}
@@ -1823,7 +1825,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           );
         })()}
         {dealer && availabilityDot(dealer.availabilityCode, dealer.unknown) && (
-          <div title={dealer.availableQuantity !== null ? `Verfügbar: ${dealer.availableQuantity}` : 'Verfügbarkeit laut B2B-Shop'} style={{ fontSize: '10px', fontWeight: 600, color: availabilityDot(dealer.availabilityCode, dealer.unknown) as string, padding: '4px 8px', background: 'rgba(255,255,255,0.2)', borderRadius: 'var(--pom-r)' }}>
+          <div title={dealer.availableQuantity !== null ? `Verfügbar: ${dealer.availableQuantity}` : 'Verfügbarkeit laut B2B-Shop'} style={{ fontSize: '10px', fontWeight: 600, color: availabilityDot(dealer.availabilityCode, dealer.unknown) as string, padding: '4px 8px', background: 'rgb(var(--c-ink) / 0.2)', borderRadius: 'var(--pom-r)' }}>
             {dealer.unknown ? 'derzeit nicht über den Shop bestellbar' : /^(available|instock|in_stock|lieferbar)$/i.test(dealer.availabilityCode || '') ? 'Lieferbar' : /expect/i.test(dealer.availabilityCode || '') ? (formatRestock(dealer.expectedDeliveryDate) ? `Wieder lieferbar ab ${formatRestock(dealer.expectedDeliveryDate)}` : 'Nachlieferung erwartet') : (dealer.availabilityCode || '')}
           </div>
         )}
@@ -1852,8 +1854,8 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           <div
             title="Bestellbarkeit wird beim B2B-Shop abgefragt"
             style={{
-              fontSize: '10px', fontWeight: 600, color: 'rgba(255,255,255,0.65)',
-              padding: '4px 8px', background: 'rgba(255,255,255,0.12)', borderRadius: 'var(--pom-r)',
+              fontSize: '10px', fontWeight: 600, color: 'rgb(var(--c-ink) / 0.65)',
+              padding: '4px 8px', background: 'rgb(var(--c-ink) / 0.12)', borderRadius: 'var(--pom-r)',
             }}
           >
             Bestellbarkeit wird geprüft …
@@ -1938,14 +1940,11 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
       {shownSizes.length > 0 && !(showExpandedContent && matrixSizes.length > 0) && (
         <div className="pom-size-block" style={{ flex: '0 1 auto', minWidth: 0 }}>
           <div style={{ fontSize: '10px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.8, marginBottom: '6px' }}>
-            {t.size}: <span style={{ opacity: 1, color: sizeHint ? '#ff7a45' : undefined }}>{selectedSize || (sizeHint ? t.sizeChooseFirst : t.sizeChoose)}</span>
+            {t.size}: <span style={{ opacity: 1, color: sizeHint ? 'rgb(var(--c-accent-text))' : undefined }}>{selectedSize || (sizeHint ? t.sizeChooseFirst : t.sizeChoose)}</span>
           </div>
           <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
             {shownSizes.map(size => {
               const isActive = size === selectedSize;
-              // Lieferbarkeit auf einen Blick (owner 2026-10-21, media 131901):
-              // lieferbare Groessen gruen umrandet, nicht lieferbare gedimmt und
-              // durchgestrichen; unbekannter Bestand bleibt neutral
               const stock = stockForSize(size);
               const out = stock !== null && stock <= 0;
               const inStock = stock !== null && stock > 0;
@@ -1955,17 +1954,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
                   type="button"
                   onClick={() => setSelectedSize(size)}
                   title={stock === null ? size : inStock ? `${size}: ${stockText(stock!)}` : `${size}: ${t.notAvailable}`}
-                  style={{
-                    padding: '5px 10px', fontSize: '11px', borderRadius: 'var(--pom-r)',
-                    border: isActive ? '2px solid #ff6b00' : inStock ? '1px solid rgba(63,191,111,0.7)' : '1px solid rgba(255,255,255,0.18)',
-                    background: isActive ? 'rgba(255,107,0,0.18)' : inStock ? 'rgba(63,191,111,0.12)' : 'rgba(255,255,255,0.04)',
-                    color: isActive ? '#fff' : out ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.9)',
-                    textDecoration: out ? 'line-through' : 'none',
-                    fontWeight: isActive ? 600 : 400,
-                    cursor: isActive ? 'default' : 'pointer',
-                    transition: 'all 0.15s ease',
-                    fontVariantNumeric: 'tabular-nums',
-                  }}
+                  className={`pom-size-chip ${isActive ? 'is-active' : ''} ${inStock ? 'is-in' : ''} ${out ? 'is-out' : ''}`}
                 >
                   {(() => { const d = dealerForSize(size); const c = d ? availabilityDot(d.availabilityCode, d.unknown) : null; return c ? <span aria-hidden="true" style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 4, background: c, marginRight: 6, verticalAlign: 'middle' }} /> : null; })()}
                   {size}

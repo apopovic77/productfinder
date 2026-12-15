@@ -8,57 +8,57 @@
 }
 .pf-b2b-dialog {
   width: min(420px, 100%);
-  border-radius: 18px;
-  background: #16181d;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  border-radius: calc(18px * var(--r));
+  background: rgb(var(--c-box));
+  color: rgb(var(--c-ink));
+  border: 1px solid rgb(var(--c-ink) / 0.12);
+  box-shadow: 0 24px 64px rgb(0 0 0 / calc(0.55 * var(--shadow)));
   overflow: hidden;
 }
 .pf-b2b-dialog-head {
   display: flex; align-items: flex-start; justify-content: space-between;
   padding: 18px 20px 12px;
 }
-.pf-b2b-dialog-kicker { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #8b949e; }
+.pf-b2b-dialog-kicker { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--c-muted)); }
 .pf-b2b-dialog-title { margin: 4px 0 0; font-size: 20px; font-weight: 800; }
 .pf-b2b-dialog-close {
-  width: 32px; height: 32px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(255,255,255,0.06); color: #ccc; cursor: pointer; font-size: 14px;
+  width: 32px; height: 32px; border-radius: calc(16px * var(--r)); border: 1px solid rgb(var(--c-ink) / 0.14);
+  background: rgb(var(--c-ink) / 0.06); color: rgb(var(--c-soft)); cursor: pointer; font-size: 14px;
   /* Ohne das machte die globale Button-Regel (padding 0.6em 1.2em) ein Oval
      mit verschobenem Kreuz (owner 2026-10-23, media 132136) */
   padding: 0; box-sizing: border-box; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center; line-height: 1;
 }
 .pf-b2b-dialog-body { display: flex; flex-direction: column; gap: 12px; padding: 4px 20px 20px; }
-.pf-b2b-dialog-intro { margin: 0; font-size: 13px; line-height: 1.45; color: #c9d1d9; }
-.pf-b2b-dialog-label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #8b949e; }
+.pf-b2b-dialog-intro { margin: 0; font-size: 13px; line-height: 1.45; color: rgb(var(--c-soft)); }
+.pf-b2b-dialog-label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: rgb(var(--c-muted)); }
 .pf-b2b-dialog-input {
-  padding: 11px 12px; border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
-  color: #fff; font: inherit; font-size: 15px;
+  padding: 11px 12px; border-radius: calc(10px * var(--r));
+  border: 1px solid rgb(var(--c-ink) / 0.16); background: rgb(var(--c-ink) / 0.06);
+  color: rgb(var(--c-ink)); font: inherit; font-size: 15px;
 }
-.pf-b2b-dialog-input:focus { outline: none; border-color: #c6f542; }
-.pf-b2b-dialog-error { font-size: 13px; color: #f85149; }
-.pf-b2b-dialog-note { font-size: 12px; color: #e5a50a; line-height: 1.4; }
-.pf-b2b-dialog-row { display: flex; justify-content: space-between; font-size: 14px; color: #c9d1d9; }
-.pf-b2b-dialog-row strong { color: #fff; }
+.pf-b2b-dialog-input:focus { outline: none; border-color: rgb(var(--c-mark)); }
+.pf-b2b-dialog-error { font-size: 13px; color: rgb(var(--c-err)); }
+.pf-b2b-dialog-note { font-size: 12px; color: rgb(var(--c-warn)); line-height: 1.4; }
+.pf-b2b-dialog-row { display: flex; justify-content: space-between; font-size: 14px; color: rgb(var(--c-soft)); }
+.pf-b2b-dialog-row strong { color: rgb(var(--c-ink)); }
 .pf-b2b-dialog-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 .pf-b2b-dialog-primary {
-  padding: 11px 18px; border: 0; border-radius: 10px;
-  background: #3fb950; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  padding: 11px 18px; border: 0; border-radius: calc(10px * var(--r));
+  background: rgb(var(--c-go)); color: rgb(var(--c-on-go)); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
 }
-.pf-b2b-dialog-primary:disabled { background: rgba(63,185,80,0.3); cursor: not-allowed; }
+.pf-b2b-dialog-primary:disabled { background: rgb(var(--c-go) / 0.3); cursor: not-allowed; }
 .pf-b2b-dialog-secondary {
-  padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
-  background: transparent; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  padding: 10px 16px; border-radius: calc(10px * var(--r)); border: 1px solid rgb(var(--c-ink) / 0.18);
+  background: transparent; color: rgb(var(--c-ink)); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
 }
-.pf-b2b-dialog-link { margin-left: auto; font-size: 12px; color: #8b949e; text-decoration: underline; }
+.pf-b2b-dialog-link { margin-left: auto; font-size: 12px; color: rgb(var(--c-muted)); text-decoration: underline; }
 
 /* Header-Button (Desktop + Handy) */
 .pf-header-dealer-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; }
 .pf-header-dealer-btn.active { color: #c6f542; border-color: rgba(198, 245, 66, 0.5); }
 .pf-header-dealer-btn .pf-header-dealer-label { font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
-.pf-mobile-dealer-btn.active { background: rgba(198, 245, 66, 0.22); color: #c6f542; }
+.pf-mobile-dealer-btn.active { background: rgb(var(--c-mark) / 0.22); color: rgb(var(--c-mark)); }
 /* Header ist bei 1500px eng — Text erst ab 1700px, sonst nur Icon + Tooltip. */
 @media (max-width: 1699px) { .pf-header-dealer-btn .pf-header-dealer-label { display: none; } }
 .pf-header-dealer-btn { white-space: nowrap; }
@@ -68,17 +68,17 @@
 .pf-b2b-menu {
   position: absolute; top: 56px; right: 16px;
   min-width: 220px; padding: 8px;
-  border-radius: 12px; background: #16181d; color: #fff;
-  border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  border-radius: calc(12px * var(--r)); background: rgb(var(--c-box)); color: rgb(var(--c-ink));
+  border: 1px solid rgb(var(--c-ink) / 0.14); box-shadow: 0 16px 40px rgb(0 0 0 / calc(0.5 * var(--shadow)));
 }
-.pf-b2b-menu-head { padding: 8px 10px 10px; font-size: 12px; color: #8b949e; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 6px; }
-.pf-b2b-menu-head strong { color: #fff; }
-.pf-b2b-menu-item { display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: transparent; color: #fff; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
-.pf-b2b-menu-item:hover { background: rgba(255,255,255,0.08); }
-.pf-b2b-menu-danger { color: #f88; }
+.pf-b2b-menu-head { padding: 8px 10px 10px; font-size: 12px; color: rgb(var(--c-muted)); border-bottom: 1px solid rgb(var(--c-ink) / 0.08); margin-bottom: 6px; }
+.pf-b2b-menu-head strong { color: rgb(var(--c-ink)); }
+.pf-b2b-menu-item { display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: calc(8px * var(--r)); background: transparent; color: rgb(var(--c-ink)); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.pf-b2b-menu-item:hover { background: rgb(var(--c-ink) / 0.08); }
+.pf-b2b-menu-danger { color: rgb(var(--c-err-soft)); }
 @media (max-width: 767px) { .pf-b2b-menu { top: calc(env(safe-area-inset-top) + 60px); right: 10px; } }
 /* Abschnitte im Konto-Menü (B2B-Shop-Funktionen, Alex 26.11.2026) */
-.pf-b2b-menu-sep { margin: 6px 10px 2px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8b949e; }
+.pf-b2b-menu-sep { margin: 6px 10px 2px; padding-top: 8px; border-top: 1px solid rgb(var(--c-ink) / 0.08); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--c-muted)); }
 .pf-b2b-menu-item:disabled { opacity: 0.45; cursor: default; }
 .pf-b2b-menu-item:disabled:hover { background: transparent; }
 .pf-b2b-menu { max-height: calc(100vh - 90px); overflow-y: auto; }
