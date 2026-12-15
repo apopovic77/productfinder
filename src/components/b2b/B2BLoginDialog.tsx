@@ -4,6 +4,7 @@
  * Passwort gehen an den BFF (`/v1/b2b/login`); das Passwort bleibt nie im
  * State. Angemeldet zeigt der Dialog Kunde + Testmodus und bietet Abmelden.
  */
+import { Icon } from '../Icon';
 import { useEffect, useState } from 'react';
 import './B2BLoginDialog.css';
 
@@ -45,7 +46,7 @@ export function B2BLoginDialog({
             <div className="pf-b2b-dialog-kicker">B2B-Shop</div>
             <h2 className="pf-b2b-dialog-title">{customerNumber ? 'Händlerkonto' : 'Händler-Login'}</h2>
           </div>
-          <button type="button" className="pf-b2b-dialog-close" onClick={onClose} aria-label="Schließen">✕</button>
+          <button type="button" className="pf-b2b-dialog-close" onClick={onClose} aria-label="Schließen"><Icon name="close" /></button>
         </div>
 
         {customerNumber ? (

@@ -2215,7 +2215,7 @@ body {
   height: 48px;
   padding: 0;
   box-sizing: border-box;
-  border-radius: 50%;
+  border-radius: 3px; /* wie der Produktdialog (--pom-r) */
   border: 1px solid rgba(255, 255, 255, 0.35);
   /* OPAQUE: at 0.82 the white veil behind the docked card shone through
      and the next arrow read as disabled grey (owner 2026-08-24). */
@@ -2229,6 +2229,7 @@ body {
   -webkit-tap-highlight-color: transparent;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
+.pf-hero-arrow:hover { background: #ff5a1f; border-color: #ff5a1f; }
 .pf-hero-arrow:active { background: rgba(17, 17, 17, 1); }
 .pf-hero-arrow-prev { left: 14px; }
 .pf-hero-arrow-next { right: 14px; }
@@ -2297,28 +2298,6 @@ body {
      card ends 88 px above the bottom, the arrows sit in that strip. */
   .pf-hero-arrow-next { right: 28px; }
 }
-
-.pf-hero-dots {
-  position: absolute;
-  left: 50%;
-  bottom: 26px;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 10px;
-  z-index: 3;
-}
-.pf-hero-dot {
-  width: 9px;
-  height: 9px;
-  min-width: 9px;
-  padding: 0;
-  border-radius: 50%;
-  border: none;
-  background: rgba(17, 17, 17, 0.22);
-  cursor: pointer;
-}
-.pf-hero-dot.active { background: #e3261b; }
-.pf-hero-dot:focus-visible { outline: 2px solid #e3261b; outline-offset: 3px; }
 
 /* Header search: pill with a magnifier, light on black (reference 120474) */
 .pf-header-search-inner { position: relative; }

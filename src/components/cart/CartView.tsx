@@ -1,3 +1,4 @@
+import { Icon } from '../Icon';
 import { displayColor } from '../../i18n/ui';
 /**
  * CartView — Tabellarischer Warenkorb mit Größen-Matrix
@@ -196,7 +197,7 @@ export function CartView({
           <span className="cart-count">{items.length} {items.length === 1 ? 'Position' : 'Positionen'} · {grandTotal} Stk.</span>
         </div>
         {onClose && (
-          <button className="cart-close" onClick={onClose} aria-label="Schließen">✕</button>
+          <button className="cart-close" onClick={onClose} aria-label="Schließen"><Icon name="close" /></button>
         )}
       </div>
       {b2b && <B2BLoginBar b2b={b2b} />}
@@ -230,7 +231,7 @@ export function CartView({
       {/* Empty State */}
       {items.length === 0 ? (
         <div className="cart-empty">
-          <div className="cart-empty-icon">🛒</div>
+          <div className="cart-empty-icon"><Icon name="cart" strokeWidth={1.5} /></div>
           <div className="cart-empty-text">Noch keine Produkte im Warenkorb.</div>
           <div className="cart-empty-hint">Wähle Produkte über den Visual Selection Layer oder die Suche unten.</div>
         </div>
@@ -330,7 +331,7 @@ export function CartView({
                       className="cart-remove-btn"
                       onClick={() => onRemoveItem(item.id)}
                       aria-label="Entfernen"
-                    >✕</button>
+                    ><Icon name="close" /></button>
                   </td>
                 </tr>
               ))}
@@ -391,12 +392,12 @@ export function CartView({
       <div className="cart-footer">
         {orderResult && (
           <div className="cart-order-status cart-order-success" onClick={onDismissOrderStatus}>
-            ✓ Bestellung übermittelt — Nr. <strong>{orderResult}</strong>
+            <Icon name="check" /> Bestellung übermittelt — Nr. <strong>{orderResult}</strong>
           </div>
         )}
         {orderError && (
           <div className="cart-order-status cart-order-error" onClick={onDismissOrderStatus}>
-            ✕ Übermittlung fehlgeschlagen — bitte erneut versuchen.
+            <Icon name="close" /> Übermittlung fehlgeschlagen — bitte erneut versuchen.
           </div>
         )}
         {b2bActive && (b2b?.notOrderable?.length ?? 0) > 0 && (

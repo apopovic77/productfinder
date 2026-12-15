@@ -50,11 +50,24 @@
   cursor: pointer;
   transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
+/* Bildkacheln ohne Rahmen, die Abdunklung als eigene Ebene ueber die ganze
+   Kachel: als Hintergrund-Verlauf endete sie bei krummer Kachelhoehe eine
+   Zeile vor dem Foto, unten blieb ein heller Strich (owner 2026-12-15,
+   media 141330). */
 .pf-brand-card.has-banner {
+  border: 0;
+  padding: 27px;
   background-size: cover;
   background-repeat: no-repeat;
   position: relative;
   overflow: hidden;
+}
+.pf-brand-card.has-banner.fit-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 5, 5, 0.86) 0%, rgba(5, 5, 5, 0.25) 45%, rgba(5, 5, 5, 0.1) 100%);
+  pointer-events: none;
 }
 /* Freigestellte Produktbilder (Helme) schweben rechts auf der dunklen
    Kachel statt weiss beschnitten zu werden (owner 2026-08-25, 120623). */
@@ -80,9 +93,9 @@
    und Schatten (owner 2026-10-20, 131550). */
 .pf-brand-card.has-banner:hover,
 .pf-brand-card.has-banner:focus-visible {
-  border-color: rgba(255, 255, 255, 0.28);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
 }
+.pf-brand-card.has-banner:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .pf-brand-card-name { font-size: clamp(25px, 3vw, 38px); font-weight: 900; text-transform: uppercase; }
 .pf-brand-card-count { margin-top: 8px; color: rgba(255, 255, 255, 0.55); font-size: 14px; }
 .pf-brand-card-action { margin-top: auto; color: #fff; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -94,6 +107,6 @@
 @media (max-width: 768px) {
   .pf-brand-entry { justify-content: flex-start; padding: 56px 18px 32px; gap: 32px; }
   .pf-brand-entry h1 { font-size: clamp(40px, 15vw, 64px); }
-  .pf-brand-card { min-height: 220px; padding: 20px; }
+  .pf-brand-card, .pf-brand-card.has-banner { min-height: 220px; padding: 20px; }
   .pf-brand-card.fit-contain { background-size: auto 70%; background-position: right 12px center; }
 }

@@ -7,6 +7,7 @@
  * Quelle: oneal-api-v2 /v1/b2b/shop/* (LIUS-Kopie, nur lesend, nur mit
  * Händler-Session). Ändern bleibt im B2B-Shop.
  */
+import { Icon } from '../Icon';
 import { useCallback, useEffect, useState } from 'react';
 import {
   shopAccount, shopBundles, shopInvoices, shopOrders, shopPreorder,
@@ -71,7 +72,7 @@ export function B2BShopPanel(props: Props) {
           <h2>{t.title}</h2>
           <span className="cart-header-count">{session.customerNumber}{session.customerClass ? ` · ${session.customerClass}` : ''}</span>
         </div>
-        <button className="cart-close" onClick={onClose} aria-label="✕">✕</button>
+        <button className="cart-close" onClick={onClose} aria-label="Schließen"><Icon name="close" /></button>
       </div>
       <div className="b2bs-tabs" role="tablist">
         {tabs.map(([key, label]) => (
@@ -229,7 +230,7 @@ function AccountView({ session, locale, onChangeView }: Props) {
   return (
     <>
       <Toolbar locale={locale} loading={state.loading} asOf={a?.dataAsOf} onRefresh={reload}>
-        <a className="cart-b2b-link" href="https://www.oneal-b2b.com/shop/" target="_blank" rel="noopener noreferrer">{t.changeInShop}</a>
+        <a className="cart-b2b-link" href="https://www.oneal-b2b.com/shop/" target="_blank" rel="noopener noreferrer">{t.changeInShop} <Icon name="external" /></a>
       </Toolbar>
       {state.error && <div className="cart-order-status cart-order-error">{t.error}</div>}
       {a && (
@@ -318,7 +319,7 @@ function BundlesView({ session, locale, hideDealerPrices, onAddBundle, onShowPro
           </ul>
           <button type="button" className="cart-b2b-link b2bs-add" disabled={!!added[b.bundleNumber]}
             onClick={() => { void Promise.resolve(onAddBundle(b)).then(ok => { if (ok) setAdded(a => ({ ...a, [b.bundleNumber]: true })); }); }}>
-            {added[b.bundleNumber] ? t.bundleAdded : t.addBundle}
+            {added[b.bundleNumber] ? <><Icon name="check" /> {t.bundleAdded}</> : t.addBundle}
           </button>
         </section>
       ))}

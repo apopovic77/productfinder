@@ -378,7 +378,7 @@ export class ProductOverlayCanvasV2 {
 
       // Icon box
       const iconSize = 50;
-      this.renderFeatureIcon(left + padding, y, iconSize, feature.icon);
+      this.renderFeatureIcon(left + padding, y, iconSize);
 
       // Title
       this.ctx.fillStyle = this.style.featureTitleColor;
@@ -401,37 +401,22 @@ export class ProductOverlayCanvasV2 {
   /**
    * Render feature icon
    */
-  private renderFeatureIcon(x: number, y: number, size: number, iconType: string): void {
+  private renderFeatureIcon(x: number, y: number, size: number): void {
     // Background
     this.ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
     this.drawRoundedRect(x, y, size, size, 12);
     this.ctx.fill();
 
-    // Icon (simplified text-based for now)
-    this.ctx.fillStyle = this.style.featureIconColor;
-    this.ctx.font = 'bold 14px system-ui';
-    this.ctx.textAlign = 'center';
-    this.ctx.textBaseline = 'middle';
-
-    const iconText = this.getIconText(iconType);
-    this.ctx.fillText(iconText, x + size / 2, y + size / 2);
-  }
-
-  /**
-   * Get icon text based on feature type
-   */
-  private getIconText(iconType: string): string {
-    const iconMap: Record<string, string> = {
-      'layer': '🛡️',
-      'protection': '🛡️',
-      'breathable': '💨',
-      'sealed': '🔒',
-      'compatible': '🧥',
-      'waterproof': '💧',
-      'material': '📋',
-    };
-
-    return iconMap[iconType] || '✓';
+    // Haken als Linie statt Emoji je Merkmal
+    this.ctx.strokeStyle = this.style.featureIconColor;
+    this.ctx.lineWidth = size * 0.08;
+    this.ctx.lineCap = 'round';
+    this.ctx.lineJoin = 'round';
+    this.ctx.beginPath();
+    this.ctx.moveTo(x + size * 0.32, y + size * 0.52);
+    this.ctx.lineTo(x + size * 0.45, y + size * 0.65);
+    this.ctx.lineTo(x + size * 0.7, y + size * 0.37);
+    this.ctx.stroke();
   }
 
   /**

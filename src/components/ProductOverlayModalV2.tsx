@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { b2bShopTexts, shopDate } from '../i18n/b2bShop';
 import { AnimatePresence, motion, useIsPresent } from 'framer-motion';
@@ -20,7 +21,7 @@ const STORAGE_API_URL = STORAGE_API_BASE;
 import { DEFAULT_STAGE_BACKGROUND, STAGE_BACKGROUND_BASE, STAGE_BACKGROUND_STYLES, fetchStageBackgrounds, rankStageBackgrounds, stageBackgroundUrl, type StageBackgroundStyle } from '../config/stageBackgrounds';
 import { CATALOG_PRODUCTS_BASE, CATALOG_PRODUCTS_KEY } from '../config/apiConfig';
 import { flyToCart } from '../utils/flyToCart';
-import type { RecommendationGroup } from '../services/RecommendationService';
+import { recommendationRow, type RecommendationGroup } from '../services/RecommendationService';
 import { uiColor, uiTexts, uiValue } from '../i18n/ui';
 import { fetchSizeChart, type SizeChart } from '../services/SizeChartService';
 import { OUTFIT_SLOTS, outfitSlotFrom } from '../layout/OutfitLayouter';
@@ -31,10 +32,6 @@ import { OUTFIT_SLOTS, outfitSlotFrom } from '../layout/OutfitLayouter';
  * im Repo und stammen aus der eigenen Lieferung (nur Pfade, kein Skript).
  */
 // Bei Bedarf geladen (je ~10 KB), nicht im Hauptpaket
-/** Reihenfolge der Empfehlungsgruppen in der Karte; unbekannte ans Ende. */
-const REC_GROUP_ORDER = ['same_design', 'complementary_equipment', 'spare_parts', 'color_match', 'alternatives'];
-const recGroupRank = (id: string) => { const i = REC_GROUP_ORDER.indexOf(id); return i < 0 ? REC_GROUP_ORDER.length : i; };
-
 const FEATURE_ICON_LOADERS = import.meta.glob('../assets/feature-icons/*.svg', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const FEATURE_ICON_CACHE = new Map<string, string>();
 function FeatureIcon({ iconKey }: { iconKey: string }) {
@@ -1195,10 +1192,10 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
     scale: dockScale,
     x: -DOCK_WIDTH * (dockScale - 1),
     // Aufgeklappt sitzt der Dialog unten am Rand: unten keine Rundung
-    borderBottomLeftRadius: expanded ? 0 : 18,
-    borderBottomRightRadius: expanded ? 0 : 18,
-    borderTopLeftRadius: 18,
-    borderTopRightRadius: 18,
+    borderBottomLeftRadius: expanded ? 0 : 6,
+    borderBottomRightRadius: expanded ? 0 : 6,
+    borderTopLeftRadius: 6,
+    borderTopRightRadius: 6,
     width: heroSheet || isMobilePortrait
       ? undefined
       : (expanded ? expandedGeometry.width : DOCK_WIDTH),
@@ -1213,6 +1210,107 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
     // media 131760).
     rotateY: 0,
     transformPerspective: 1400,
+  };
+
+  // Merken gehoert zu den Kaufaktionen, nicht neben das Schliessen-Kreuz
+  // (owner 2026-12-15)
+  const favoriteButton = onToggleFavorite && (
+    <button type="button" className={`pom-fav ${isFavorite ? 'on' : ''}`} onClick={onToggleFavorite}
+      aria-pressed={isFavorite} aria-label={isFavorite ? 'Von der Merkliste entfernen' : 'Auf die Merkliste'} title={isFavorite ? 'Von der Merkliste entfernen' : 'Auf die Merkliste'}>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg>
+    </button>
+  );
+
+  // Farben (waehlbar, wechselt zum Geschwister-Produkt)
+  const renderColors = () => {
+    const activeRaw = (activeProduct as any)?.raw || {};
+    const siblings: any[] = activeRaw?.siblings || [];
+    const currentColor = activeRaw?.color_name || selectedColor;
+    const currentId = activeRaw?.id;
+
+    // Stabile Liste: Farben aus dem Katalog, sonst aktuelle Farbe + API-Geschwister
+    const options: Array<{ id: number | string; color_name: string; storageId?: number }> = [];
+    if (colorOptions && colorOptions.length > 1) {
+      for (const opt of colorOptions) options.push({ id: opt.id, color_name: opt.colorName, storageId: opt.storageId });
+    } else {
+      if (currentColor) options.push({ id: currentId ?? 'current', color_name: currentColor });
+      for (const sib of siblings) {
+        options.push({ id: sib.id, color_name: sib.color_name });
+      }
+    }
+    if (options.length === 0) return null;
+    // Handy-Karte: eine einzige Farbe steht schon im Titel — die Zeile
+    // kostete den Platz, der „Add to Cart“ unter den Rand schob.
+    if (heroSheet && !expanded && options.length === 1) return null;
+    // Karte neben der Buehne: die Farben sind die eigentliche Auswahl und
+    // stehen gross oben, statt der Ansichten (owner 2026-12-15, media 141325).
+    if (heroLine && options.length === 1) return null;
+    const columns = options.length <= 3 ? 3 : options.length <= 8 ? 4 : 5;
+
+    return (
+      <div className={heroLine ? 'pom-color-hero' : undefined} style={{ flex: '0 1 auto', minWidth: 0 }}>
+        {!heroLine && <div style={{ fontSize: '10px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.8, marginBottom: '6px' }}>
+          {t.color}: <span style={{ opacity: 1 }}>{uiColor(String(currentColor || ''), locale)}</span>
+        </div>}
+        {/* Grosser Dialog: hoechstens drei Farben je Zeile, sonst liefen
+            sieben Farben quer ueber die Seite (owner 2026-10-22, media 132036) */}
+        <div className={showExpandedContent ? 'pom-color-grid' : undefined} style={showExpandedContent
+          ? { display: 'grid', gap: '6px' }
+          : heroLine ? { display: 'grid', gap: '6px', gridTemplateColumns: `repeat(${columns}, 1fr)` }
+          : { display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {options.map((opt) => {
+            const isActive = String(opt.id) === String(currentId ?? product.id) || (opt.id === 'current' && options.length === 1);
+            const thumb = opt.storageId
+              ? `${STORAGE_API_URL}/storage/media/${opt.storageId}?width=${heroLine ? 240 : 120}&format=webp&quality=80&trim=true`
+              : null;
+            return (
+              <button
+                key={String(opt.id)}
+                type="button"
+                disabled={isActive}
+                onClick={async () => {
+                  if (isActive || opt.id === 'current') return;
+                  // Prefer a real re-selection: canvas, stage and card
+                  // then all show the SAME product. In-card sibling view
+                  // only when the sibling is not on the current level.
+                  if (onSiblingSelect && onSiblingSelect(opt.id)) return;
+                  setIsSiblingView(true);
+                  const sibProduct = await fetchProductById(opt.id as number);
+                  if (sibProduct) {
+                    setFullProduct(sibProduct);
+                    setSelectedImageIndex(0);
+                  }
+                }}
+                style={thumb ? {
+                  // Vorschaubild je Farbe: Hauptbild des Produkts in dieser Farbe
+                  ...(heroLine ? { width: '100%', minWidth: 0, aspectRatio: '1 / 1' } : { width: 56, height: 56 }), padding: 4, borderRadius: 'var(--pom-r)',
+                  border: isActive ? '2px solid #ff6b00' : '1px solid rgba(255,255,255,0.25)',
+                  background: colorThumbBackground(opt.color_name),
+                  cursor: isActive ? 'default' : 'pointer',
+                  transition: 'all 0.15s ease',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                } : {
+                  padding: '6px 12px', fontSize: '11px', borderRadius: 'var(--pom-r)',
+                  border: isActive ? '2px solid #ff6b00' : '1px solid rgba(255,255,255,0.25)',
+                  background: isActive ? 'rgba(255,107,0,0.18)' : 'rgba(255,255,255,0.08)',
+                  color: isActive ? '#fff' : 'rgba(255,255,255,0.85)',
+                  fontWeight: isActive ? 600 : 400,
+                  cursor: isActive ? 'default' : 'pointer',
+                  transition: 'all 0.15s ease',
+                }}
+                className={thumb ? 'pom-color-thumb' : undefined}
+                title={uiColor(String(opt.color_name || ''), locale)}
+                aria-label={uiColor(String(opt.color_name || ''), locale)}
+              >
+                {thumb
+                  ? <img src={thumb} alt={opt.color_name} loading="lazy" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                  : uiColor(String(opt.color_name || ''), locale)}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -1302,18 +1400,13 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
         zIndex: 10,
       }}>
         {isMobilePortrait && !heroSheet && (
-          <button className="pom-button pom-button-primary" onClick={handleAddToCart} style={{ fontSize: '10px', padding: '4px 10px', borderRadius: '6px' }}>
+          <button className="pom-button pom-button-primary" onClick={handleAddToCart} style={{ fontSize: '10px', padding: '4px 10px', borderRadius: 'var(--pom-r)' }}>
             Cart
           </button>
         )}
-        {onToggleFavorite && (
-          <button type="button" className={`pom-fav ${isFavorite ? 'on' : ''}`} onClick={onToggleFavorite}
-            aria-pressed={isFavorite} aria-label={isFavorite ? 'Von der Merkliste entfernen' : 'Auf die Merkliste'} title={isFavorite ? 'Von der Merkliste entfernen' : 'Auf die Merkliste'}>
-            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg>
-          </button>
-        )}
-        <button className="pom-close" onClick={expanded && onCollapse ? onCollapse : onClose} aria-label="Close" style={{ position: 'static', flex: '0 0 auto', fontSize: '18px', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          ×
+        {isMobilePortrait && !heroSheet && favoriteButton}
+        <button className="pom-close" onClick={expanded && onCollapse ? onCollapse : onClose} aria-label="Close" style={{ position: 'static', flex: '0 0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="close" size={18} />
         </button>
       </div>
 
@@ -1439,9 +1532,9 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
             {allImages.length > 1 && !stageVideoId && (
               <>
                 <button type="button" className="pom-stage-arrow prev" aria-label="Vorheriges Bild"
-                  onClick={() => pickStageImage((selectedImageIndex - 1 + allImages.length) % allImages.length)}>‹</button>
+                  onClick={() => pickStageImage((selectedImageIndex - 1 + allImages.length) % allImages.length)}><Icon name="arrowLeft" size={18} /></button>
                 <button type="button" className="pom-stage-arrow next" aria-label="Nächstes Bild"
-                  onClick={() => pickStageImage((selectedImageIndex + 1) % allImages.length)}>›</button>
+                  onClick={() => pickStageImage((selectedImageIndex + 1) % allImages.length)}><Icon name="arrowRight" size={18} /></button>
               </>
             )}
             </div>
@@ -1455,7 +1548,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
                   title="Produktvideo abspielen"
                 >
                   <img src={`https://i.ytimg.com/vi/${id}/mqdefault.jpg`} alt="" />
-                  <span className="pom-expanded-thumb-play">▶</span>
+                  <span className="pom-expanded-thumb-play"><Icon name="play" size={20} /></span>
                 </button>
               ))}
               {allImages.map((img, idx) => {
@@ -1526,9 +1619,9 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
       )}
       {heroSheet && !expanded && onStepProduct && stepPosition && stepPosition.count > 1 && (
         <div className="pom-sheet-nav">
-          <button type="button" aria-label="Vorheriges Produkt" disabled={stepPosition.index <= 0} onClick={() => onStepProduct(-1)}>‹</button>
+          <button type="button" aria-label="Vorheriges Produkt" disabled={stepPosition.index <= 0} onClick={() => onStepProduct(-1)}><Icon name="arrowLeft" size={18} /></button>
           <span>Produkt {stepPosition.index + 1} / {stepPosition.count}</span>
-          <button type="button" aria-label="Nächstes Produkt" disabled={stepPosition.index >= stepPosition.count - 1} onClick={() => onStepProduct(1)}>›</button>
+          <button type="button" aria-label="Nächstes Produkt" disabled={stepPosition.index >= stepPosition.count - 1} onClick={() => onStepProduct(1)}><Icon name="arrowRight" size={18} /></button>
         </div>
       )}
       {/* Wischflaeche ueber dem Foto: links/rechts wechselt das Foto. Beginnt
@@ -1605,11 +1698,29 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
       </h2>
       )}
 
+      {heroLine && renderColors()}
+
+      {/* Ansichten des Produkts als Striche auf der Buehne, unten mittig
+          zwischen den Pfeilen (owner 2026-12-15, media 141325/141328) */}
+      {heroLine && allImages.length > 1 && createPortal(
+        <div className="pom-view-dots" role="tablist" aria-label="Ansichten">
+          {allImages.map((img, idx) => (
+            <button
+              key={img.storageId ?? idx}
+              type="button"
+              role="tab"
+              aria-selected={idx === selectedImageIndex}
+              aria-label={`Ansicht ${idx + 1} von ${allImages.length}`}
+              className={idx === selectedImageIndex ? 'active' : ''}
+              onClick={() => selectImage(idx)}
+            />
+          ))}
+        </div>,
+        document.body,
+      )}
+
       {/* Thumbnail Gallery - Compact */}
-      {/* Im Dock steht die Leiste immer mit fester Hoehe, auch solange die
-          Bilder der neuen Farbe noch laden — sonst klappte die Karte beim
-          Farbwechsel zusammen (owner 2026-10-22, media 131985). */}
-      {(allImages.length > 0 || heroLine) && (
+      {!heroLine && allImages.length > 0 && (
         <div className="pom-thumb-strip" style={{
           display: 'flex',
           gap: '4px',
@@ -1619,9 +1730,6 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           overflowY: 'visible',
           maxWidth: '100%',
           minHeight: '50px',
-          // 45 px Thumbs + 5 % Vergroesserung + Rand: 50 px schnitten die
-          // Unterkante ab, die Scrollleiste lag darunter (owner 2026-10-23, media 132139)
-          ...(heroLine ? { height: '58px', padding: '4px 3px', boxSizing: 'border-box' as const, alignItems: 'center', scrollbarWidth: 'none' as const, flexShrink: 0 } : {})
         }}>
           {allImages.map((img, idx) => {
             const thumbnailUrl = img.storageId
@@ -1642,7 +1750,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
                   minHeight: '45px',
                   flexShrink: 0,
                   border: isActive ? '2px solid #ff6b00' : '1px solid rgba(255, 255, 255, 0.5)',
-                  borderRadius: '6px',
+                  borderRadius: 'var(--pom-r)',
                   overflow: 'hidden',
                   cursor: 'pointer',
                   padding: 0,
@@ -1680,14 +1788,14 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
         <div className="pom-price" style={{ fontSize: '16px' }}>{priceText}</div>
         {/* Noch kein Produktfoto (Owner 2026-09-26): Tag statt stiller Luecke. */}
         {product.isComingSoon && (
-          <div title="Das Produktfoto folgt" style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', padding: '4px 9px', borderRadius: '999px', background: '#e63312', color: '#fff' }}>
+          <div title="Das Produktfoto folgt" style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', padding: '4px 9px', borderRadius: 'var(--pom-r)', background: '#e63312', color: '#fff' }}>
             COMING SOON
           </div>
         )}
         {/* HEK nur zeigen, wenn es wirklich einen Preis gibt — sonst stand dort nur
             ein Strich (owner 2026-09-16, media 125394). */}
         {!hideDealerPrices && dealer && !dealer.unknown && dealer.dealerPrice !== null && dealer.dealerPrice !== undefined && (
-          <div className="pom-dealer-price" title="Dein Händler-Einkaufspreis (netto, laut B2B-Shop)" style={{ fontSize: '12px', fontWeight: 700, padding: '4px 8px', borderRadius: '6px', background: 'rgba(63,185,80,0.18)', color: '#9be59b' }}>
+          <div className="pom-dealer-price" title="Dein Händler-Einkaufspreis (netto, laut B2B-Shop)" style={{ fontSize: '12px', fontWeight: 700, padding: '4px 8px', borderRadius: 'var(--pom-r)', background: 'rgba(63,185,80,0.18)', color: '#9be59b' }}>
             HEK {formatDealer(dealer.dealerPrice, dealer.currency)}
           </div>
         )}
@@ -1703,12 +1811,12 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           return (
             <>
               {special !== null && !hideDealerPrices && (
-                <div className="pom-special-price" title={shopT.specialHint} style={{ fontSize: '12px', fontWeight: 700, padding: '4px 8px', borderRadius: '6px', background: 'rgba(230,51,18,0.22)', color: '#ff9b85' }}>
+                <div className="pom-special-price" title={shopT.specialHint} style={{ fontSize: '12px', fontWeight: 700, padding: '4px 8px', borderRadius: 'var(--pom-r)', background: 'rgba(230,51,18,0.22)', color: '#ff9b85' }}>
                   {shopT.specialPrice} {own?.specialPrice == null && specials.length > 1 ? '≥ ' : ''}{formatDealer(special, 'EUR')}
                 </div>
               )}
               {arrived && (
-                <div className="pom-new-arrival" style={{ fontSize: '11px', fontWeight: 700, padding: '4px 8px', borderRadius: '6px', background: 'rgba(88,166,255,0.18)', color: '#9ecbff' }}>
+                <div className="pom-new-arrival" style={{ fontSize: '11px', fontWeight: 700, padding: '4px 8px', borderRadius: 'var(--pom-r)', background: 'rgba(88,166,255,0.18)', color: '#9ecbff' }}>
                   {shopT.newArrival(shopDate(arrived, locale))}
                 </div>
               )}
@@ -1716,7 +1824,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           );
         })()}
         {dealer && availabilityDot(dealer.availabilityCode, dealer.unknown) && (
-          <div title={dealer.availableQuantity !== null ? `Verfügbar: ${dealer.availableQuantity}` : 'Verfügbarkeit laut B2B-Shop'} style={{ fontSize: '10px', fontWeight: 600, color: availabilityDot(dealer.availabilityCode, dealer.unknown) as string, padding: '4px 8px', background: 'rgba(255,255,255,0.2)', borderRadius: '6px' }}>
+          <div title={dealer.availableQuantity !== null ? `Verfügbar: ${dealer.availableQuantity}` : 'Verfügbarkeit laut B2B-Shop'} style={{ fontSize: '10px', fontWeight: 600, color: availabilityDot(dealer.availabilityCode, dealer.unknown) as string, padding: '4px 8px', background: 'rgba(255,255,255,0.2)', borderRadius: 'var(--pom-r)' }}>
             {dealer.unknown ? 'derzeit nicht über den Shop bestellbar' : /^(available|instock|in_stock|lieferbar)$/i.test(dealer.availabilityCode || '') ? 'Lieferbar' : /expect/i.test(dealer.availabilityCode || '') ? (formatRestock(dealer.expectedDeliveryDate) ? `Wieder lieferbar ab ${formatRestock(dealer.expectedDeliveryDate)}` : 'Nachlieferung erwartet') : (dealer.availabilityCode || '')}
           </div>
         )}
@@ -1730,7 +1838,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
             title={stockTitle}
             style={{
               fontSize: '11px', fontWeight: 700, color: stockBadgeColor, whiteSpace: 'nowrap',
-              padding: '4px 9px', borderRadius: '999px',
+              padding: '4px 9px', borderRadius: 'var(--pom-r)',
               background: `color-mix(in srgb, ${stockBadgeColor} 16%, transparent)`,
               border: `1px solid color-mix(in srgb, ${stockBadgeColor} 45%, transparent)`,
               display: 'inline-flex', alignItems: 'center', gap: 6,
@@ -1746,7 +1854,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
             title="Bestellbarkeit wird beim B2B-Shop abgefragt"
             style={{
               fontSize: '10px', fontWeight: 600, color: 'rgba(255,255,255,0.65)',
-              padding: '4px 8px', background: 'rgba(255,255,255,0.12)', borderRadius: '6px',
+              padding: '4px 8px', background: 'rgba(255,255,255,0.12)', borderRadius: 'var(--pom-r)',
             }}
           >
             Bestellbarkeit wird geprüft …
@@ -1758,92 +1866,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           wurde die Karte so hoch, dass „Add to Cart" aus dem Bild rutschte. Bei zu
           wenig Breite bricht die Zeile von selbst wieder um. */}
       <div className="pom-variant-row" style={{ display: 'flex', gap: '12px 20px', flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: '12px' }}>
-      {/* Color — rectangles (selectable, switches to sibling product) */}
-      {(() => {
-        const activeRaw = (activeProduct as any)?.raw || {};
-        const siblings: any[] = activeRaw?.siblings || [];
-        const currentColor = activeRaw?.color_name || selectedColor;
-        const currentId = activeRaw?.id;
-
-        // Stabile Liste: Farben aus dem Katalog, sonst aktuelle Farbe + API-Geschwister
-        const options: Array<{ id: number | string; color_name: string; storageId?: number }> = [];
-        if (colorOptions && colorOptions.length > 1) {
-          for (const opt of colorOptions) options.push({ id: opt.id, color_name: opt.colorName, storageId: opt.storageId });
-        } else {
-          if (currentColor) options.push({ id: currentId ?? 'current', color_name: currentColor });
-          for (const sib of siblings) {
-            options.push({ id: sib.id, color_name: sib.color_name });
-          }
-        }
-        if (options.length === 0) return null;
-        // Handy-Karte: eine einzige Farbe steht schon im Titel — die Zeile
-        // kostete den Platz, der „Add to Cart“ unter den Rand schob.
-        if (heroSheet && !expanded && options.length === 1) return null;
-
-        return (
-          <div style={{ flex: '0 1 auto', minWidth: 0 }}>
-            <div style={{ fontSize: '10px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.8, marginBottom: '6px' }}>
-              {t.color}: <span style={{ opacity: 1 }}>{uiColor(String(currentColor || ''), locale)}</span>
-            </div>
-            {/* Grosser Dialog: hoechstens drei Farben je Zeile, sonst liefen
-                sieben Farben quer ueber die Seite (owner 2026-10-22, media 132036) */}
-            <div className={showExpandedContent ? 'pom-color-grid' : undefined} style={showExpandedContent
-              ? { display: 'grid', gap: '6px' }
-              : { display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              {options.map((opt) => {
-                const isActive = String(opt.id) === String(currentId ?? product.id) || (opt.id === 'current' && options.length === 1);
-                const thumb = opt.storageId
-                  ? `${STORAGE_API_URL}/storage/media/${opt.storageId}?width=120&format=webp&quality=80&trim=true`
-                  : null;
-                return (
-                  <button
-                    key={String(opt.id)}
-                    type="button"
-                    disabled={isActive}
-                    onClick={async () => {
-                      if (isActive || opt.id === 'current') return;
-                      // Prefer a real re-selection: canvas, stage and card
-                      // then all show the SAME product. In-card sibling view
-                      // only when the sibling is not on the current level.
-                      if (onSiblingSelect && onSiblingSelect(opt.id)) return;
-                      setIsSiblingView(true);
-                      const sibProduct = await fetchProductById(opt.id as number);
-                      if (sibProduct) {
-                        setFullProduct(sibProduct);
-                        setSelectedImageIndex(0);
-                      }
-                    }}
-                    style={thumb ? {
-                      // Vorschaubild je Farbe: Hauptbild des Produkts in dieser Farbe
-                      width: 56, height: 56, padding: 4, borderRadius: 8,
-                      border: isActive ? '2px solid #ff6b00' : '1px solid rgba(255,255,255,0.25)',
-                      background: colorThumbBackground(opt.color_name),
-                      cursor: isActive ? 'default' : 'pointer',
-                      transition: 'all 0.15s ease',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    } : {
-                      padding: '6px 12px', fontSize: '11px', borderRadius: '6px',
-                      border: isActive ? '2px solid #ff6b00' : '1px solid rgba(255,255,255,0.25)',
-                      background: isActive ? 'rgba(255,107,0,0.18)' : 'rgba(255,255,255,0.08)',
-                      color: isActive ? '#fff' : 'rgba(255,255,255,0.85)',
-                      fontWeight: isActive ? 600 : 400,
-                      cursor: isActive ? 'default' : 'pointer',
-                      transition: 'all 0.15s ease',
-                    }}
-                    className={thumb ? 'pom-color-thumb' : undefined}
-                    title={uiColor(String(opt.color_name || ''), locale)}
-                    aria-label={uiColor(String(opt.color_name || ''), locale)}
-                  >
-                    {thumb
-                      ? <img src={thumb} alt={opt.color_name} loading="lazy" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
-                      : uiColor(String(opt.color_name || ''), locale)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })()}
+      {!heroLine && renderColors()}
 
       {/* Grosser Dialog: Groessen & Mengen neben der Farbe (owner 2026-10-21, media 131808) */}
       {showExpandedContent && matrixSizes.length > 0 && (
@@ -1882,7 +1905,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
                     <span className={`pom-size-qty-stock ${stock > 0 ? 'ok' : 'none'}`}>{stock > 0 ? stockText(stock) : t.notAvailable}</span>
                   )}
                   {(cartSizes[shortSize(size)] || 0) > 0 && (
-                    <span className="pom-size-qty-incart">✓ {cartSizes[shortSize(size)]} im Warenkorb</span>
+                    <span className="pom-size-qty-incart"><Icon name="check" strokeWidth={3} /> {cartSizes[shortSize(size)]} im Warenkorb</span>
                   )}
                   {qty > 0 && (
                     <div className="pom-size-qty-stepper" onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
@@ -1934,7 +1957,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
                   onClick={() => setSelectedSize(size)}
                   title={stock === null ? size : inStock ? `${size}: ${stockText(stock!)}` : `${size}: ${t.notAvailable}`}
                   style={{
-                    padding: '5px 10px', fontSize: '11px', borderRadius: '6px',
+                    padding: '5px 10px', fontSize: '11px', borderRadius: 'var(--pom-r)',
                     border: isActive ? '2px solid #ff6b00' : inStock ? '1px solid rgba(63,191,111,0.7)' : '1px solid rgba(255,255,255,0.18)',
                     background: isActive ? 'rgba(255,107,0,0.18)' : inStock ? 'rgba(63,191,111,0.12)' : 'rgba(255,255,255,0.04)',
                     color: isActive ? '#fff' : out ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.9)',
@@ -2065,38 +2088,28 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
             ))}
           </div>
         );
+        // Erst aufloesen, dann auswaehlen: was der Finder nicht kennt, soll
+        // keinen Platz in der Reihe belegen.
+        const recRow = recommendations && recGroups && recGroups.id === String(product.id)
+          ? recommendationRow(recGroups.groups.map(group => ({
+            group_id: group.group_id,
+            items: group.items.flatMap(item => { const p = recommendations.resolve(item.id); return p ? [{ ...item, p }] : []; }),
+          }))).map(({ p, ...item }) => ({ item, p }))
+          : [];
         return (
           <div className="pom-expanded-extra">
-            {recommendations && recGroups && recGroups.id === String(product.id) && recGroups.groups.length > 0 && (
+            {recommendations && recRow.length > 0 && (
               <div className="pom-recs" aria-label={t.goesWellWith}>
                 <div className="pom-recs-heading">{t.goesWellWith}</div>
-                {/* Zusaetze vor Alternativen: der EICMA-Befund war vor allem das
-                    fehlende Upselling (owner 2026-11-04) */}
-                {[...recGroups.groups].sort((a, b) => recGroupRank(a.group_id) - recGroupRank(b.group_id)).map(group => {
-                  const items = group.items
-                    .map(item => ({ item, p: recommendations.resolve(item.id) }))
-                    .filter((x): x is { item: typeof x.item; p: Product } => !!x.p);
-                  if (!items.length) return null;
-                  const ids = items.map(x => String(x.p.id));
-                  // Gleiche Begruendung fuer alle: einmal unter dem Titel statt je Kachel
-                  const shared = items.every(x => x.item.reason === items[0].item.reason) ? items[0].item.reason : '';
-                  return (
-                    <div key={group.group_id} className="pom-recs-group">
-                      <div className="pom-recs-title">{group.title}</div>
-                      {shared && <div className="pom-recs-why">{shared}</div>}
-                      <div className="pom-recs-row">
-                        {items.map(({ item, p }) => (
-                          <button key={item.id} type="button" className="pom-rec" title={item.reason ? `${p.name}: ${item.reason}` : p.name}
-                            onClick={() => recommendations.open(String(p.id), ids)}>
-                            <span className="pom-rec-img"><img src={p.imageUrl} alt="" loading="lazy" /></span>
-                            <span className="pom-rec-name">{p.name}</span>
-                            {item.reason && !shared && <span className="pom-rec-reason">{item.reason}</span>}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
+                <div className="pom-recs-row">
+                  {recRow.map(({ item, p }) => (
+                    <button key={item.id} type="button" className="pom-rec" title={item.reason ? `${p.name}: ${item.reason}` : p.name}
+                      onClick={() => recommendations.open(String(p.id), recRow.map(x => String(x.p.id)))}>
+                      <span className="pom-rec-img"><img src={p.imageUrl} alt="" loading="lazy" /></span>
+                      <span className="pom-rec-name">{p.name}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
             {points.length + norms.length > 0 && section('details', t.productDetails, 'Material, Passform und Besonderheiten',
@@ -2203,9 +2216,12 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
       {/* Buttons - hidden on mobile portrait (moved to top right) */}
       {(!isMobilePortrait || heroSheet) && (
         <div className="pom-actions" style={{ gap: '6px' }}>
-          <button ref={addToCartRef} className="pom-button pom-button-primary" onClick={handleAddToCart} style={{ fontSize: '11px', padding: '8px 12px' }}>
-            {showExpandedContent && justAdded ? t.inCartDone : showExpandedContent && sizeQtyTotal > 0 ? t.addToCartQty(sizeQtyTotal) : t.addToCart}
-          </button>
+          <div className="pom-buy-row">
+            <button ref={addToCartRef} className="pom-button pom-button-primary" onClick={handleAddToCart} style={{ fontSize: '11px', padding: '8px 12px' }}>
+              {showExpandedContent && justAdded ? <><Icon name="check" strokeWidth={3} /> {t.inCartDone}</> : showExpandedContent && sizeQtyTotal > 0 ? t.addToCartQty(sizeQtyTotal) : t.addToCart}
+            </button>
+            {favoriteButton}
+          </div>
           {(onShowDetails || onCollapse) && !showExpandedContent && (
             <button className="pom-button" onClick={expanded ? onCollapse : onShowDetails} style={{ fontSize: '11px', padding: '8px 12px' }}>
               {expanded ? t.less : t.moreDetails}
@@ -2220,7 +2236,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
               sobald eine Groesse fehlt; ohne Haendler-Login fuehrt er zur Anmeldung */}
           {showExpandedContent && onToggleRestock && (sizesInStock < matrixSizes.length || restockState !== 'none') && (
             <button type="button" className={`pom-button pom-restock ${restockState}`} onClick={onToggleRestock}>
-              <span aria-hidden="true">🔔</span>
+              <Icon name="bell" size={18} />
               <span>
                 <strong>{restockState === 'open' ? t.notifyActive : restockState === 'fulfilled' ? t.backInStock : t.notify}</strong>
                 <small>{restockState === 'open' ? t.notifyActiveHint : restockState === 'fulfilled' ? t.backInStockHint : t.notifyHint}</small>

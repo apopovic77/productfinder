@@ -55,6 +55,37 @@ function mockGroups(anchor: Product, all: Product[], lang: string): Recommendati
   return groups.filter(g => g.items.length > 0);
 }
 
+/** Hoechstens so viele Produkte stehen unter "Passt dazu": eine Reihe. */
+export const RECOMMENDATION_ROW_SIZE = 5;
+/** Reihenfolge der Auswahl. Alternativen passen nicht dazu, sie ersetzen. */
+const ROW_GROUPS = ['same_design', 'complementary_equipment', 'color_match'];
+
+/**
+ * Eine Reihe statt dreier Gruppen (owner 2026-12-15, media 141333): reihum
+ * aus jeder Gruppe das naechste Produkt, jedes nur einmal. Alternativen nur,
+ * wenn es sonst nichts gibt.
+ */
+export function recommendationRow<T extends RecommendationItem>(
+  groups: Array<{ group_id: string; items: T[] }>, size = RECOMMENDATION_ROW_SIZE,
+): T[] {
+  const itemsOf = (id: string) => groups.find(g => g.group_id === id)?.items ?? [];
+  const lists = ROW_GROUPS.map(itemsOf).filter(items => items.length > 0);
+  const sources = lists.length ? lists : [itemsOf('alternatives')];
+  const row: T[] = [];
+  const seen = new Set<string>();
+  const longest = Math.max(...sources.map(items => items.length));
+  for (let i = 0; i < longest; i++) {
+    for (const items of sources) {
+      const item = items[i];
+      if (!item || seen.has(item.id)) continue;
+      seen.add(item.id);
+      row.push(item);
+      if (row.length === size) return row;
+    }
+  }
+  return row;
+}
+
 export class RecommendationService {
   /** Beim Laden gelesen: der Finder schreibt die URL spaeter um. */
   private static readonly MOCK = (() => {
