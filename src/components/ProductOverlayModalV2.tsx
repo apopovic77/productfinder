@@ -216,10 +216,6 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product.id, expanded]);
-  // Grosse Kacheln, deren Bild schon geladen ist: der kleine Platzhalter
-  // dahinter kommt dann weg. Als React-Zustand statt per DOM-Stil, denn ein
-  // spaeteres Rendern setzte den Platzhalter wieder und er schien groesser
-  // hinter dem Bild durch (Quest, owner 2026-11-03, media 132906).
   const chooseBgStyle = (id: string) => setBgPick({ id: String(product.id), style: id });
   // Hintergruende aus der Katalog-Registry, sonst die eingebaute Liste
   const theme = useTheme();
@@ -1522,7 +1518,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
               // Matrix BG01-BG11, owner 2026-10-21); ohne Bild die weisse Karte
               style={stageBgUrl ? { backgroundImage: `url(${stageBgUrl})` } : undefined}
             >
-            <StageBackgroundPicker styles={bgStyles} active={bgStyle} label={t.background} onChoose={chooseBgStyle} />
+            {!stageVideoId && <StageBackgroundPicker styles={bgStyles} active={bgStyle} label={t.background} onChoose={chooseBgStyle} />}
             {stageVideoId ? (
               <iframe
                 className="pom-expanded-hero-video"

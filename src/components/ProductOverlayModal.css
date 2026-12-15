@@ -1058,16 +1058,21 @@
   }
   .pom-stage-flow .pom-expanded-hero-thumbs {
     grid-column: 1; grid-row: 2;
-    display: flex; flex-direction: row; justify-content: center; gap: 8px;
+    display: flex; flex-direction: row; gap: 8px;
     margin: 0; padding: 0; overflow-x: auto; overflow-y: hidden; min-width: 0;
     scrollbar-width: none;
   }
   .pom-stage-flow .pom-expanded-thumb {
-    flex: 0 1 68px; min-width: 48px; width: auto; height: auto; aspect-ratio: 1 / 1;
+    flex: 0 1 68px; min-width: 40px; width: auto; height: auto; aspect-ratio: 1 / 1;
     /* hell wie die Farbkacheln, sonst verschwinden dunkle Produkte */
     background-color: rgb(var(--c-photo) / 0.74); padding: 0; border-radius: var(--pom-r);
     border: 0;
   }
+  /* mittig ueber Raender statt justify-content: so bleibt bei vielen
+     Ansichten auch die erste erreichbar */
+  .pom-stage-flow .pom-expanded-thumb:first-child { margin-left: auto; }
+  .pom-stage-flow .pom-expanded-thumb:last-child { margin-right: auto; }
+  .pom-stage-flow .pom-expanded-thumb-video { background-color: #000; }
   /* Pfeile und Zoom-freundliche Bedienung auf dem Hauptbild */
   .pom-stage-arrow {
     position: absolute; top: 50%; transform: translateY(-50%);

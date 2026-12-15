@@ -15,6 +15,7 @@ export function StageBackgroundPicker({ styles, active, label, onChoose }: {
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
+  const button = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -23,6 +24,7 @@ export function StageBackgroundPicker({ styles, active, label, onChoose }: {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       event.stopImmediatePropagation();
+      button.current?.focus();
       setOpen(false);
     };
     window.addEventListener('pointerdown', onPointer, true);
@@ -35,7 +37,7 @@ export function StageBackgroundPicker({ styles, active, label, onChoose }: {
 
   return (
     <div ref={ref} className="pom-stage-bg">
-      <button type="button" className="pom-stage-bgbutton" aria-expanded={open} aria-label={label} title={label} onClick={() => setOpen(value => !value)}>
+      <button ref={button} type="button" className="pom-stage-bgbutton" aria-expanded={open} aria-label={label} title={label} onClick={() => setOpen(value => !value)}>
         <Icon name="image" size={18} />
       </button>
       {open && (
