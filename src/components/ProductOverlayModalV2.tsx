@@ -88,6 +88,8 @@ type Props = {
   isHiResReady?: (storageId: number) => boolean;
   /** Lage des Produkts auf der Buehne, fuer die Ansichten-Striche darunter. */
   getStageAnchor?: () => StageAnchor | null;
+  /** Abstand der angedockten Karte zum rechten Rand, mittig neben dem Produkt. */
+  getDockInset?: (productId: string, cardWidth: number) => number | null;
   /**
    * Desktop hero presentation (design 2026-08-23): dark card docked to the
    * right of the stage, not floating over the product. Layout reserves the
@@ -170,7 +172,7 @@ interface ParsedFeature {
  * Product Overlay Modal V2 - HALF WIDTH VERSION (240px)
  * Same design as V1, but with compact half-width layout
  */
-export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, position, onPositionChange, onVariantChange, onImageSelect, onBuy, heroDock = false, isHiResReady, getStageAnchor, onShowDetails, expanded = false, onCollapse, locale, onSiblingSelect, colorOptions, stageBackground, restockState = 'none', onToggleRestock, isFavorite = false, onToggleFavorite, onStepProduct, stepPosition, dealerPrices, dealerActive = false, dealerPricesPending, hideDealerPrices = false, shopFlags, cartLines = [], recommendations }) => {
+export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, position, onPositionChange, onVariantChange, onImageSelect, onBuy, heroDock = false, isHiResReady, getStageAnchor, getDockInset, onShowDetails, expanded = false, onCollapse, locale, onSiblingSelect, colorOptions, stageBackground, restockState = 'none', onToggleRestock, isFavorite = false, onToggleFavorite, onStepProduct, stepPosition, dealerPrices, dealerActive = false, dealerPricesPending, hideDealerPrices = false, shopFlags, cartLines = [], recommendations }) => {
   const isMobilePortrait = window.innerWidth <= 768 && window.innerHeight > window.innerWidth;
   // Phone: the dark hero card as a full-width bottom sheet (owner 2026-08-23,
   // "die Karte auch im Desktop-Style"). Same markup as the desktop dock,
@@ -1183,6 +1185,15 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
     return { bottom: Math.round(bottom), height: Math.round(height), scale: Math.round(scale * 1000) / 1000 };
   })();
   const dockScale = dockActive ? dockGeometry.scale : 1;
+  // Mittig im freien Raum neben dem Produkt. Nur je Produktart und
+  // Fenstergroesse neu: beim Blaettern durch Helme bleibt die Karte stehen,
+  // auch wenn die Fotos ein paar Pixel verschieden breit sind.
+  const dockType = String((product as any).raw?.properties?.product_type ?? (product as any).raw?.product_type ?? '');
+  const dockInset = useMemo(() => {
+    const inset = getDockInset?.(String(product.id), DOCK_WIDTH * dockGeometry.scale);
+    return inset == null ? 208 : Math.round(Math.min(360, Math.max(96, inset)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dockType, window.innerWidth, window.innerHeight, dockGeometry.scale]);
   // Aufgeklappt (Desktop) liegt der Dialog gross und zentriert ueber allem,
   // 150 px Rand auf jeder Seite, ohne Stimmungsbild (owner 2026-10-21;
   // vorher rechte Bildschirmhaelfte mit Stimmungsbild links, 2026-10-20).
@@ -1191,7 +1202,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
 
   const morphTarget = {
     bottom: halfScreen ? 0 : expanded ? 0 : (heroSheet || isMobilePortrait ? 8 : heroDock ? dockGeometry.bottom : 88),
-    right: heroSheet || isMobilePortrait ? 8 : halfScreen ? expandedGeometry.marginX : 208,
+    right: heroSheet || isMobilePortrait ? 8 : halfScreen ? expandedGeometry.marginX : dockInset,
     scale: dockScale,
     x: -DOCK_WIDTH * (dockScale - 1),
     // Aufgeklappt sitzt der Dialog unten am Rand: unten keine Rundung
