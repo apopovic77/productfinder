@@ -1020,7 +1020,7 @@
 /* Reiter fuer Produktdetails / Technische Daten (owner 2026-10-21, media 131817) */
 .pom-tabs { display: flex; flex-direction: column; align-self: stretch; width: 100%; }
 .pom-tab-bar { display: flex; gap: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-.pom-tab { display: flex; align-items: center; gap: 8px; padding: 12px 18px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: rgba(255, 255, 255, 0.55); font-size: 14px; font-weight: 700; cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease; }
+.pom-tab { border-radius: 0; display: flex; align-items: center; gap: 8px; padding: 12px 18px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: rgba(255, 255, 255, 0.55); font-size: 14px; font-weight: 700; cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease; }
 .pom-tab:hover { color: rgba(255, 255, 255, 0.85); }
 .pom-tab.active { color: #fff; border-bottom-color: #ff5a1f; }
 .pom-tab.active .pom-tab-icon { color: #ff5a1f; }
