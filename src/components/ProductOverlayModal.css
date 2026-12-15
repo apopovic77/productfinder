@@ -513,6 +513,9 @@
   gap: 14px;
   box-shadow: 0 30px 80px rgb(0 0 0 / calc(0.35 * var(--shadow)));
 }
+/* Abstand kommt aus gap; die Raender der Bloecke dazu waren doppelt, und mit
+   Haendlerpreisen passte "Schliessen" nicht mehr in die feste Hoehe */
+.pom-hero-dock:not(.pom-expanded, .pom-hero-sheet) > :is(.pom-price-row, .pom-variant-row, .pom-material) { margin-bottom: 0 !important; }
 .pom-hero-dock .pom-title { color: rgb(var(--c-ink)); }
 .pom-hero-series { color: rgb(var(--c-ink) / 0.6) !important; font-size: 13px; font-weight: 600; letter-spacing: calc(0.14em * var(--track)); margin-bottom: 4px; }
 .pom-hero-model { font-family: var(--f-title); font-size: 56px; font-weight: 700; line-height: 0.92; letter-spacing: calc(0.005em * var(--track)); color: rgb(var(--c-ink)) !important; text-wrap: balance; }

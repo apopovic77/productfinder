@@ -253,7 +253,7 @@
   text-align: center;
 }
 
-.pf-catalog-entry-state button { margin-top: 18px; }
+.pf-catalog-entry-state button { margin-top: 18px; border: 1px solid rgb(var(--c-ink) / 0.4); background: transparent; color: rgb(var(--c-ink)); }
 
 @media (max-width: 768px) {
   .pf-catalog-landing-content,

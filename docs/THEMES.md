@@ -11,8 +11,8 @@ Das Aussehen steht an einer Stelle: `src/theme/`. Komponenten nennen keine feste
 
 ## Themes
 
-- **`racing`**: dunkel, Orange, ITC Avant Garde. Standard (`DEFAULT_THEME`).
-- **`shop`**: nach dem Vorbild oneal.eu. Weiß, Schwarz, hellgraue Fotoflächen, Poppins, eckig.
+- **`racing`**: dunkel, Orange, ITC Avant Garde. Bis 15.12.2026 der Standard.
+- **`shop`**: Standard (`DEFAULT_THEME`) seit 15.12.2026, nach dem Vorbild oneal.eu. Weiß, Schwarz, hellgraue Fotoflächen, Poppins, eckig.
 
 ## Umschalten
 

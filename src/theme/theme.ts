@@ -101,7 +101,7 @@ export const THEMES: Theme[] = [
   },
 ];
 
-export const DEFAULT_THEME: ThemeId = 'racing';
+export const DEFAULT_THEME: ThemeId = 'shop';
 const STORAGE_KEY = 'pf.theme';
 
 const isThemeId = (value: string | null | undefined): value is ThemeId => THEMES.some(theme => theme.id === value);
