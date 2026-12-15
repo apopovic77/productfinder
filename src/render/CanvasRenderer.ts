@@ -1828,7 +1828,8 @@ export class CanvasRenderer<T> {
         }
         // maxWidth staucht statt zu ueberlappen; harte Kappung via Ellipsis
         // waere teurer und der Poster-Stil vertraegt condensed Versalien.
-        const headerText = displayGroupLabel(header.text);
+        const label = displayGroupLabel(header.text);
+        const headerText = canvasTheme().headingCase === 'uppercase' ? label.toUpperCase() : label;
         if (maxWidth) this.ctx.fillText(headerText, textX, header.y, maxWidth);
         else this.ctx.fillText(headerText, textX, header.y);
       }

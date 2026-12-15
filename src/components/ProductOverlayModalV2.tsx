@@ -1265,7 +1265,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
 
     return (
       <div className={heroLine ? 'pom-color-hero' : undefined} style={{ flex: '0 1 auto', minWidth: 0 }}>
-        {!heroLine && <div style={{ fontSize: '10px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.8, marginBottom: '6px' }}>
+        {!heroLine && <div className="pom-field-label">
           {t.color}: <span style={{ opacity: 1 }}>{uiColor(String(currentColor || ''), locale)}</span>
         </div>}
         {/* Grosser Dialog: hoechstens drei Farben je Zeile, sonst liefen
@@ -1686,7 +1686,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
         </div>
       )}
       {heroDock ? (
-        <h2 className="pom-title pom-title-hero" style={{ margin: '0 0 4px', textTransform: 'uppercase', lineHeight: '1' }}>
+        <h2 className="pom-title pom-title-hero" style={{ margin: '0 0 4px', textTransform: 'var(--label-case)' as React.CSSProperties['textTransform'], lineHeight: '1' }}>
           {heroTitle.series && <div className="pom-hero-series">{heroTitle.series}</div>}
           <div className={heroLine ? 'pom-hero-model pom-hero-model-line' : 'pom-hero-model'} ref={heroModelRef} title={heroTitle.model}>{heroLine ? heroModelText : heroTitle.model}</div>
           {heroTitle.colour && (
@@ -1700,7 +1700,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           )}
         </h2>
       ) : (
-      <h2 className="pom-title" style={{ fontSize: '14px', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '-0.01em', lineHeight: '1.1' }}>
+      <h2 className="pom-title" style={{ fontSize: '14px', marginBottom: '8px', textTransform: 'var(--label-case)' as React.CSSProperties['textTransform'], letterSpacing: '-0.01em', lineHeight: '1.1' }}>
         {productFirstWord && (
           <div style={{ fontWeight: '400' }}>
             {productFirstWord}
@@ -1789,7 +1789,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
         <div className="pom-price" style={{ fontSize: '16px' }}>{priceText}</div>
         {/* Noch kein Produktfoto (Owner 2026-09-26): Tag statt stiller Luecke. */}
         {product.isComingSoon && (
-          <div title="Das Produktfoto folgt" style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', padding: '4px 9px', borderRadius: 'var(--pom-r)', background: 'rgb(var(--c-brand))', color: '#fff' }}>
+          <div title="Das Produktfoto folgt" style={{ fontSize: '11px', fontWeight: 800, letterSpacing: 'calc(0.08em * var(--track))', padding: '4px 9px', borderRadius: 'var(--pom-r)', background: 'rgb(var(--c-brand))', color: '#fff' }}>
             COMING SOON
           </div>
         )}
@@ -1939,7 +1939,7 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
           activeVariant (owner 2026-08-23: plain text left no way to pick). */}
       {shownSizes.length > 0 && !(showExpandedContent && matrixSizes.length > 0) && (
         <div className="pom-size-block" style={{ flex: '0 1 auto', minWidth: 0 }}>
-          <div style={{ fontSize: '10px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.8, marginBottom: '6px' }}>
+          <div className="pom-field-label">
             {t.size}: <span style={{ opacity: 1, color: sizeHint ? 'rgb(var(--c-accent-text))' : undefined }}>{selectedSize || (sizeHint ? t.sizeChooseFirst : t.sizeChoose)}</span>
           </div>
           <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>

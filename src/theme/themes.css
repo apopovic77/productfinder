@@ -68,6 +68,9 @@
   --f-title: 'ITC Avant Garde Gothic Condensed', 'ITC Avant Garde Gothic', sans-serif;
   --display-weight: 900;
   --display-case: uppercase;
+  --label-case: uppercase;
+  /* Faktor fuer gesperrte Beschriftungen */
+  --track: 1;
   /* Ecken: Faktor fuer alle runden Ecken, dazu die drei Masse des Produktdialogs */
   --r: 1;
   --pom-r-lg: 6px;
@@ -82,7 +85,7 @@
   color-scheme: light;
   --c-ink: 0 0 0;
   --c-on-ink: 255 255 255;
-  --c-text: 26 26 26;
+  --c-text: 46 46 46;
   --c-soft: 64 64 64;
   --c-muted: 102 102 102;
   --c-bar: 255 255 255;
@@ -133,6 +136,8 @@
   --f-title: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --display-weight: 600;
   --display-case: none;
+  --label-case: none;
+  --track: 0;
   --r: 0;
   --pom-r-lg: 0px;
   --pom-r: 0px;
@@ -140,15 +145,17 @@
   --logo-filter: invert(1);
 }
 
-/* Poppins (OFL, public/fonts/Poppins), nur geladen, wenn ein Theme sie nutzt */
-@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
-@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('/fonts/Poppins/poppins-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
+/*
+ * Poppins (OFL, public/fonts/Poppins), nur geladen, wenn ein Theme sie nutzt.
+ * oneal.eu verwendet genau drei Schnitte: Light, Medium, SemiBold. Die
+ * Bereiche lenken jede andere Angabe im Code auf einen davon.
+ */
+@font-face { font-family: 'Poppins'; font-weight: 300 400; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-300-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
+@font-face { font-family: 'Poppins'; font-weight: 300 400; font-display: swap; src: url('/fonts/Poppins/poppins-latin-300-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
 @font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
 @font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('/fonts/Poppins/poppins-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
-@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
-@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('/fonts/Poppins/poppins-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
-@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
-@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('/fonts/Poppins/poppins-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Poppins'; font-weight: 600 900; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
+@font-face { font-family: 'Poppins'; font-weight: 600 900; font-display: swap; src: url('/fonts/Poppins/poppins-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
 
 /* Text auf Einstiegskacheln: auf Fotos immer weiss, sonst Textfarbe */
 .pf-brand-card, .pf-catalog-sport-card, .pf-catalog-category-banner, .pf-catalog-series-all { --c-tile: var(--c-ink); }

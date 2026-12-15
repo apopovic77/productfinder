@@ -46,7 +46,7 @@
   justify-self: center;
   text-align: center;
   text-transform: var(--display-case);
-  letter-spacing: 0.2em;
+  letter-spacing: calc(0.2em * var(--track));
   font-weight: var(--display-weight);
   font-size: clamp(22px, 4vw, 54px);
   line-height: 0.95;
@@ -57,14 +57,14 @@
   margin-top: 10px;
   color: rgb(var(--c-brand));
   font-size: 0.34em;
-  letter-spacing: 0.54em;
+  letter-spacing: calc(0.54em * var(--track));
 }
 
 .pf-catalog-landing-copy { text-align: center; }
 .pf-catalog-landing-copy h1,
 .pf-catalog-page-title {
   margin: 0;
-  text-transform: uppercase;
+  text-transform: var(--label-case);
   font-size: clamp(48px, 9vw, 118px);
   line-height: 0.88;
   letter-spacing: -0.055em;
@@ -77,8 +77,8 @@
   color: rgb(var(--c-ink) / 0.68);
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.16em * var(--track));
+  text-transform: var(--label-case);
 }
 
 .pf-catalog-language-list {
@@ -93,7 +93,7 @@
   border: 1px solid rgb(var(--c-ink) / 0.2);
   color: rgb(var(--c-ink));
   background: rgb(var(--c-sink) / 0.5);
-  text-transform: uppercase;
+  text-transform: var(--label-case);
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -129,8 +129,8 @@
   color: rgb(var(--c-ink) / 0.55);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.08em * var(--track));
+  text-transform: var(--label-case);
 }
 
 .pf-catalog-entry-breadcrumbs button {
@@ -159,7 +159,7 @@
   color: rgb(var(--c-brand));
   font-size: 13px;
   font-weight: var(--display-weight);
-  letter-spacing: 0.18em;
+  letter-spacing: calc(0.18em * var(--track));
   text-transform: var(--display-case);
 }
 
@@ -203,7 +203,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   font-size: 10px;
   font-weight: var(--display-weight);
-  letter-spacing: 0.12em;
+  letter-spacing: calc(0.12em * var(--track));
   text-transform: var(--display-case);
 }
 
@@ -242,7 +242,7 @@
 .pf-catalog-category-banner:disabled { color: rgb(var(--c-tile) / 0.34); cursor: not-allowed; }
 .pf-catalog-category-name,
 .pf-catalog-category-count { position: relative; z-index: 1; }
-.pf-catalog-category-name { font-size: clamp(16px, 2.1vw, 28px); font-weight: var(--display-weight); letter-spacing: 0.025em; }
+.pf-catalog-category-name { font-size: clamp(16px, 2.1vw, 28px); font-weight: var(--display-weight); letter-spacing: calc(0.025em * var(--track)); }
 .pf-catalog-category-count { font-size: 13px; font-weight: 800; white-space: nowrap; }
 
 .pf-catalog-entry-state {
@@ -372,8 +372,8 @@
   font: inherit;
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.06em * var(--track));
+  text-transform: var(--label-case);
   cursor: pointer;
 }
 .pf-catalog-series-all:hover,
@@ -407,8 +407,8 @@
   font: inherit;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.06em * var(--track));
+  text-transform: var(--label-case);
   text-decoration: none;
   cursor: pointer;
 }
@@ -455,6 +455,6 @@ body.pf-finder-active .pf-full-mode-floating:not(.pf-series-gate-toggle) { displ
   background: rgb(var(--c-brand));
   color: #fff;
   font-size: clamp(13px, 1.6vw, 18px);
-  letter-spacing: 0.14em;
+  letter-spacing: calc(0.14em * var(--track));
   white-space: nowrap;
 }

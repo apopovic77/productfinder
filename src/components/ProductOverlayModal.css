@@ -258,8 +258,8 @@
 .pom-section-title {
   font-size: 13px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  text-transform: var(--label-case);
+  letter-spacing: calc(0.02em * var(--track));
   opacity: 0.9;
 }
 
@@ -303,8 +303,8 @@
 
 .pom-meta-label {
   font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.04em * var(--track));
+  text-transform: var(--label-case);
   opacity: 0.7;
   margin-bottom: 4px;
 }
@@ -514,16 +514,16 @@
   box-shadow: 0 30px 80px rgb(0 0 0 / calc(0.35 * var(--shadow)));
 }
 .pom-hero-dock .pom-title { color: rgb(var(--c-ink)); }
-.pom-hero-series { color: rgb(var(--c-ink) / 0.6) !important; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; margin-bottom: 4px; }
-.pom-hero-model { font-family: var(--f-title); font-size: 56px; font-weight: 700; line-height: 0.92; letter-spacing: 0.005em; color: rgb(var(--c-ink)) !important; text-wrap: balance; }
+.pom-hero-series { color: rgb(var(--c-ink) / 0.6) !important; font-size: 13px; font-weight: 600; letter-spacing: calc(0.14em * var(--track)); margin-bottom: 4px; }
+.pom-hero-model { font-family: var(--f-title); font-size: 56px; font-weight: 700; line-height: 0.92; letter-spacing: calc(0.005em * var(--track)); color: rgb(var(--c-ink)) !important; text-wrap: balance; }
 /* Dock: einzeilig in fester Groesse, Kuerzung per Ellipse in der Mitte (JS) */
 .pom-hero-model.pom-hero-model-line { font-size: 28px; white-space: nowrap; overflow: hidden; text-wrap: nowrap; padding-right: 36px; } /* 36px: Platz fuer das X */
-.pom-hero-colour { margin-top: 10px; font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: rgb(var(--c-ink) / 0.85) !important; }
+.pom-hero-colour { margin-top: 10px; font-size: 15px; font-weight: 700; letter-spacing: calc(0.04em * var(--track)); color: rgb(var(--c-ink) / 0.85) !important; }
 .pom-hero-colour .sep { color: rgb(var(--c-ink) / 0.35) !important; font-weight: 400; }
 .pom-hero-colour .accent { color: rgb(var(--c-accent-text)) !important; } /* brand accent; a per-colour hue (neon yellow for "neon yellow") would lie for black/pink */
 .pom-hero-dock .pom-price { color: rgb(var(--c-ink)); font-size: 26px; }
 .pom-hero-dock .pom-close { background: rgb(var(--c-ink) / 0.1); color: rgb(var(--c-ink)); }
-.pom-hero-dock .pom-button-primary { background: rgb(var(--c-accent)); color: rgb(var(--c-on-accent)); border: none; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 14px; padding: 14px; border-radius: var(--pom-r); }
+.pom-hero-dock .pom-button-primary { background: rgb(var(--c-accent)); color: rgb(var(--c-on-accent)); border: none; font-weight: 700; letter-spacing: calc(0.06em * var(--track)); text-transform: var(--label-case); font-size: 14px; padding: 14px; border-radius: var(--pom-r); }
 .pom-hero-dock .pom-button-primary:hover { background: rgb(var(--c-accent-hover)); }
 .pom-hero-dock .pom-button-secondary, .pom-hero-dock .pom-button:not(.pom-button-primary) { background: transparent; color: rgb(var(--c-ink) / 0.7); border: 1px solid rgb(var(--c-ink) / 0.18); }
 /* Sections inside the card are inline-styled with dark greys for the light
@@ -553,7 +553,7 @@
   flex-direction: column;
   gap: 2px;
 }
-.pom-hero-badge-label { font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--c-ink) / 0.5) !important; font-weight: 700; }
+.pom-hero-badge-label { font-size: 9.5px; letter-spacing: calc(0.14em * var(--track)); text-transform: var(--label-case); color: rgb(var(--c-ink) / 0.5) !important; font-weight: 700; }
 .pom-hero-badge-value { font-family: var(--f-title); font-size: 17px; font-weight: 700; color: rgb(var(--c-ink)) !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ---- Phone: hero card as bottom sheet (same dark style, flat, badges inline) ---- */
@@ -651,8 +651,8 @@
 .pom-sheet-nav span {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: calc(0.12em * var(--track));
+  text-transform: var(--label-case);
   color: rgb(var(--c-ink) / 0.6);
   font-variant-numeric: tabular-nums;
 }
@@ -694,7 +694,7 @@
 .pom-desc-list li { position: relative; padding-left: 18px; line-height: 1.5; }
 .pom-desc-list li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--c-accent)); }
 .pom-desc-norms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.pom-desc-norm { font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; padding: 4px 9px; border-radius: var(--pom-r-sm); border: 1px solid rgb(var(--c-ink) / 0.18); background: rgb(var(--c-ink) / 0.06); color: rgb(var(--c-ink) / 0.9) !important; white-space: nowrap; }
+.pom-desc-norm { font-size: 11.5px; font-weight: 600; letter-spacing: calc(0.02em * var(--track)); padding: 4px 9px; border-radius: var(--pom-r-sm); border: 1px solid rgb(var(--c-ink) / 0.18); background: rgb(var(--c-ink) / 0.06); color: rgb(var(--c-ink) / 0.9) !important; white-space: nowrap; }
 .pom-expanded-desc a { color: rgb(var(--c-accent)); }
 .pom-expanded-props {
   display: grid;
@@ -711,7 +711,7 @@
   flex-direction: column;
   gap: 2px;
 }
-.pom-expanded-prop-label { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(var(--c-ink) / 0.5) !important; font-weight: 700; }
+.pom-expanded-prop-label { font-size: 9.5px; letter-spacing: calc(0.12em * var(--track)); text-transform: var(--label-case); color: rgb(var(--c-ink) / 0.5) !important; font-weight: 700; }
 .pom-expanded-prop-value { font-size: 14px; font-weight: 600; color: rgb(var(--c-ink)) !important; }
 /* Badges live inside the card when expanded — hide the side column */
 .pom-expanded .pom-hero-badges { display: none; }
@@ -785,7 +785,7 @@
   color: rgba(0, 0, 0, 0.4);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: calc(0.04em * var(--track));
 }
 
 /* True Morph Phase 2: Detail-Content blendet nach dem Box-Morph weich ein
@@ -806,7 +806,7 @@
 
 /* ---- Menge je Groesse (grosser Dialog) ---- */
 .pom-size-qty { margin: 4px 0 10px; }
-.pom-size-qty-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(var(--c-ink) / 0.55) !important; margin-bottom: 8px; }
+.pom-size-qty-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; font-weight: 700; letter-spacing: calc(0.12em * var(--track)); text-transform: var(--label-case); color: rgb(var(--c-ink) / 0.55) !important; margin-bottom: 8px; }
 .pom-size-qty-clear { background: none; border: 0; color: rgb(var(--c-accent)) !important; font-size: 11px; letter-spacing: 0; text-transform: none; cursor: pointer; padding: 0; }
 .pom-size-qty-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .pom-size-qty-cell { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 6px; border-radius: var(--pom-r); border: 1px solid rgb(var(--c-ink) / 0.14); background: rgb(var(--c-ink) / 0.04); }
@@ -864,7 +864,7 @@
    Bestellbereich rechts in klarer Reihenfolge, Details aufklappbar darunter.
    Die Reihenfolge kommt aus order, die Bloecke bleiben an ihrer Stelle im JSX. */
 .pom-info-panel.pom-expanded { gap: 18px; padding-top: 34px; padding-right: 40px; }
-.pom-expanded .pom-x-eyebrow { order: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--c-ink) / 0.5) !important; margin-bottom: -10px; }
+.pom-expanded .pom-x-eyebrow { order: 0; font-size: 12px; font-weight: 600; letter-spacing: calc(0.14em * var(--track)); text-transform: var(--label-case); color: rgb(var(--c-ink) / 0.5) !important; margin-bottom: -10px; }
 .pom-expanded .pom-title { order: 1; }
 .pom-expanded .pom-hero-series { display: none; }
 .pom-expanded .pom-price-row { order: 2; margin-bottom: 0 !important; }
@@ -874,7 +874,7 @@
 .pom-expanded .pom-actions { order: 5; margin-top: 0; padding-top: 0; }
 .pom-expanded .pom-expanded-extra { order: 6; margin: 4px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .pom-expanded .pom-actions { align-items: flex-start; }
-.pom-expanded .pom-actions .pom-button-primary { font-size: 12px !important; padding: 10px 28px !important; border-radius: var(--pom-r); letter-spacing: 0.08em; width: auto; min-width: 220px; }
+.pom-expanded .pom-actions .pom-button-primary { font-size: 12px !important; padding: 10px 28px !important; border-radius: var(--pom-r); letter-spacing: calc(0.08em * var(--track)); width: auto; min-width: 220px; }
 .pom-expanded .pom-color-thumb { width: 84px !important; height: 84px !important; border-radius: var(--pom-r) !important; padding: 6px !important; }
 
 /* Groessen & Mengen: eine Matrix, groessere Felder */
@@ -906,9 +906,9 @@
 .pom-sheet-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
 .pom-sheet-figure { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 10px; border-radius: var(--pom-r); background: rgb(var(--c-ink) / 0.05); }
 .pom-sheet-figure strong { font-size: 26px; font-weight: 800; color: rgb(var(--c-ink)) !important; }
-.pom-sheet-figure span { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(var(--c-ink) / 0.5) !important; }
+.pom-sheet-figure span { font-size: 10px; font-weight: 700; letter-spacing: calc(0.12em * var(--track)); text-transform: var(--label-case); color: rgb(var(--c-ink) / 0.5) !important; }
 .pom-sheet-group { display: flex; flex-direction: column; gap: 2px; }
-.pom-sheet-heading { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(var(--c-ink) / 0.7) !important; padding-left: 10px; border-left: 3px solid rgb(var(--c-accent)); margin-bottom: 8px; }
+.pom-sheet-heading { font-size: 11px; font-weight: 700; letter-spacing: calc(0.12em * var(--track)); text-transform: var(--label-case); color: rgb(var(--c-ink) / 0.7) !important; padding-left: 10px; border-left: 3px solid rgb(var(--c-accent)); margin-bottom: 8px; }
 .pom-sheet-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 14px; font-size: 13.5px; }
 .pom-sheet-row:nth-child(even) { background: rgb(var(--c-ink) / 0.05); border-radius: var(--pom-r); }
 .pom-sheet-row span:first-child { color: rgb(var(--c-ink) / 0.55) !important; }
@@ -973,7 +973,7 @@
 .pom-expanded .pom-variant-row { flex-wrap: nowrap !important; gap: 28px !important; align-items: flex-start; }
 .pom-expanded .pom-variant-row > .pom-size-qty { flex: 1 1 auto; min-width: 0; }
 .pom-expanded .pom-variant-row > div:first-child { flex: 0 0 auto; }
-.pom-expanded .pom-size-qty-head { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 6px; opacity: 0.8; }
+.pom-expanded .pom-size-qty-head { font-size: 10px; font-weight: 600; letter-spacing: calc(0.05em * var(--track)); margin-bottom: 6px; opacity: 0.8; }
 /* Fokusrahmen nur bei Tastaturbedienung, nicht nach Mausklick (media 131809) */
 .pom-expanded-thumb:focus:not(:focus-visible),
 .pom-color-thumb:focus:not(:focus-visible),
@@ -1207,7 +1207,7 @@
 /* "Passt dazu" (owner 2026-11-04, Post #5768): Empfehlungen je Gruppe als
    kleine Kacheln, waagerecht scrollbar */
 .pom-recs { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 16px; }
-.pom-recs-heading { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--c-ink) / 0.75); }
+.pom-recs-heading { font-size: 11px; font-weight: 800; letter-spacing: calc(0.08em * var(--track)); text-transform: var(--label-case); color: rgb(var(--c-ink) / 0.75); }
 .pom-recs-why { font-size: 10px; line-height: 1.3; color: rgb(var(--c-ink) / 0.45); margin: -3px 0 6px; }
 /* Eine Reihe ueber die volle Breite, ohne Scrollen; am Handy wischbar */
 .pom-recs-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
@@ -1233,13 +1233,16 @@
 }
 
 /* Groessentabelle (owner 2026-11-04, wie im B2B-Shop) */
-.pom-sizechart-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 2px 9px 2px 3px; border-radius: var(--pom-r); border: 1px solid rgb(var(--c-ink) / 0.18); background: transparent; color: rgb(var(--c-ink) / 0.8); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; text-transform: none; }
+.pom-sizechart-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 2px 9px 2px 3px; border-radius: var(--pom-r); border: 1px solid rgb(var(--c-ink) / 0.18); background: transparent; color: rgb(var(--c-ink) / 0.8); font-size: 11px; font-weight: 700; letter-spacing: calc(0.04em * var(--track)); cursor: pointer; text-transform: none; }
 .pom-sizechart-btn span { display: inline-flex; width: 16px; height: 16px; border-radius: var(--pom-r-sm); align-items: center; justify-content: center; background: rgb(var(--c-accent)); color: rgb(var(--c-on-accent)); font-size: 10px; font-style: italic; font-family: Georgia, serif; }
 .pom-sizechart-btn:hover { border-color: rgb(var(--c-accent)); color: rgb(var(--c-ink)); }
 .pom-sizechart-overlay { position: fixed; inset: 0; z-index: 20050; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 24px; }
 .pom-sizechart-box { position: relative; max-width: min(900px, 94vw); max-height: 90vh; background: #fff; border-radius: var(--pom-r); padding: 16px; overflow: auto; }
 .pom-sizechart-box img { display: block; max-width: 100%; max-height: calc(90vh - 32px); object-fit: contain; margin: 0 auto; }
 .pom-sizechart-close { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: var(--pom-r); border: 0; background: rgba(20,20,22,0.75); color: #fff; font-size: 20px; cursor: pointer; padding: 0; }
+
+/* Feldname ueber Farbe und Groesse */
+.pom-field-label { font-size: 10px; font-weight: 600; text-transform: var(--label-case); letter-spacing: calc(0.05em * var(--track)); opacity: 0.8; margin-bottom: 6px; }
 
 /* Groessen der kleinen Karte. Lieferbarkeit auf einen Blick (owner 2026-10-21,
    media 131901): lieferbar gruen umrandet, nicht lieferbar gedimmt und

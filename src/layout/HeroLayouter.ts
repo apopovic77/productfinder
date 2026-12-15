@@ -408,7 +408,7 @@ export class HeroLayouter<T> implements ILayouter<T> {
       let x = Math.max(pad, (view.width - rowW) / 2);
       for (const shelf of row) {
         if (shelf.showHeader) {
-          this.posterHeaders.push({ x, y: y + headerH - 14, text: shelf.key.toUpperCase(), raw: shelf.key, maxWidth: shelf.shelfW + shelfGapX * 0.5, static: this.flatOverview });
+          this.posterHeaders.push({ x, y: y + headerH - 14, text: shelf.key, raw: shelf.key, maxWidth: shelf.shelfW + shelfGapX * 0.5, static: this.flatOverview });
         }
         let offset = 0;
         for (let i = 0; i < shelf.nodes.length; i++) {

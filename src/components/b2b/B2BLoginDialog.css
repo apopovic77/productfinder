@@ -19,7 +19,7 @@
   display: flex; align-items: flex-start; justify-content: space-between;
   padding: 18px 20px 12px;
 }
-.pf-b2b-dialog-kicker { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--c-muted)); }
+.pf-b2b-dialog-kicker { font-size: 10px; letter-spacing: calc(0.14em * var(--track)); text-transform: var(--label-case); color: rgb(var(--c-muted)); }
 .pf-b2b-dialog-title { margin: 4px 0 0; font-size: 20px; font-weight: 800; }
 .pf-b2b-dialog-close {
   width: 32px; height: 32px; border-radius: calc(16px * var(--r)); border: 1px solid rgb(var(--c-ink) / 0.14);
@@ -57,7 +57,7 @@
 /* Header-Button (Desktop + Handy) */
 .pf-header-dealer-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; }
 .pf-header-dealer-btn.active { color: #c6f542; border-color: rgba(198, 245, 66, 0.5); }
-.pf-header-dealer-btn .pf-header-dealer-label { font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
+.pf-header-dealer-btn .pf-header-dealer-label { font-size: 11px; font-weight: 700; letter-spacing: calc(0.02em * var(--track)); }
 .pf-mobile-dealer-btn.active { background: rgb(var(--c-mark) / 0.22); color: rgb(var(--c-mark)); }
 /* Header ist bei 1500px eng — Text erst ab 1700px, sonst nur Icon + Tooltip. */
 @media (max-width: 1699px) { .pf-header-dealer-btn .pf-header-dealer-label { display: none; } }
@@ -78,7 +78,7 @@
 .pf-b2b-menu-danger { color: rgb(var(--c-err-soft)); }
 @media (max-width: 767px) { .pf-b2b-menu { top: calc(env(safe-area-inset-top) + 60px); right: 10px; } }
 /* Abschnitte im Konto-Menü (B2B-Shop-Funktionen, Alex 26.11.2026) */
-.pf-b2b-menu-sep { margin: 6px 10px 2px; padding-top: 8px; border-top: 1px solid rgb(var(--c-ink) / 0.08); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--c-muted)); }
+.pf-b2b-menu-sep { margin: 6px 10px 2px; padding-top: 8px; border-top: 1px solid rgb(var(--c-ink) / 0.08); font-size: 11px; font-weight: 700; letter-spacing: calc(0.06em * var(--track)); text-transform: var(--label-case); color: rgb(var(--c-muted)); }
 .pf-b2b-menu-item:disabled { opacity: 0.45; cursor: default; }
 .pf-b2b-menu-item:disabled:hover { background: transparent; }
 .pf-b2b-menu { max-height: calc(100vh - 90px); overflow-y: auto; }
