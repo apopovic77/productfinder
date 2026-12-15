@@ -691,9 +691,6 @@ export class ProductFinderController {
           enabled: true,
           fields: ['category', 'name', 'price'],
           position: 'below',
-          nameColor: 'rgba(0, 0, 0, 0.85)',
-          detailColor: 'rgba(0, 0, 0, 0.45)',
-          priceColor: '#ff6b00',
         });
       } else {
         this.renderer.productLabels.enabled = false;
@@ -1387,9 +1384,6 @@ export class ProductFinderController {
         enabled: true,
         fields: phone ? ['name', 'price'] : ['category', 'name', 'price'],
         position: 'below',
-        nameColor: 'rgba(0, 0, 0, 0.85)',
-        detailColor: 'rgba(0, 0, 0, 0.45)',
-        priceColor: '#ff6b00',
       });
     } else {
       this.renderer.productLabels.enabled = false;

@@ -2,6 +2,7 @@ import { StrictMode, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
+import './theme/themes.css'
 import App from './App.tsx'
 import AnnotationTester from './pages/AnnotationTester.tsx'
 import GpaneDoku from './pages/GpaneDoku.tsx'
@@ -16,6 +17,8 @@ import { BrandSelectionGate } from './components/BrandSelectionGate'
 import { CatalogLanguageGate } from './components/CatalogLanguageGate'
 import { CatalogNavigationGate } from './components/CatalogNavigationGate'
 import { FullModeToggle } from './components/FullModeToggle'
+import { initTheme } from './theme/theme'
+import './theme/shop.css'
 import { CATALOG_ENTRY_CONFIG, resolveCatalogFlow, resolveCategoryPresentation } from './config/CatalogEntryConfig'
 import { REALTIME_DEMO_ENABLED } from './config/apiConfig'
 
@@ -28,6 +31,8 @@ const categoryPresentation = resolveCategoryPresentation()
 const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/'
 const realtimeDemoEnabled = REALTIME_DEMO_ENABLED
   && normalizedPath === '/internal/realtime-demo'
+
+initTheme()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

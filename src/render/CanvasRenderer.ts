@@ -19,6 +19,7 @@ import { categoryMediaService } from '../services/CategoryMediaService';
 import { BUCKET_BUTTON_CONFIG } from '../config/BucketButtonConfig';
 import { calculateSelectedProductGlow } from './SelectedProductGlow';
 import { facetIconImage } from '../components/FacetIcon';
+import { canvasTheme } from '../theme/theme';
 import { valueIconKey } from '../config/facetIcons';
 
 type LoadTask = {
@@ -424,6 +425,7 @@ export class CanvasRenderer<T> {
     height: number,
     opacity: number,
   ): void {
+    if (!canvasTheme().productGlow) return;
     const glow = calculateSelectedProductGlow(x, y, width, height);
     const ellipseScale = glow.radiusY / glow.radiusX;
 
@@ -977,7 +979,7 @@ export class CanvasRenderer<T> {
     fontWeight: string | number
   ): { fontSize: number; lines: string[] } {
     // Try at max font size first - single line
-    this.ctx.font = `${fontWeight} ${maxSize}px ${BUCKET_BUTTON_CONFIG.font.family}`;
+    this.ctx.font = `${fontWeight} ${maxSize}px ${canvasTheme().fontHeading}`;
     const singleLineWidth = this.ctx.measureText(text).width;
 
     if (singleLineWidth <= maxWidth) {
@@ -989,7 +991,7 @@ export class CanvasRenderer<T> {
     // 2026-08-24, 120550). Shrink down to ~55 % of the max first.
     const singleLineFloor = Math.max(minSize, maxSize * 0.55);
     for (let fs = maxSize - 0.5; fs >= singleLineFloor; fs -= 0.5) {
-      this.ctx.font = `${fontWeight} ${fs}px ${BUCKET_BUTTON_CONFIG.font.family}`;
+      this.ctx.font = `${fontWeight} ${fs}px ${canvasTheme().fontHeading}`;
       if (this.ctx.measureText(text).width <= maxWidth) {
         return { fontSize: fs, lines: [text] };
       }
@@ -999,7 +1001,7 @@ export class CanvasRenderer<T> {
     let fontSize = maxSize;
 
     while (fontSize >= minSize) {
-      this.ctx.font = `${fontWeight} ${fontSize}px ${BUCKET_BUTTON_CONFIG.font.family}`;
+      this.ctx.font = `${fontWeight} ${fontSize}px ${canvasTheme().fontHeading}`;
       const lines = this.breakTextIntoLines(text, maxWidth, fontSize, fontWeight, true);
       const currentLineHeight = fontSize * 1.2;
 
@@ -1028,7 +1030,7 @@ export class CanvasRenderer<T> {
     fontWeight: string | number,
     keepWordsWhole = false
   ): string[] {
-    this.ctx.font = `${fontWeight} ${fontSize}px ${BUCKET_BUTTON_CONFIG.font.family}`;
+    this.ctx.font = `${fontWeight} ${fontSize}px ${canvasTheme().fontHeading}`;
 
     // Check if single line fits
     if (this.ctx.measureText(text).width <= maxWidth) {
@@ -1246,13 +1248,14 @@ export class CanvasRenderer<T> {
     const h = nearest.height.value ?? 0;
     // Size relative to the product; cap by viewport width so long names fit.
     let fontPx = h * 0.95;
+    const theme = canvasTheme();
     this.ctx.save();
-    this.ctx.font = `700 ${fontPx}px "ITC Avant Garde Gothic Condensed", "Arial Narrow", sans-serif`;
+    this.ctx.font = `700 ${fontPx}px ${theme.fontWord}`;
     const maxW = (vp.viewportWidth / vp.scale) * 0.9;
     const measured = this.ctx.measureText(word).width;
     if (measured > maxW) {
       fontPx *= maxW / measured;
-      this.ctx.font = `700 ${fontPx}px "ITC Avant Garde Gothic Condensed", "Arial Narrow", sans-serif`;
+      this.ctx.font = `700 ${fontPx}px ${theme.fontWord}`;
     }
     this.ctx.textAlign = 'center';
     this.ctx.textBaseline = 'middle';
@@ -1261,8 +1264,8 @@ export class CanvasRenderer<T> {
     // beneath it, so it never competes with the product's underside.
     const wordY = cy - h * 0.12;
     const grad = this.ctx.createLinearGradient(0, wordY - fontPx * 0.5, 0, wordY + fontPx * 0.45);
-    grad.addColorStop(0, 'rgba(17, 17, 17, 0.085)');
-    grad.addColorStop(0.55, 'rgba(17, 17, 17, 0.05)');
+    grad.addColorStop(0, `rgba(17, 17, 17, ${theme.wordAlpha[0]})`);
+    grad.addColorStop(0.55, `rgba(17, 17, 17, ${theme.wordAlpha[1]})`);
     grad.addColorStop(1, 'rgba(17, 17, 17, 0)');
     this.ctx.fillStyle = grad;
     this.ctx.fillText(word, cx, wordY);
@@ -1808,8 +1811,8 @@ export class CanvasRenderer<T> {
       // 120651/120652). So zoomen und schieben sie exakt mit dem Canvas.
       const posterDimension = String(this.getPivotDimension() ?? '');
       for (const header of this.posterHeaderProvider()) {
-        this.ctx.font = `800 18px 'ITC Avant Garde Gothic', system-ui, sans-serif`;
-        this.ctx.fillStyle = 'rgba(17, 17, 17, 0.88)';
+        this.ctx.font = `${canvasTheme().headingWeight} 18px ${canvasTheme().fontHeading}`;
+        this.ctx.fillStyle = canvasTheme().groupText;
         this.ctx.textAlign = 'left';
         this.ctx.textBaseline = 'alphabetic';
         // Wert-Icon vor dem Gruppenkopf (owner 2026-10-23, Post #5627);
@@ -1817,7 +1820,7 @@ export class CanvasRenderer<T> {
         let textX = header.x;
         let maxWidth = (header as any).maxWidth as number | undefined;
         const iconKey = (header as any).static ? null : valueIconKey(posterDimension, (header as any).raw ?? header.text);
-        const icon = iconKey ? facetIconImage(iconKey, 'rgba(17, 17, 17, 0.88)') : null;
+        const icon = iconKey ? facetIconImage(iconKey, canvasTheme().groupText) : null;
         if (icon) {
           this.ctx.drawImage(icon, header.x, header.y - 17, 20, 20);
           textX += 26;
@@ -1885,9 +1888,9 @@ export class CanvasRenderer<T> {
             buttonX + buttonWidth,
             header.y + header.height
           );
-          const colors = isHovered ? BUCKET_BUTTON_CONFIG.gradient.hover : BUCKET_BUTTON_CONFIG.gradient.normal;
-          gradient.addColorStop(0, colors.start);
-          gradient.addColorStop(1, colors.end);
+          const [from, to] = isHovered ? canvasTheme().columnHover : canvasTheme().column;
+          gradient.addColorStop(0, from);
+          gradient.addColorStop(1, to);
           this.ctx.fillStyle = gradient;
           this.ctx.fillRect(buttonX, header.y + yOffset, buttonWidth, header.height);
         }
@@ -1897,7 +1900,7 @@ export class CanvasRenderer<T> {
         // Add subtle shadow for hover
         if (isHovered) {
           this.ctx.save();
-          this.ctx.shadowColor = BUCKET_BUTTON_CONFIG.hover.shadow.color;
+          this.ctx.shadowColor = canvasTheme().columnShadow;
           this.ctx.shadowBlur = BUCKET_BUTTON_CONFIG.hover.shadow.blur;
           this.ctx.shadowOffsetY = BUCKET_BUTTON_CONFIG.hover.shadow.offsetY;
           this.drawRoundedRect(buttonX, header.y + yOffset, buttonWidth, header.height, radius);
@@ -1992,7 +1995,7 @@ export class CanvasRenderer<T> {
         }
       } else {
         // Regular text rendering (non-color dimensions)
-        this.ctx.fillStyle = BUCKET_BUTTON_CONFIG.font.color;
+        this.ctx.fillStyle = canvasTheme().columnText;
         const fontWeight = isHovered ? BUCKET_BUTTON_CONFIG.font.weightHover : BUCKET_BUTTON_CONFIG.font.weightNormal;
 
         // Scale padding with the actual bucket height. Desktop portrait uses
@@ -2019,7 +2022,7 @@ export class CanvasRenderer<T> {
         const minFontSize = 4; // Minimum readable size
         const fitLabel = this.headerDisplayLabel(header.label);
         const { fontSize, lines } = this.calculateOptimalTextLayout(
-          BUCKET_BUTTON_CONFIG.font.textTransform === 'uppercase' ? fitLabel.toUpperCase() : fitLabel,
+          canvasTheme().headingCase === 'uppercase' ? fitLabel.toUpperCase() : fitLabel,
           maxTextWidth,
           maxTextHeight,
           maxFontSize,
@@ -2027,7 +2030,7 @@ export class CanvasRenderer<T> {
           fontWeight
         );
 
-        this.ctx.font = `${fontWeight} ${fontSize}px ${BUCKET_BUTTON_CONFIG.font.family}`;
+        this.ctx.font = `${fontWeight} ${fontSize}px ${canvasTheme().fontHeading}`;
 
         // Mobile: always left-aligned; Desktop: dynamic alignment
         const textAlign: CanvasTextAlign = isMobileCanvas ? 'left' : BUCKET_BUTTON_CONFIG.font.alignHorizontal;
@@ -2037,17 +2040,8 @@ export class CanvasRenderer<T> {
         this.ctx.textBaseline = verticalAlign === 'center' ? 'middle' : verticalAlign;
 
         // Apply text transform to all lines
-        const textTransform = BUCKET_BUTTON_CONFIG.font.textTransform;
-        transformedLines = lines.map(line => {
-          if (textTransform === 'uppercase') {
-            return line.toUpperCase();
-          } else if (textTransform === 'lowercase') {
-            return line.toLowerCase();
-          } else if (textTransform === 'capitalize') {
-            return line.charAt(0).toUpperCase() + line.slice(1).toLowerCase();
-          }
-          return line;
-        });
+        const upper = canvasTheme().headingCase === 'uppercase';
+        transformedLines = lines.map(line => (upper ? line.toUpperCase() : line));
 
         // Calculate text position based on alignment
         let textX: number;
@@ -2108,7 +2102,7 @@ export class CanvasRenderer<T> {
           this.ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
           this.drawRoundedRect(bgX, bgY, bgW, bgH, 4);
           this.ctx.fill();
-          this.ctx.fillStyle = BUCKET_BUTTON_CONFIG.font.color;
+          this.ctx.fillStyle = canvasTheme().columnText;
         }
 
         // Draw each line

@@ -1,0 +1,66 @@
+/*
+ * Feinschliff fuer das Theme "shop" nach dem Vorbild oneal.eu: was ueber
+ * Farben, Schrift und Ecken hinausgeht. Grundwerte stehen in themes.css.
+ */
+
+/* Ueberschriften: gemischte Schreibweise, ruhiger Zeichenabstand */
+[data-theme="shop"] :is(.pf-brand-entry h1, .pf-catalog-page h1, .pf-catalog-landing h1) { font-weight: 600; text-transform: none; letter-spacing: -0.025em; line-height: 1.05; font-size: clamp(34px, 5vw, 64px); }
+[data-theme="shop"] .pf-catalog-sport-name { letter-spacing: -0.03em; font-size: clamp(34px, 5vw, 64px); }
+[data-theme="shop"] :is(.pf-brand-entry-kicker, .pf-catalog-page-kicker) { font-weight: 500; letter-spacing: 0.08em; color: rgb(var(--c-muted)); }
+
+/* Kopfzeile: duenne Navigation, Suche als Linie, Symbole ohne Kreis */
+[data-theme="shop"] .pf-header { border-bottom-color: #e5e5e5; }
+[data-theme="shop"] .pf-header-breadcrumb { font-weight: 400; letter-spacing: 0.02em; }
+[data-theme="shop"] .pf-header-breadcrumb.active { font-weight: 600; }
+[data-theme="shop"] .pf-header-search-input,
+[data-theme="shop"] .pf-header-search-input:focus { border-width: 0 0 1.5px; border-color: #000; background: none; border-radius: 0; padding-left: 2px; }
+[data-theme="shop"] .pf-header .pf-header-actions > .pf-header-btn { border-color: transparent; background: none; color: #000; border-radius: 0; }
+[data-theme="shop"] .pf-header .pf-header-actions > .pf-header-btn:hover { background: #f5f5f5; }
+[data-theme="shop"] .pf-header .pf-header-actions > .pf-header-btn.active { background: #ededed; }
+[data-theme="shop"] .pf-view-switch { background: none; }
+[data-theme="shop"] .pf-view-switch .pf-header-btn,
+[data-theme="shop"] .pf-view-switch .pf-header-btn.active { border-color: transparent; border-radius: 0; background: none; color: rgb(0 0 0 / 0.4); }
+[data-theme="shop"] .pf-view-switch .pf-header-btn.active { color: #000; border-bottom: 2px solid #000; }
+[data-theme="shop"] .custom-select-dropdown { border: 1px solid #e5e5e5; border-radius: 0; background: #fff; }
+[data-theme="shop"] :is(.pf-saved-close, .pf-saved-delete, .pf-search-panel-close, .cart-close, .quicksearch-close) { border-radius: 0; }
+[data-theme="shop"] .pf-search-tile-img { background: rgb(var(--c-photo)); }
+[data-theme="shop"] .pf-saved-panel,
+[data-theme="shop"] :is(input, select, textarea) { font-family: var(--f-body); }
+
+/* Produktkarte: deckend weiss, Titel und Preis wie im Shop */
+[data-theme="shop"] .pom-info-panel.pom-hero-dock { background: #fff; border-color: #e5e5e5; }
+[data-theme="shop"] .pom-hero-model { font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+[data-theme="shop"] .pom-panel-standalone:not(.pom-expanded, .pom-hero-sheet) .pom-hero-model { font-size: 24px !important; }
+[data-theme="shop"] .pom-hero-colour { margin-top: 4px; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+[data-theme="shop"] .pom-hero-dock .pom-price { font-weight: 600; }
+[data-theme="shop"] .pom-hero-dock .pom-close,
+[data-theme="shop"] .pom-hero-sheet .pom-close { background: none; }
+[data-theme="shop"] :is(.pom-fav, .pom-hero-dock .pom-fav, .pom-hero-sheet .pom-fav) { background: #fff; border-color: #000; }
+[data-theme="shop"] .pom-hero-dock .pom-button:not(.pom-button-primary, .pom-restock) { border-color: #000; background: #fff; color: #000; font-weight: 500; }
+[data-theme="shop"] .pom-restock { border-color: #000 !important; }
+/* Farben und Groessen: weisse Felder mit feinem Rand, Auswahl schwarz umrandet */
+[data-theme="shop"] .pom-color-thumb { background: #fff !important; border-color: #e5e5e5 !important; border-width: 1px !important; }
+[data-theme="shop"] .pom-color-thumb:disabled { border-color: #000 !important; }
+[data-theme="shop"] .pom-info-panel .pom-size-chip { padding: 4px 9px; line-height: 1.4; border-color: #e5e5e5; background: #fff; color: #000; font-weight: 500; }
+[data-theme="shop"] .pom-info-panel .pom-size-chip.is-active { border: 1px solid #000; }
+[data-theme="shop"] .pom-info-panel .pom-size-chip.is-out { color: rgb(0 0 0 / 0.4); text-decoration: none; background: linear-gradient(to top right, transparent calc(50% - 0.6px), #d4d4d4 50%, transparent calc(50% + 0.6px)); }
+[data-theme="shop"] .pom-expanded .pom-size-qty-cell { background: #fff; border-color: #e5e5e5; }
+[data-theme="shop"] .pom-expanded .pom-size-qty-cell:hover { border-color: #999; background: #fff; }
+[data-theme="shop"] .pom-expanded .pom-size-qty-cell.has-qty { background: #fff; border-color: #000; }
+/* Merkmale, Datenblatt und Empfehlungen: hellgraue Felder ohne Rand */
+[data-theme="shop"] :is(.pom-desc-cards li, .pom-feature-card, .pom-sheet-figure, .pom-sheet-row:nth-child(even)) { background: #f8f8f8; }
+[data-theme="shop"] .pom-rec { border-color: transparent; background: none; padding: 0; }
+[data-theme="shop"] .pom-rec:hover { background: none; }
+[data-theme="shop"] .pom-rec-img { border: 1px solid transparent; }
+[data-theme="shop"] .pom-rec:hover .pom-rec-img { border-color: #000; }
+[data-theme="shop"] .pom-rec-name { font-weight: 500; }
+[data-theme="shop"] .pom-expanded-hero.pom-stage-flow { background: #fff; }
+[data-theme="shop"] .pom-stage-flow .pom-expanded-thumb { background-color: rgb(var(--c-photo)); }
+
+/* Smart Search schlicht: Feld als Linie, schwarzer Knopf */
+[data-theme="shop"] .quicksearch-dialog { border-color: #e5e5e5; box-shadow: 0 24px 60px rgb(0 0 0 / 0.18); backdrop-filter: none; }
+[data-theme="shop"] .quicksearch-input { border: 0; border-bottom: 1.5px solid #000; border-radius: 0; box-shadow: none; background: #fff; color: #000; padding-left: 2px; }
+[data-theme="shop"] .quicksearch-input:focus { box-shadow: none; }
+[data-theme="shop"] .quicksearch-hint span { background: #f0f0f0; color: #000; }
+[data-theme="shop"] .quicksearch-primary { background: #000; color: #fff; box-shadow: none; }
+[data-theme="shop"] .quicksearch-secondary { background: #fff; color: #000; border: 1px solid #000; }

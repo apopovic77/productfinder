@@ -1,4 +1,5 @@
 import { resolveCatalogFlow } from '../config/CatalogEntryConfig';
+import { ThemeSwitch } from '../theme/ThemeSwitch';
 
 /**
  * Vollmodus (owner 2026-09-22): Der Finder startet geführt (Marke → Sport →
@@ -50,9 +51,12 @@ export function FullModeIcon({ full }: { full: boolean }) {
 export function FullModeToggle({ className = '' }: { className?: string }) {
   const targetFull = !isFullFinderMode();
   return (
-    <a className={`pf-full-mode-floating ${className}`} href={fullModeHref(targetFull)}>
-      <FullModeIcon full={targetFull} />
-      <span>{fullModeLabel(targetFull)}</span>
-    </a>
+    <div className="pf-floating-tools">
+      <ThemeSwitch className={`pf-full-mode-floating pf-theme-floating ${className}`} />
+      <a className={`pf-full-mode-floating ${className}`} href={fullModeHref(targetFull)}>
+        <FullModeIcon full={targetFull} />
+        <span>{fullModeLabel(targetFull)}</span>
+      </a>
+    </div>
   );
 }

@@ -1,0 +1,155 @@
+/*
+ * Themes: alle Farben, Schriften und Ecken der Oberflaeche. Farben stehen als
+ * "R G B", damit Komponenten sie mit Deckkraft nutzen: rgb(var(--c-ink) / 0.6).
+ * In Komponenten stehen keine festen Farben, nur diese Rollen (docs/THEMES.md).
+ * Jeder Block muss dieselben Namen definieren (src/theme/theme.test.ts).
+ */
+:root,
+[data-theme="racing"] {
+  color-scheme: dark;
+  /* Text, Linien und Auflagen auf Flaechen; on-*: Text auf der Farbe */
+  --c-ink: 255 255 255;
+  --c-on-ink: 17 17 17;
+  --c-text: 230 230 230;
+  --c-soft: 201 209 217;
+  --c-muted: 139 148 158;
+  /* Kopfleiste */
+  --c-bar: 0 0 0;
+  --c-bar-2: 17 17 17;
+  --c-bar-ink: 255 255 255;
+  /* Flaechen: Produktkarte, Menues, Kaesten, Seitenfenster, erhoeht, vertieft */
+  --c-panel: 20 20 22;
+  --c-pop: 22 22 24;
+  --c-box: 22 24 29;
+  --c-drawer: 15 15 18;
+  --c-raised: 28 28 31;
+  --c-well: 11 11 13;
+  --c-sink: 0 0 0;
+  --c-knob: 60 60 64;
+  /* Buehne und Grund hinter Produktfotos */
+  --c-stage: 255 255 255;
+  --c-photo: 255 255 255;
+  --c-photo-soft: 243 244 246;
+  /* Akzent und Marke */
+  --c-accent: 255 90 31;
+  --c-accent-hover: 255 111 60;
+  --c-accent-press: 232 77 20;
+  --c-accent-text: 255 122 69;
+  --c-on-accent: 255 255 255;
+  --c-brand: 230 51 18;
+  --c-badge: 227 38 27;
+  --c-mark: 198 245 66;
+  --c-voice: 198 245 66;
+  --c-on-voice: 17 17 17;
+  --c-arrow: 22 22 24;
+  --c-on-arrow: 255 255 255;
+  /* Hauptknopf im Warenkorb und Status */
+  --c-go: 63 185 80;
+  --c-go-hover: 86 211 100;
+  --c-on-go: 255 255 255;
+  --c-ok: 63 191 111;
+  --c-low: 245 176 65;
+  --c-warn: 229 165 10;
+  --c-warn-soft: 240 213 138;
+  --c-err: 248 81 73;
+  --c-err-soft: 239 107 91;
+  --c-info: 88 166 255;
+  --shadow: 1;
+  /* Einstieg (Marke, Sport, Kategorie, Serie) und Smart Search */
+  --bg-gate: radial-gradient(circle at 80% 18%, rgb(230 51 18 / 0.23), transparent 33%), linear-gradient(145deg, #171717 0%, #050505 71%);
+  --bg-landing-shade: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.82));
+  --bg-tile: linear-gradient(145deg, #242424, #0b0b0b);
+  --bg-row: linear-gradient(90deg, #151515 0%, #1d1d1d 55%, #262626 100%);
+  --bg-row-glow: radial-gradient(circle at 78% 50%, rgb(230 51 18 / 0.16), transparent 55%);
+  --bg-smart: linear-gradient(145deg, rgba(56, 132, 255, 0.65) 0%, rgba(245, 120, 255, 0.68) 55%, rgba(255, 176, 92, 0.62) 100%);
+  --bg-smart-pill: linear-gradient(110deg, #3884ff, #f578ff, #ffb05c, #3884ff);
+  /* Schrift */
+  --f-body: 'ITC Avant Garde Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-title: 'ITC Avant Garde Gothic Condensed', 'ITC Avant Garde Gothic', sans-serif;
+  --display-weight: 900;
+  --display-case: uppercase;
+  /* Ecken: Faktor fuer alle runden Ecken, dazu die drei Masse des Produktdialogs */
+  --r: 1;
+  --pom-r-lg: 6px;
+  --pom-r: 3px;
+  --pom-r-sm: 2px;
+  /* Das O'Neal-Logo im Kopf liegt weiss vor */
+  --logo-filter: none;
+}
+
+/* Nach dem Vorbild oneal.eu: weiss, schwarz, hellgraue Fotoflaechen, Poppins, eckig. */
+[data-theme="shop"] {
+  color-scheme: light;
+  --c-ink: 0 0 0;
+  --c-on-ink: 255 255 255;
+  --c-text: 26 26 26;
+  --c-soft: 64 64 64;
+  --c-muted: 102 102 102;
+  --c-bar: 255 255 255;
+  --c-bar-2: 255 255 255;
+  --c-bar-ink: 0 0 0;
+  --c-panel: 255 255 255;
+  --c-pop: 255 255 255;
+  --c-box: 255 255 255;
+  --c-drawer: 255 255 255;
+  --c-raised: 255 255 255;
+  --c-well: 245 245 245;
+  --c-sink: 255 255 255;
+  --c-knob: 238 238 238;
+  --c-stage: 255 255 255;
+  --c-photo: 245 245 245;
+  --c-photo-soft: 245 245 245;
+  --c-accent: 0 0 0;
+  --c-accent-hover: 51 51 51;
+  --c-accent-press: 51 51 51;
+  --c-accent-text: 0 0 0;
+  --c-on-accent: 255 255 255;
+  --c-brand: 0 0 0;
+  --c-badge: 0 0 0;
+  --c-mark: 0 0 0;
+  --c-voice: 0 0 0;
+  --c-on-voice: 255 255 255;
+  --c-arrow: 0 0 0;
+  --c-on-arrow: 255 255 255;
+  --c-go: 0 0 0;
+  --c-go-hover: 51 51 51;
+  --c-on-go: 255 255 255;
+  --c-ok: 74 138 28;
+  --c-low: 168 108 0;
+  --c-warn: 168 108 0;
+  --c-warn-soft: 120 78 0;
+  --c-err: 200 30 30;
+  --c-err-soft: 200 30 30;
+  --c-info: 0 0 0;
+  --shadow: 0.3;
+  --bg-gate: #ffffff;
+  --bg-landing-shade: none;
+  --bg-tile: #f5f5f5;
+  --bg-row: #f5f5f5;
+  --bg-row-glow: none;
+  --bg-smart: #ffffff;
+  --bg-smart-pill: #000000;
+  --f-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-title: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --display-weight: 600;
+  --display-case: none;
+  --r: 0;
+  --pom-r-lg: 0px;
+  --pom-r: 0px;
+  --pom-r-sm: 0px;
+  --logo-filter: invert(1);
+}
+
+/* Poppins (OFL, public/fonts/Poppins), nur geladen, wenn ein Theme sie nutzt */
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('/fonts/Poppins/poppins-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('/fonts/Poppins/poppins-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('/fonts/Poppins/poppins-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('/fonts/Poppins/poppins-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('/fonts/Poppins/poppins-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02DC, U+2000-206F, U+20AC, U+2122; }
+
+/* Text auf Einstiegskacheln: auf Fotos immer weiss, sonst Textfarbe */
+.pf-brand-card, .pf-catalog-sport-card, .pf-catalog-category-banner, .pf-catalog-series-all { --c-tile: var(--c-ink); }
+.pf-brand-card.has-banner, .pf-catalog-sport-card.has-banner, .pf-catalog-category-banner[style*="background-image"] { --c-tile: 255 255 255; }
