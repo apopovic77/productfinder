@@ -4,10 +4,11 @@
  */
 
 /* Ueberschriften des Einstiegs wie auf oneal.eu: Poppins Medium 50/40, schwarz
-   (Vorgabe owner 2026-12-15). Am Handy brechen sie um und brauchen mehr Zeile. */
+   (Vorgabe owner 2026-12-15). Bis 900 px brechen
+   lange Titel um (italienisch 847 px breit), dort kleiner mit mehr Zeile. */
 [data-theme="shop"] :is(.pf-brand-entry h1, .pf-catalog-page h1, .pf-catalog-landing h1) { font-family: 'Poppins', sans-serif; font-size: 50px; font-weight: 500; line-height: 40px; letter-spacing: normal; text-transform: none; color: #000; }
 [data-theme="shop"] .pf-brand-entry h1 + p { margin-top: 10px; }
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   [data-theme="shop"] :is(.pf-brand-entry h1, .pf-catalog-page h1, .pf-catalog-landing h1) { font-size: 34px; line-height: 1.15; }
 }
 [data-theme="shop"] .pf-catalog-sport-name { letter-spacing: -0.03em; font-size: clamp(34px, 5vw, 64px); }

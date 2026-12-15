@@ -98,8 +98,8 @@
 .pf-brand-card-count { margin-top: 8px; color: rgb(var(--c-tile) / 0.55); font-size: 14px; }
 .pf-brand-card-action { margin-top: auto; color: rgb(var(--c-tile)); font-size: 13px; font-weight: 700; text-transform: var(--label-case); letter-spacing: calc(0.06em * var(--track)); }
 .pf-brand-entry-state { align-items: center; text-align: center; gap: 18px; }
-.pf-brand-entry-spinner { width: 32px; height: 32px; border: 3px solid rgba(255,255,255,.2); border-top-color: #e63312; border-radius: 50%; animation: pf-brand-spin .8s linear infinite; }
-.pf-brand-retry { padding: 10px 18px; border: 1px solid #e63312; color: #fff; background: transparent; cursor: pointer; }
+.pf-brand-entry-spinner { width: 32px; height: 32px; border: 3px solid rgb(var(--c-ink) / 0.2); border-top-color: #e63312; border-radius: 50%; animation: pf-brand-spin .8s linear infinite; }
+.pf-brand-retry { padding: 10px 18px; border: 1px solid rgb(var(--c-brand)); color: rgb(var(--c-ink)); background: transparent; cursor: pointer; }
 @keyframes pf-brand-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 768px) {
