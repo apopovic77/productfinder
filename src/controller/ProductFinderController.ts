@@ -12,7 +12,7 @@ import { PivotDimensionAnalyzer, type PivotAnalysisResult, type PivotDimensionDe
 import type { Orientation } from '../layout/PivotLayouter';
 import type { PivotGroup } from '../layout/PivotGroup';
 import type { CatalogEntrySelection } from '../config/CatalogEntryConfig';
-import { resolveHeroVariant } from '../config/CatalogEntryConfig';
+import { resolveGridView, resolveHeroVariant } from '../config/CatalogEntryConfig';
 import { filterCatalogProducts, getCatalogCategory, stampCatalogCategory, findCatalogCategoryByLabel, catalogCategoryOrder, CATALOG_CATEGORY_ATTRIBUTE } from '../utils/catalogEntry';
 import { resolveAgentSelectionProducts } from '../lib/realtime/AgentSelectionProjection';
 
@@ -177,6 +177,7 @@ export class ProductFinderController {
       // Ohne Kategorie-Gate (?catview=pivot|grouped|auto) ist die Kategorie
       // die erste Ebene im Finder — sonst startete das Scoring mit 'Preis'.
       this.layoutService.setGroupingPath(this.entryGroupingPath(entryCategory));
+      this.layoutService.setDefaultView(resolveGridView(entryCategory));
       // Two engines decide grouping: the legacy analyzer feeds the dimension
       // list, but the GPANE engine inside LayoutService picks the actual
       // split. Locking only the first one changed nothing on screen.
@@ -1253,12 +1254,14 @@ export class ProductFinderController {
       // Generic scoring instead of the category's prescribed order —
       // search results span categories.
       this.layoutService.setGroupingPath([]);
+      this.layoutService.setDefaultView(resolveGridView());
     } else {
       this.globalSearchActive = false;
       this.products = this.preConfig.entrySelection
         ? this.applyCatalogCategories(filterCatalogProducts(this.catalogAll, this.preConfig.entrySelection))
         : this.catalogAll;
       this.layoutService.setGroupingPath(this.entryGroupingPath(entryCategory));
+      this.layoutService.setDefaultView(resolveGridView(entryCategory));
     }
     // New universe: the engine must reload, not just re-filter.
     (this.layoutService as any).drillDownService.forceReload(this.products);

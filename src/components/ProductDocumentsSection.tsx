@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import React, { useEffect, useState } from 'react';
 import { fetchProductMedia, type ProductMediaItem } from '../services/ProductMediaService';
 
@@ -79,7 +80,7 @@ export const ProductDocumentsSection: React.FC<Props> = ({ productCode }) => {
                 // raw stream lives behind the same asset without transform
                 src={v.full_url.replace(/([&?])format=jpg/, '$1')}
                 poster={v.full_url}
-                style={{ width: '100%', maxWidth: '720px', borderRadius: '16px', background: '#000' }}
+                style={{ width: '100%', maxWidth: '720px', borderRadius: 'var(--pom-r)', background: '#000' }}
               />
             ) : (
               <button
@@ -93,7 +94,7 @@ export const ProductDocumentsSection: React.FC<Props> = ({ productCode }) => {
                   width: '100%',
                   maxWidth: '720px',
                   minHeight: '240px',
-                  borderRadius: '16px',
+                  borderRadius: 'var(--pom-r)',
                   backgroundImage: `url(${v.full_url})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
@@ -107,7 +108,7 @@ export const ProductDocumentsSection: React.FC<Props> = ({ productCode }) => {
                   style={{
                     width: '64px',
                     height: '64px',
-                    borderRadius: '999px',
+                    borderRadius: 'var(--pom-r)',
                     background: 'rgba(17, 24, 39, 0.9)',
                     color: 'white',
                     fontSize: '24px',
@@ -116,7 +117,7 @@ export const ProductDocumentsSection: React.FC<Props> = ({ productCode }) => {
                     justifyContent: 'center',
                   }}
                 >
-                  ▶
+                  <Icon name="play" />
                 </span>
               </button>
             ),
@@ -138,7 +139,7 @@ export const ProductDocumentsSection: React.FC<Props> = ({ productCode }) => {
                 onClick={() => setExpandedUrl(m.full_url)}
                 style={{
                   height: '110px',
-                  borderRadius: '10px',
+                  borderRadius: 'var(--pom-r)',
                   cursor: 'zoom-in',
                   boxShadow: '0 4px 14px rgba(0, 0, 0, 0.10)',
                   background: 'white',
@@ -168,7 +169,7 @@ export const ProductDocumentsSection: React.FC<Props> = ({ productCode }) => {
                   loading="lazy"
                   style={{
                     height: '110px',
-                    borderRadius: '10px',
+                    borderRadius: 'var(--pom-r)',
                     boxShadow: '0 4px 14px rgba(0, 0, 0, 0.10)',
                     background: 'white',
                   }}
@@ -181,12 +182,12 @@ export const ProductDocumentsSection: React.FC<Props> = ({ productCode }) => {
                     bottom: '6px',
                     background: 'rgba(17, 24, 39, 0.85)',
                     color: 'white',
-                    borderRadius: '6px',
+                    borderRadius: 'var(--pom-r)',
                     fontSize: '11px',
                     padding: '2px 6px',
                   }}
                 >
-                  📄
+                  <Icon name="document" size={14} />
                 </span>
               </a>
             ))}
@@ -215,7 +216,7 @@ export const ProductDocumentsSection: React.FC<Props> = ({ productCode }) => {
             style={{
               maxWidth: '100%',
               maxHeight: '100%',
-              borderRadius: '12px',
+              borderRadius: 'var(--pom-r)',
               background: 'white',
               boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
             }}

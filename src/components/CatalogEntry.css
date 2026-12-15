@@ -276,10 +276,28 @@
 
 /* Marketing mood shots on the gate tiles (curated via the media KG,
    2026-08-23). Scrim keeps the labels readable on busy photos. */
-.pf-catalog-sport-card.has-banner {
+/* Bildkacheln ohne eigenen Rahmen: unter dem halbtransparenten Rand begann das
+   Foto von vorn und stand als heller Strich an der Kante (owner 2026-12-15,
+   media 141330). Der rote Rahmen beim Ueberfahren liegt als Ebene darueber. */
+.pf-catalog-sport-card.has-banner,
+.pf-catalog-category-banner[style*="background-image"] {
+  border: 0;
   background-size: cover;
   background-repeat: no-repeat;
 }
+.pf-catalog-sport-card.has-banner::after,
+.pf-catalog-category-banner[style*="background-image"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pf-catalog-sport-card.has-banner:not(:disabled):hover::after,
+.pf-catalog-sport-card.has-banner:not(:disabled):focus-visible::after,
+.pf-catalog-category-banner[style*="background-image"]:not(:disabled):hover::after,
+.pf-catalog-category-banner[style*="background-image"]:not(:disabled):focus-visible::after { border-color: #e63312; }
 .pf-catalog-sport-card.has-banner::before {
   content: '';
   position: absolute;

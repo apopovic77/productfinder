@@ -38,7 +38,32 @@ export type CatalogCategoryConfig = {
    * product) is skipped. Omit to leave the choice to scoring.
    */
   grouping?: string[];
+  /**
+   * Ansicht, mit der die Kategorie auf jeder Ebene startet: 'pivot' =
+   * Spalten, 'grouped' = Gruppenbilder, 'auto' = nach Produktmenge. Ohne
+   * Angabe gilt GRID_VIEW_DEFAULT. Der Schalter im Kopf wechselt weiterhin.
+   */
+  defaultView?: GridView;
 };
+
+export type GridView = 'auto' | 'pivot' | 'grouped';
+export const GRID_VIEWS: GridView[] = ['auto', 'pivot', 'grouped'];
+/** Standard-Ansicht fuer alle Kategorien ohne eigene Angabe. */
+export const GRID_VIEW_DEFAULT: GridView = 'auto';
+/** Nur fuer diesen Browser, gesetzt im Dev-Overlay. */
+export const GRID_VIEW_STORAGE_KEY = 'pf.defaultView';
+
+/** Reihenfolge: ?view= in der Adresse, Dev-Overlay, Kategorie, Standard. */
+export function resolveGridView(category?: Pick<CatalogCategoryConfig, 'defaultView'>, href?: string): GridView {
+  const valid = (value: string | null | undefined): value is GridView => (GRID_VIEWS as string[]).includes(value ?? '');
+  try {
+    const requested = new URL(href ?? window.location.href).searchParams.get('view');
+    if (valid(requested)) return requested;
+    const stored = href ? null : window.localStorage.getItem(GRID_VIEW_STORAGE_KEY);
+    if (valid(stored)) return stored;
+  } catch { /* Tests ohne window, gesperrter Speicher */ }
+  return category?.defaultView ?? GRID_VIEW_DEFAULT;
+}
 
 // Shared grouping orders (owner decision 2026-08-23, from the pivot-tree audit)
 const HELMETS = ['product_line', 'design_group', 'color_base', 'color_name']; // 3SRS > design > base colour > colour
@@ -275,17 +300,19 @@ export const CATALOG_ENTRY_CONFIG: CatalogEntryConfig = {
       { id: 'mx-gear', banner: { mode: 'image', storageId: 17772 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35385, position: 'center 45%' }, 'Kini Red Bull': { mode: 'image', storageId: 31136, position: 'center 62%' }, 'ONE Industries': { mode: 'image', storageId: 31968, position: 'center' } }, labels: label('MX GEAR'), categories: ['Jerseys Offroad', 'Pants MX'], targetGroup: 'Erwachsene', grouping: GEAR },
       { id: 'rainwear', banner: { mode: 'image', storageId: 16355 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35386, position: 'center 50%' } }, labels: label('RAINWEAR'), categories: ['Rain Wear'], targetGroup: 'Erwachsene', grouping: RAIN },
       { id: 'gloves', banner: { mode: 'image', storageId: 13798 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35387, position: 'center 50%' }, 'Kini Red Bull': { mode: 'image', storageId: 31256, position: 'center 45%' }, 'ONE Industries': { mode: 'image', storageId: 31952, position: 'center' } }, labels: label('GLOVES'), categories: ['Gloves'], targetGroup: 'Erwachsene', grouping: LINE_FIRST },
-      { id: 'boots', banner: { mode: 'image', storageId: 11767 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35388, position: 'center 38%' } }, labels: label('BOOTS'), categories: ['Boots MX'], targetGroup: 'Erwachsene', grouping: LINE_FIRST },
+      // Stiefelpaare stehen in der Gruppenansicht auseinander und verwirren,
+      // darum Spalten (owner 2026-12-15, media 141331)
+      { id: 'boots', banner: { mode: 'image', storageId: 11767 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35388, position: 'center 38%' } }, labels: label('BOOTS'), categories: ['Boots MX'], targetGroup: 'Erwachsene', grouping: LINE_FIRST, defaultView: 'pivot' },
       { id: 'protection', banner: { mode: 'image', storageId: 10916 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35389, position: 'center 41%' }, 'Kini Red Bull': { mode: 'image', storageId: 31318, position: 'center 45%' } }, labels: label('PROTECTION'), categories: ['Protection MX', 'Protection MTB'], targetGroup: 'Erwachsene', grouping: PROTECTION },
       { id: 'street-adventure-helmets', banner: { mode: 'image', storageId: 18556 }, bannersByBrand: { 'Kini Red Bull': { mode: 'image', storageId: 30609, position: 'center 50%' } }, labels: label('STREET/ADVENTURE HELMETS'), categories: ['Helmets Street'], targetGroup: 'Erwachsene', grouping: HELMETS },
       { id: 'street-adventure-jackets-pants', banner: { mode: 'image', storageId: 18695 }, labels: label('STREET/ADVENTURE JACKETS & PANTS'), categories: ['Jackets', 'ADV Pants'], targetGroup: 'Erwachsene', grouping: TYPE_COLOUR },
       // Sonja Goldmann 2026-10-21: eigene Kategorie fuer Adventure-Stiefel
-      { id: 'street-adventure-boots', banner: { mode: 'image', storageId: 11767 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35397, position: 'center 64%' } }, labels: label('STREET/ADVENTURE BOOTS'), categories: ['Boots Adventure'], targetGroup: 'Erwachsene', grouping: LINE_FIRST },
+      { id: 'street-adventure-boots', banner: { mode: 'image', storageId: 11767 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35397, position: 'center 64%' } }, labels: label('STREET/ADVENTURE BOOTS'), categories: ['Boots Adventure'], targetGroup: 'Erwachsene', grouping: LINE_FIRST, defaultView: 'pivot' },
       { id: 'youth-helmets', banner: { mode: 'image', storageId: 17684 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35390, position: 'center 42%' } }, labels: label('YOUTH HELMETS'), categories: ['Helmets MX'], targetGroup: 'Jugendliche', grouping: HELMETS },
       { id: 'youth-gear', banner: { mode: 'image', storageId: 17967 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35391, position: 'center 35%' } }, labels: label('YOUTH GEAR'), categories: ['Jerseys Offroad', 'Pants MX'], targetGroup: 'Jugendliche', grouping: GEAR },
       { id: 'youth-goggles', banner: { mode: 'image', storageId: 17698 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35392, position: 'center 50%' } }, labels: label('YOUTH GOGGLES'), categories: ['Goggles'], targetGroup: 'Jugendliche', grouping: LINE_FIRST },
       { id: 'youth-gloves', banner: { mode: 'image', storageId: 17969 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35393, position: 'center 58%' } }, labels: label('YOUTH GLOVES'), categories: ['Gloves'], targetGroup: 'Jugendliche', grouping: LINE_FIRST },
-      { id: 'youth-boots', banner: { mode: 'image', storageId: 17686 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35394, position: 'center 73%' } }, labels: label('YOUTH BOOTS'), categories: ['Boots MX'], targetGroup: 'Jugendliche', grouping: LINE_FIRST },
+      { id: 'youth-boots', banner: { mode: 'image', storageId: 17686 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35394, position: 'center 73%' } }, labels: label('YOUTH BOOTS'), categories: ['Boots MX'], targetGroup: 'Jugendliche', grouping: LINE_FIRST, defaultView: 'pivot' },
       { id: 'youth-protection', banner: { mode: 'image', storageId: 18009 }, bannersByBrand: { "O'Neal": { mode: 'image', storageId: 35395, position: 'center 45%' } }, labels: label('YOUTH PROTECTION'), categories: ['Protection MX', 'Protection MTB'], targetGroup: 'Jugendliche', grouping: PROTECTION },
       {
         id: 'accessories-leisure',

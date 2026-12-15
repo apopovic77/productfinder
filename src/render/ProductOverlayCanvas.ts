@@ -357,7 +357,7 @@ export class ProductOverlayCanvas {
     this.ctx.font = `500 ${buttonFontSize}px system-ui`;
     this.ctx.textAlign = 'center';
     this.ctx.textBaseline = 'middle';
-    this.ctx.fillText('🌐 View on Website', left + width / 2, viewButtonY + buttonHeight / 2);
+    this.ctx.fillText('View on Website', left + width / 2, viewButtonY + buttonHeight / 2);
 
     // Add to Cart button (with gradient)
     const cartButtonY = viewButtonY + buttonHeight + buttonSpacing;

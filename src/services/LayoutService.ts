@@ -551,8 +551,8 @@ export class LayoutService {
   /**
    * Sicht-Override (owner 2026-08-25, media 120646): der Header-Switch
    * erzwingt Pivot-Spalten ODER Grouped-View fuer die aktuelle Ebene.
-   * Jede Drill-Aktion setzt auf 'auto' zurueck — dort entscheidet wieder
-   * die smarte Logik (Produktanzahl/Hero-Schwelle).
+   * Jede Drill-Aktion setzt auf die Standard-Ansicht der Kategorie zurueck;
+   * bei 'auto' entscheidet die smarte Logik (Produktanzahl/Hero-Schwelle).
    */
   /**
    * Start-Sicht der Wurzelebene (owner 2026-08-26, ?category=pivot|grouped):
@@ -565,9 +565,17 @@ export class LayoutService {
   })();
   private viewOverride: 'auto' | 'pivot' | 'grouped' = this.entryViewOverride;
 
-  /** 'auto' unterhalb der Wurzel, an der Wurzel die konfigurierte Start-Sicht. */
+  /** Standard-Ansicht der gewaehlten Kategorie (CatalogCategoryConfig.defaultView). */
+  private defaultView: 'auto' | 'pivot' | 'grouped' = 'auto';
+
+  setDefaultView(view: 'auto' | 'pivot' | 'grouped'): void {
+    this.defaultView = view;
+    this.resetViewOverride(this.drillDownService.getRawTrail().length === 0);
+  }
+
+  /** Ansicht der Kategorie; an der Wurzel hat die Start-Sicht (?catview=) Vorrang. */
   private resetViewOverride(atRoot: boolean): void {
-    this.viewOverride = atRoot ? this.entryViewOverride : 'auto';
+    this.viewOverride = atRoot && this.entryViewOverride !== 'auto' ? this.entryViewOverride : this.defaultView;
   }
 
   /**

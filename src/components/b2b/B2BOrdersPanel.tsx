@@ -4,6 +4,7 @@
  * das BFF-Audit (`GET /v1/b2b/orders`, Vertrag 1.2, Issue #1896) — Veloconnect
  * selbst kennt keine Historie, Lieferstatus und Shop-Aufträge bleiben im Shop.
  */
+import { Icon } from '../Icon';
 import { useEffect, useState } from 'react';
 import type { B2BStoredOrder } from '../../services/B2BService';
 import './B2BOrdersPanel.css';
@@ -38,13 +39,13 @@ export function B2BOrdersPanel({ customerNumber, orders, loading, error, onRefre
           <h2>Meine Bestellungen</h2>
           <span className="cart-header-count">Kunde {customerNumber}{orders && !error ? ` · ${orders.length} ${orders.length === 1 ? 'Auftrag' : 'Aufträge'}` : ''}</span>
         </div>
-        <button className="cart-close" onClick={onClose} aria-label="Schließen">✕</button>
+        <button className="cart-close" onClick={onClose} aria-label="Schließen"><Icon name="close" /></button>
       </div>
 
       <div className="b2b-orders-toolbar">
         <button type="button" className="cart-b2b-link" onClick={onOpenCart}>← Zur Bestellübersicht</button>
         <button type="button" className="cart-b2b-link" onClick={onRefresh} disabled={loading}>{loading ? 'Lädt …' : 'Aktualisieren'}</button>
-        <a className="cart-b2b-link" href="https://www.oneal-b2b.com/shop/?content=offen" target="_blank" rel="noopener noreferrer">Offene Aufträge im B2B-Shop ↗</a>
+        <a className="cart-b2b-link" href="https://www.oneal-b2b.com/shop/?content=offen" target="_blank" rel="noopener noreferrer">Offene Aufträge im B2B-Shop <Icon name="external" /></a>
       </div>
 
       <div className="b2b-orders-body">

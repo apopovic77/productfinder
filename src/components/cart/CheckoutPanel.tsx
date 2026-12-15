@@ -1,3 +1,4 @@
+import { Icon as LineIcon } from '../Icon';
 import { displayColor } from '../../i18n/ui';
 /**
  * CheckoutPanel — eigener Übergabe-Schritt vor dem B2B-Shop (owner 2026-09-11,
@@ -95,7 +96,7 @@ export function CheckoutPanel({ customerNumber, testMode, positions, pieces, dea
       onSubmit={e => { e.preventDefault(); if (canSubmit) onSubmit({ deliveryDate: asap ? null : date, note: [bundleNote, note.trim()].filter(Boolean).join('\n'), customerOrderNumber: orderNumber.trim(), freightFree, preorder }); }}
     >
       <ol className="co-steps" aria-label="Bestellschritte">
-        <li className="is-done"><button type="button" onClick={onBack} disabled={submitting}><span className="co-step-num">1</span><span className="co-step-label">Warenkorb</span> <span aria-hidden="true">✓</span></button></li>
+        <li className="is-done"><button type="button" onClick={onBack} disabled={submitting}><span className="co-step-num">1</span><span className="co-step-label">Warenkorb</span> <LineIcon name="check" /></button></li>
         <li className="is-active" aria-current="step"><span className="co-step-num">2</span><span className="co-step-label">Lieferung &amp; Angaben</span></li>
         <li><span className="co-step-num">3</span><span className="co-step-label">Übergabe</span></li>
       </ol>
@@ -222,7 +223,7 @@ export function OrderConfirmationView({ confirmation, onNewOrder }: { confirmati
   return (
     <div className="cart-confirmation">
       <div className="cart-confirmation-head">
-        <div className="cart-confirmation-check">✓</div>
+        <div className="cart-confirmation-check"><LineIcon name="check" strokeWidth={3} /></div>
         <div>
           <h3>{confirmation.isTest ? 'Testbestellung an den B2B-Shop übergeben' : 'Bestellung an den B2B-Shop übergeben'}</h3>
           <div className="cart-checkout-muted">
@@ -246,7 +247,7 @@ export function OrderConfirmationView({ confirmation, onNewOrder }: { confirmati
         <tfoot><tr><td colSpan={4}>Summe Händler-EK (netto)</td><td className="num">{money(confirmation.dealerTotal)}</td></tr></tfoot>
       </table>
       <div className="cart-checkout-actions">
-        <a className="cart-b2b-link" href="https://www.oneal-b2b.com/shop/?content=offen" target="_blank" rel="noopener noreferrer">Offene Aufträge im B2B-Shop ↗</a>
+        <a className="cart-b2b-link" href="https://www.oneal-b2b.com/shop/?content=offen" target="_blank" rel="noopener noreferrer">Offene Aufträge im B2B-Shop <LineIcon name="external" /></a>
         <button type="button" className="cart-upload-btn" onClick={onNewOrder}>Neue Bestellung</button>
       </div>
     </div>

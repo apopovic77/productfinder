@@ -1,3 +1,5 @@
+import { Icon } from './Icon';
+import { GRID_VIEW_STORAGE_KEY } from '../config/CatalogEntryConfig';
 import React from 'react';
 import './DeveloperOverlay.css';
 import type { PriceBucketMode } from '../types/pivot';
@@ -184,13 +186,13 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
       style={pos ? { left: pos.x, top: pos.y, right: 'auto', bottom: 'auto' } : undefined}
     >
       <div className="dev-overlay-header" onMouseDown={handleDragStart} style={{ cursor: 'grab' }}>
-        <h3>🛠️ Developer</h3>
+        <h3>Developer</h3>
         <div className="dev-overlay-actions">
           <button onClick={() => setIsMinimized(!isMinimized)} title="Minimize">
             {isMinimized ? '▼' : '▲'}
           </button>
           <button onClick={() => setIsOpen(false)} title="Close">
-            ✕
+            <Icon name="close" />
           </button>
         </div>
       </div>
@@ -199,7 +201,7 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
         <div className="dev-overlay-content">
           {/* Stats */}
           <div className="dev-section">
-            <h4>📊 Stats</h4>
+            <h4>Stats</h4>
             <div className="dev-stats">
               <div className="dev-stat">
                 <span className="dev-stat-label">Products:</span>
@@ -344,7 +346,7 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
 
           {/* Grid Configuration */}
           <div className="dev-section">
-            <h4>📐 Grid Configuration</h4>
+            <h4>Grid Configuration</h4>
             
             <div className="dev-control">
               <label>
@@ -405,7 +407,7 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
 
           {/* Animation */}
           <div className="dev-section">
-            <h4>🎬 Animation</h4>
+            <h4>Animation</h4>
             
             <div className="dev-control">
               <label>
@@ -424,7 +426,7 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
 
           {/* Price Buckets */}
           <div className="dev-section">
-            <h4>💰 Price Buckets</h4>
+            <h4>Price Buckets</h4>
 
             <div className="dev-control">
               <label>
@@ -456,9 +458,32 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
             </div>
           </div>
 
+          {/* Standard-Ansicht, nur fuer diesen Browser */}
+          <div className="dev-section">
+            <h4>Default View</h4>
+            <div className="dev-control">
+              <label>Pivot or grouped (this browser only, reloads)</label>
+              <select
+                defaultValue={(() => { try { return localStorage.getItem(GRID_VIEW_STORAGE_KEY) ?? ''; } catch { return ''; } })()}
+                onChange={(e) => {
+                  try {
+                    if (e.target.value) localStorage.setItem(GRID_VIEW_STORAGE_KEY, e.target.value);
+                    else localStorage.removeItem(GRID_VIEW_STORAGE_KEY);
+                  } catch { return; }
+                  window.location.reload();
+                }}
+              >
+                <option value="">As configured per category</option>
+                <option value="pivot">Pivot columns</option>
+                <option value="grouped">Grouped</option>
+                <option value="auto">Automatic (by product count)</option>
+              </select>
+            </div>
+          </div>
+
           {/* Hero Mode Display */}
           <div className="dev-section">
-            <h4>🎯 Hero Mode Display</h4>
+            <h4>Hero Mode Display</h4>
 
             <div className="dev-control">
               <label>
@@ -503,7 +528,7 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
 
           {/* Debug Options */}
           <div className="dev-section">
-            <h4>🐛 Debug</h4>
+            <h4>Debug</h4>
 
             <div className="dev-checkbox">
               <label>
@@ -531,7 +556,7 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
           {/* Actions */}
           {/* Force Labels Configuration */}
           <div className="dev-section">
-            <h4>🏷️ Force Labels (Hero Mode)</h4>
+            <h4>Force Labels (Hero Mode)</h4>
 
             <div className="dev-control">
               <label>
@@ -627,10 +652,10 @@ export const DeveloperOverlay: React.FC<DeveloperOverlayProps> = ({
           <div className="dev-section">
             <div className="dev-buttons">
               <button onClick={resetToDefaults} className="dev-button">
-                🔄 Reset to Defaults
+                Reset to Defaults
               </button>
               <button onClick={exportSettings} className="dev-button">
-                📋 Copy Settings
+                Copy Settings
               </button>
             </div>
           </div>

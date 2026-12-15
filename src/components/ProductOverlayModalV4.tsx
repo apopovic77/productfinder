@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import React, { useState, useEffect, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { sanitizeInlineHtml, extractYouTubeIds } from '../utils/richText';
@@ -949,7 +950,7 @@ export const ProductOverlayModalV4: React.FC<Props> = ({ product, onClose, local
               e.currentTarget.style.background = quantity > 0 ? '#3fb950' : '#111827';
             }}
           >
-            {quantity > 0 ? '✓ Im Warenkorb' : 'In Warenkorb legen'}
+            {quantity > 0 ? <><Icon name="check" strokeWidth={3} /> Im Warenkorb</> : 'In Warenkorb legen'}
           </button>
 
           {productUrl && (

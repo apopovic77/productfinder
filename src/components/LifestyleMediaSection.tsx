@@ -98,7 +98,7 @@ export const LifestyleMediaSection: React.FC<Props> = ({ query }) => {
               padding: 0,
               boxSizing: 'border-box',
               border: '1px solid rgba(255,255,255,0.72)',
-              borderRadius: '50%',
+              borderRadius: 'var(--pom-r)',
               background: 'rgba(16,16,16,0.82)',
               backdropFilter: 'blur(12px)',
               WebkitBackdropFilter: 'blur(12px)',
@@ -134,7 +134,7 @@ export const LifestyleMediaSection: React.FC<Props> = ({ query }) => {
               width: 'auto',
               height: 'auto',
               objectFit: 'contain',
-              borderRadius: '12px',
+              borderRadius: 'var(--pom-r)',
               boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
               cursor: 'default',
             }}
@@ -178,7 +178,7 @@ export const LifestyleMediaSection: React.FC<Props> = ({ query }) => {
                 width: '100%',
                 aspectRatio: '4 / 3',
                 objectFit: 'cover',
-                borderRadius: '14px',
+                borderRadius: 'var(--pom-r)',
                 cursor: 'zoom-in',
                 boxShadow: '0 6px 18px rgba(0, 0, 0, 0.10)',
               }}
