@@ -55,50 +55,12 @@ export class ProductLabelRenderer {
     this.config = { ...this.config, ...config };
   }
 
-  /**
-   * Render labels for a product. Skips products that are off-screen or too small.
-   * @param ctx Canvas context (already in world-space with viewport transform)
-   * @param product The product data
-   * @param x Product x position (world coords)
-   * @param y Product y position (world coords)
-   * @param w Product width (world coords)
-   * @param h Product height (world coords)
-   * @param scale Current viewport scale
-   * @param viewportOffset Optional viewport offset for culling {x, y}
-   * @param canvasSize Optional canvas size for culling {w, h}
-   */
-  render(
-    ctx: CanvasRenderingContext2D,
-    product: any,
-    x: number, y: number, w: number, h: number,
-    scale: number,
-    viewportOffset?: { x: number; y: number },
-    canvasSize?: { w: number; h: number }
-  ): void {
-    if (!this.config.enabled) return;
-
-    // Skip if product is too small on screen
-    const screenH = h * scale;
-    if (screenH < 40) return;
-
-    // Viewport culling: skip products entirely off-screen
-    if (viewportOffset && canvasSize) {
-      const screenX = x * scale + viewportOffset.x;
-      const screenY = y * scale + viewportOffset.y;
-      const screenW = w * scale;
-      const margin = 50; // extra margin for labels below/above
-      if (screenX + screenW < -margin || screenX > canvasSize.w + margin ||
-          screenY + screenH < -margin * 2 || screenY > canvasSize.h + margin * 2) {
-        return;
-      }
-    }
-
+  /** Zeilen der Beschriftung samt Schriftgroessen fuer ein Produkt dieser Breite. */
+  private linesFor(product: any, w: number): { lines: Array<{ text: string; font: string; color: string }>; detailSize: number } {
     const raw = product.raw || {};
     const fields = this.config.fields;
-    const maxTextWidth = w * this.config.maxWidth;
     const nameSize = Math.max(8, Math.min(18, w * this.config.nameSize));
     const detailSize = Math.max(7, Math.min(14, w * this.config.detailSize));
-    const gap = this.config.gap;
     const font = this.config.fontFamily;
 
     // Collect lines to render
@@ -141,6 +103,58 @@ export class ProductLabelRenderer {
       }
     }
 
+    return { lines, detailSize };
+  }
+
+  /** Unterkante von Produkt samt Beschriftung (Weltkoordinaten), wie render() sie zeichnet. */
+  bottomOf(product: any, y: number, w: number, h: number, scale: number): number {
+    const bottom = y + h;
+    if (!this.config.enabled || this.config.position !== 'below' || h * scale < 40) return bottom;
+    const { lines, detailSize } = this.linesFor(product, w);
+    return lines.length ? bottom + this.config.gap * 2 + lines.length * (detailSize + this.config.gap) : bottom;
+  }
+
+  /**
+   * Render labels for a product. Skips products that are off-screen or too small.
+   * @param ctx Canvas context (already in world-space with viewport transform)
+   * @param product The product data
+   * @param x Product x position (world coords)
+   * @param y Product y position (world coords)
+   * @param w Product width (world coords)
+   * @param h Product height (world coords)
+   * @param scale Current viewport scale
+   * @param viewportOffset Optional viewport offset for culling {x, y}
+   * @param canvasSize Optional canvas size for culling {w, h}
+   */
+  render(
+    ctx: CanvasRenderingContext2D,
+    product: any,
+    x: number, y: number, w: number, h: number,
+    scale: number,
+    viewportOffset?: { x: number; y: number },
+    canvasSize?: { w: number; h: number }
+  ): void {
+    if (!this.config.enabled) return;
+
+    // Skip if product is too small on screen
+    const screenH = h * scale;
+    if (screenH < 40) return;
+
+    // Viewport culling: skip products entirely off-screen
+    if (viewportOffset && canvasSize) {
+      const screenX = x * scale + viewportOffset.x;
+      const screenY = y * scale + viewportOffset.y;
+      const screenW = w * scale;
+      const margin = 50; // extra margin for labels below/above
+      if (screenX + screenW < -margin || screenX > canvasSize.w + margin ||
+          screenY + screenH < -margin * 2 || screenY > canvasSize.h + margin * 2) {
+        return;
+      }
+    }
+
+    const { lines, detailSize } = this.linesFor(product, w);
+    const maxTextWidth = w * this.config.maxWidth;
+    const gap = this.config.gap;
     if (!lines.length) return;
 
     const centerX = x + w / 2;

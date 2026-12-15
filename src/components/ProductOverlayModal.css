@@ -1185,14 +1185,15 @@
 /* Karte neben der Buehne: Farben gross anstelle der Ansichten */
 .pom-color-hero { margin: 8px 0 14px; max-height: 190px; overflow-y: auto; scrollbar-width: thin; flex-shrink: 0 !important; }
 
-/* Ansichten des Produkts, unten mittig auf der Buehne */
+/* Ansichten des Produkts; Lage setzt StageViewDots unter das Produkt */
 .pom-view-dots { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9000; display: flex; gap: 2px; padding: 0 6px; border-radius: var(--pom-r); background: rgba(255, 255, 255, 0.88); }
 .pom-view-dots button { width: 34px; min-width: 34px; height: 26px; padding: 0 4px; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: pointer; display: flex; align-items: center; }
 .pom-view-dots button::before { content: ''; flex: 1; height: 4px; border-radius: 1px; background: rgba(17, 17, 17, 0.24); transition: background 0.18s ease; }
 .pom-view-dots button:hover::before { background: rgba(17, 17, 17, 0.55); }
 .pom-view-dots button.active::before { background: #ff5a1f; }
-.pom-view-dots button:focus:not(:focus-visible) { outline: none; box-shadow: none; }
-.pom-view-dots button:focus-visible { outline: 2px solid #ff5a1f; outline-offset: -2px; }
+/* Kein Rahmen um den Strich: der Fokus zeigt sich als dickerer Strich (media 141341) */
+.pom-view-dots button:focus, .pom-view-dots button:focus-visible { outline: none; box-shadow: none; }
+.pom-view-dots button:focus-visible::before { height: 7px; }
 
 /* Merkliste: Herz als Nebenaktion rechts neben "Add to Cart" (owner 2026-12-15) */
 .pom-buy-row { display: flex; align-items: stretch; gap: 6px; }

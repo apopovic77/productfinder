@@ -1,4 +1,5 @@
 import { Icon } from './Icon';
+import { StageViewDots, type StageAnchor } from './StageViewDots';
 import React, { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { b2bShopTexts, shopDate } from '../i18n/b2bShop';
 import { AnimatePresence, motion, useIsPresent } from 'framer-motion';
@@ -85,6 +86,8 @@ type Props = {
   onImageSelect?: (storageId: number, thumbnailImage?: HTMLImageElement) => void;
   /** Auto-cycle gate: true when the 1300 px version of this image is downloaded. */
   isHiResReady?: (storageId: number) => boolean;
+  /** Lage des Produkts auf der Buehne, fuer die Ansichten-Striche darunter. */
+  getStageAnchor?: () => StageAnchor | null;
   /**
    * Desktop hero presentation (design 2026-08-23): dark card docked to the
    * right of the stage, not floating over the product. Layout reserves the
@@ -167,7 +170,7 @@ interface ParsedFeature {
  * Product Overlay Modal V2 - HALF WIDTH VERSION (240px)
  * Same design as V1, but with compact half-width layout
  */
-export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, position, onPositionChange, onVariantChange, onImageSelect, onBuy, heroDock = false, isHiResReady, onShowDetails, expanded = false, onCollapse, locale, onSiblingSelect, colorOptions, stageBackground, restockState = 'none', onToggleRestock, isFavorite = false, onToggleFavorite, onStepProduct, stepPosition, dealerPrices, dealerActive = false, dealerPricesPending, hideDealerPrices = false, shopFlags, cartLines = [], recommendations }) => {
+export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, position, onPositionChange, onVariantChange, onImageSelect, onBuy, heroDock = false, isHiResReady, getStageAnchor, onShowDetails, expanded = false, onCollapse, locale, onSiblingSelect, colorOptions, stageBackground, restockState = 'none', onToggleRestock, isFavorite = false, onToggleFavorite, onStepProduct, stepPosition, dealerPrices, dealerActive = false, dealerPricesPending, hideDealerPrices = false, shopFlags, cartLines = [], recommendations }) => {
   const isMobilePortrait = window.innerWidth <= 768 && window.innerHeight > window.innerWidth;
   // Phone: the dark hero card as a full-width bottom sheet (owner 2026-08-23,
   // "die Karte auch im Desktop-Style"). Same markup as the desktop dock,
@@ -1700,23 +1703,8 @@ export const ProductOverlayModalV2: React.FC<Props> = ({ product, onClose, posit
 
       {heroLine && renderColors()}
 
-      {/* Ansichten des Produkts als Striche auf der Buehne, unten mittig
-          zwischen den Pfeilen (owner 2026-12-15, media 141325/141328) */}
-      {heroLine && allImages.length > 1 && createPortal(
-        <div className="pom-view-dots" role="tablist" aria-label="Ansichten">
-          {allImages.map((img, idx) => (
-            <button
-              key={img.storageId ?? idx}
-              type="button"
-              role="tab"
-              aria-selected={idx === selectedImageIndex}
-              aria-label={`Ansicht ${idx + 1} von ${allImages.length}`}
-              className={idx === selectedImageIndex ? 'active' : ''}
-              onClick={() => selectImage(idx)}
-            />
-          ))}
-        </div>,
-        document.body,
+      {heroLine && allImages.length > 1 && (
+        <StageViewDots count={allImages.length} active={selectedImageIndex} onSelect={selectImage} getAnchor={getStageAnchor} />
       )}
 
       {/* Thumbnail Gallery - Compact */}

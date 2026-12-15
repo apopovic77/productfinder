@@ -1,4 +1,5 @@
 import { Icon } from './components/Icon';
+import type { StageAnchor } from './components/StageViewDots';
 import React, { lazy, Suspense } from 'react';
 import './App.css';
 import { CartView } from './components/cart/CartView';
@@ -1176,6 +1177,16 @@ export default class App extends React.Component<Props, State> {
   };
 
   /** Is the 1300 px version of this gallery image already in memory? */
+  /** Mitte und Unterkante des gewaehlten Produkts in Bildschirmpixeln. */
+  private getStageAnchor = (): StageAnchor | null => {
+    const product = this.state.selectedProduct;
+    const canvas = this.canvasRef.current;
+    const anchor = product && canvas ? this.controller.getProductStageAnchor(String(product.id)) : null;
+    if (!anchor || !canvas) return null;
+    const box = canvas.getBoundingClientRect();
+    return { centerX: box.left + anchor.centerX, bottom: box.top + anchor.bottom };
+  };
+
   private isHiResReady = (storageId: number): boolean => {
     const ready = (i?: HTMLImageElement | null) => !!(i && i.complete && i.naturalWidth > 0);
     if (ready(this.heroHiResCache.get(storageId))) return true;
@@ -4597,6 +4608,7 @@ export default class App extends React.Component<Props, State> {
                 onVariantChange={this.handleDialogVariantChange}
                 onImageSelect={this.handleDialogImageSelect}
                 isHiResReady={this.isHiResReady}
+                getStageAnchor={this.getStageAnchor}
                 onShowDetails={() => this.setState({ shouldShowV4Dialog: true })}
                 onStepProduct={this.stepCardProduct}
                 stepPosition={this.cardStepPosition()}

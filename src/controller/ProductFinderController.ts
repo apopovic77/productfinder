@@ -1653,6 +1653,27 @@ export class ProductFinderController {
   }
 
   /**
+   * Mitte und Unterkante eines Produkts auf der Leinwand (CSS-Pixel), im
+   * aktuellen Bild der Animation. Steht eine Beschriftung darunter, zaehlt
+   * deren Unterkante.
+   */
+  getProductStageAnchor(productId: string): { centerX: number; bottom: number } | null {
+    const viewport = this.viewportService.getTransform();
+    const node = this.nodeForProduct(productId, this.layoutService.getEngine().all());
+    if (!viewport || !node) return null;
+    const width = node.width.value ?? 0;
+    const height = node.height.value ?? 0;
+    if (width <= 0 || height <= 0) return null;
+    const x = (node.posX.value ?? 0) + (node.heroOffsetX?.value ?? 0);
+    const y = node.posY.value ?? 0;
+    const bottom = this.renderer?.productLabels.bottomOf(node.data, y, width, height, viewport.scale) ?? y + height;
+    return {
+      centerX: (x + width / 2) * viewport.scale + viewport.offset.x,
+      bottom: bottom * viewport.scale + viewport.offset.y,
+    };
+  }
+
+  /**
    * Get viewport transform (scale, offset, etc.)
    */
   getViewportTransform() {
