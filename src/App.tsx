@@ -2825,6 +2825,8 @@ export default class App extends React.Component<Props, State> {
         break;
       case 'Enter':
       case ' ':
+        // Knoepfe und Links mit Fokus loesen sich selbst aus
+        if ((e.target as HTMLElement).closest('button, a, [role="button"]')) return;
         e.preventDefault();
         if (focusedIndex >= 0 && focusedIndex < filteredProducts.length) {
           const product = filteredProducts[focusedIndex];

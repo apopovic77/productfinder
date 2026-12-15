@@ -74,9 +74,9 @@
 }
 
 /* Menue "Mehr" */
-.pf-header-more { position: relative; display: inline-flex; }
+.pf-header-more { display: inline-flex; }
 .pf-header-more-menu {
-  position: absolute; z-index: 10600; top: calc(100% + 8px); right: 0; min-width: 210px; padding: 6px;
+  position: fixed; z-index: 10600; min-width: 210px; padding: 6px; font-family: var(--f-body);
   border: 1px solid rgb(var(--c-ink) / 0.14); border-radius: calc(10px * var(--r));
   background: rgb(var(--c-pop)); box-shadow: 0 14px 40px rgb(0 0 0 / calc(0.45 * var(--shadow)));
 }
@@ -85,6 +85,8 @@
   padding: 9px 10px; border: 0; border-radius: calc(6px * var(--r)); background: none;
   color: rgb(var(--c-ink)); font: inherit; font-size: 13px; text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer;
 }
+.pf-header-more-item:focus:not(:focus-visible) { outline: none; }
+.pf-header-more-item:focus-visible { outline: 2px solid rgb(var(--c-ink)); outline-offset: -2px; }
 .pf-header-more-item:hover { background: rgb(var(--c-ink) / 0.08); color: rgb(var(--c-ink)); }
 .pf-header-more-title { margin: 6px 10px 2px; padding-top: 10px; border-top: 1px solid rgb(var(--c-ink) / 0.1); font-size: 11px; color: rgb(var(--c-muted)); }
 
@@ -93,6 +95,9 @@
 @media (max-width: 1120px) {
   .pf-header-search { margin: 0 8px; }
   .pf-header-search-inner { min-width: 150px; max-width: 190px; }
+  /* Beim Tippen gehoert das schmale Feld dem Text */
+  .pf-header-search-inner:has(.pf-header-search-input:not(:placeholder-shown)) .pf-header-search-tools { display: none; }
+  .pf-header-search-inner .pf-header-search-input:not(:placeholder-shown) { padding-right: 12px; }
   .pf-header-group { gap: 0; }
   .pf-header-group + .pf-header-group::before { margin: 0 6px; }
 }

@@ -35,6 +35,7 @@
   --c-accent-hover: 255 111 60;
   --c-accent-press: 232 77 20;
   --c-accent-text: 255 122 69;
+  --c-icon-accent: 232 99 43;
   --c-on-accent: 255 255 255;
   --c-brand: 230 51 18;
   --c-badge: 227 38 27;
@@ -106,6 +107,7 @@
   --c-accent-hover: 51 51 51;
   --c-accent-press: 51 51 51;
   --c-accent-text: 0 0 0;
+  --c-icon-accent: 0 0 0;
   --c-on-accent: 255 255 255;
   --c-brand: 0 0 0;
   --c-badge: 0 0 0;
